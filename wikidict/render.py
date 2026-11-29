@@ -551,9 +551,15 @@ def find_all_sections(
             )
 
     # Get interesting top sections
-    top_sections = [
-        section for section in parsed.get_sections(level=level) if section_title(section).startswith(head_sections)
-    ]
+    # [EN] Prevent selecting "Malayalam" when looking for "Malay" sections
+    if lang_src == "en":
+        top_sections = [
+            section for section in parsed.get_sections(level=level) if section_title(section) in head_sections
+        ]
+    else:
+        top_sections = [
+            section for section in parsed.get_sections(level=level) if section_title(section).startswith(head_sections)
+        ]
     # We want the translingual section to come last
     if len(top_sections) > 1 and section_title(top_sections[0]) in POS_TRANSLINGUAL:
         top_sections.reverse()
@@ -1057,7 +1063,7 @@ def load_words(lang_src: str, lang_dst: str) -> tuple[str, list[tuple[str, str]]
             return any(hs in wikicode for hs in lang.head_sections[lang_dst])
     else:
         has_interesting_sections = re.compile(
-            rf"(?im)^={{{lang.section_level[lang_dst]}}}[ ]*+(?:{'|'.join(re.escape(hs) for hs in lang.head_sections[lang_dst])})"
+            rf"(?im)^={{{lang.section_level[lang_dst]}}}[ ]*+(?:{'|'.join(re.escape(hs) for hs in lang.head_sections[lang_dst])})[ ]*+="
         ).search  # type: ignore[assignment]
 
     ctx = context.get_ctx()
