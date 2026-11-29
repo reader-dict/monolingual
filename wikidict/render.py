@@ -1026,7 +1026,7 @@ def render(
                 description=f"[magenta][{lang_src.upper()}-{lang_dst.upper()}] Handled reverse variants [green]✓[/green]",
             )
 
-        hook_after(results_final, progress)
+        results_final = hook_after(results_final, progress)
 
     return results_final
 
@@ -1095,8 +1095,8 @@ def load_words(lang_src: str, lang_dst: str) -> tuple[str, list[tuple[str, str]]
     return snapshot, words, redirections
 
 
-def hook_after(words: Words, progress: Progress) -> None:
-    pass
+def hook_after(words: Words, progress: Progress) -> Words:
+    return words
 
 
 def main(locale: str, *, workers: int = multiprocessing.cpu_count(), parallelism_start_method: str = "spawn") -> int:
