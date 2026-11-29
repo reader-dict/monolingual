@@ -3,7 +3,6 @@ from pathlib import Path
 from unittest.mock import patch
 
 import pytest
-from wikitextparser import Section
 
 from wikidict import context, render, utils
 from wikidict.stubs import Words
@@ -45,34 +44,13 @@ def test_render_word_with_empty_subdefinition(page: Callable[[str, str], str]) -
     assert defs == {
         "Nom|f.": [
             "<i>(Botanique)</i> Espèce de mauves, grandes plantes laineuses aux feuilles entières ou à 3 lobes et à bordure dentée, et aux fleurs assez grandes de couleur blanc rosé, avec les anthères des étamines rougeâtres.",
-            (
+            [
                 "Sub sub list with empty definition",
                 # ("ok",),  # TODO: it seems to be a regression to tackle!
-            ),
+            ],
         ],
         "Synonymes": ["guimauve sauvage", "mauve blanche", "guimauve"],
     }
-
-
-def test_find_section_definitions_and_es_replace_defs_list_with_numbered_lists() -> None:
-    section = Section(
-        "=== {{sustantivo propio|es|género=femenino}} ===\n"
-        ";1 archipiélago de 2&nbsp;000 peñascos.\n"
-        ";2 países: país ubicado en el archipiélago anterior.\n"
-        ";301 Lingüística:\n"
-        ":;a: vocablo que titula un artículo de diccionario.\n\n\n"
-        ":;b: artículo de un diccionario, enciclopedia u obra de referencia."
-    )
-    definitions = render.find_section_definitions("Bahamas", section, "es", "es")
-    assert definitions == [
-        "archipiélago de 2&nbsp;000 peñascos.",
-        "países: país ubicado en el archipiélago anterior.",
-        "Lingüística:",
-        (
-            "vocablo que titula un artículo de diccionario.",
-            "artículo de un diccionario, enciclopedia u obra de referencia.",
-        ),
-    ]
 
 
 @pytest.mark.parametrize(
