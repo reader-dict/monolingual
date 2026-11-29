@@ -575,6 +575,18 @@ def find_all_sections(
     return top_sections, all_sections
 
 
+def fmt_internation_pos(locale: str) -> str:
+    parens = "(", ")"
+    sep = " "
+    match locale:
+        case "ja" | "zh":
+            parens = "（", "）"
+            sep = ""
+        case "ko":
+            sep = ""
+    return f"{sep}{parens[0]}{INTERNATIONAL_POS[locale]}{parens[1]}"
+
+
 def prettify_pos(top_title: str, section: wtp.Section, lang_src: str, lang_dst: str) -> str:
     section_pos = str(section.title).strip().lower()
 
@@ -593,15 +605,7 @@ def prettify_pos(top_title: str, section: wtp.Section, lang_src: str, lang_dst: 
     pretty_pos = utils.format_pos(lang_src, section_pos)
 
     if pretty_pos != "Trans" and top_title in POS_TRANSLINGUAL:
-        parens = "(", ")"
-        sep = " "
-        match lang_src:
-            case "ja" | "zh":
-                parens = "（", "）"
-                sep = ""
-            case "ko":
-                sep = ""
-        pretty_pos += f"{sep}{parens[0]}{INTERNATIONAL_POS[lang_src]}{parens[1]}"
+        pretty_pos += fmt_internation_pos(lang_src)
 
     # A potential gender, specified in the section content, is merged into the current POS ("Noun" becomes "Noun f.")
     if pretty_pos != "Trans" and (genders := lang.find_genders[lang_src](section.contents, lang_dst)):
