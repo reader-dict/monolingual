@@ -1,126 +1,126 @@
 {
-    "ab": [
-        [
-            "/æb/"
-        ],
-        [
-            "Clipping of English <i><b>Ab</b>khaz</i> or Russian <i>абха́з</i> (<b>ab</b>xáz).",
-            "Abbreviation of <i>abscess</i>.",
-            "From the spelling books and the fact that it was the first of the letter combinations."
-        ],
-        {
-            "Noun": [
-                "(<i>informal</i>) Clipping of <i>abdominal muscle</i> [mid 20<sup>th</sup> century].",
-                "(<i>slang</i>) An abscess caused by injecting an illegal drug, usually heroin.",
-                "Abbreviation of <i>abortion</i>.",
-                "(<i>US</i>) The early stages of; the beginning process; the start."
-            ],
-            "Verb": [
-                "(climbing,&#32;informal) To abseil.",
-                "Abbreviation of <i>abort</i>."
-            ],
-            "Preposition": [
-                "Abbreviation of <i>about</i>."
-            ],
-            "Adverb": [
-                "Abbreviation of <i>about</i>."
-            ],
-            "Symbol (intl.)": [
-                "(<i>international standards</i>) <i>ISO 639-1 language code for </i><b>Abkhaz</b><i>.</i>"
-            ]
-        },
-        [],
-        []
-    ],
-    "Acanthis": [
-        [],
-        [
-            "See <b>Acanthis (mythology)</b> on Wikipedia."
-        ],
-        {
-            "Proper Noun (intl.)|f.": [
-                "A taxonomic genus within the family Fringillidae&nbsp;– redpolls, of northern woodlands, formerly included in <i>Carduelis</i>."
-            ]
-        },
-        [],
-        []
-    ],
-    "cum": [
-        [
-            "/kʌm/"
-        ],
-        [
-            "Clipping of English <i><b>Cum</b>eral</i>.",
-            "Learned borrowing from Latin <i>cum</i> (“with”).",
-            "Variant of <i>come</i>, attested (in the basic sense \"come, move from further to nearer, arrive\") since Old English. The sexual sense of <i>come</i> is attested since the 1650s. In this sense and spelling, attested from 1970s."
-        ],
-        {
-            "Preposition": [
-                "Used in indicating a thing or person which has two or more roles, functions, or natures, or which has changed from one to another."
-            ],
-            "Noun": [
-                "(colloquial,&#32;often&#32;vulgar) Semen.",
-                [
-                    "Synonyms: jizz, (<i>chiefly UK</i>) spunk, (<i>US</i>) spooge, nut, skeet, junk, semen"
-                ],
-                "(colloquial,&#32;often&#32;vulgar) Female ejaculatory discharge.",
-                "(colloquial,&#32;often&#32;vulgar) An ejaculation.",
-                "Abbreviation of <i>cubic metre</i>."
-            ],
-            "Verb": [
-                "(slang,&#32;often&#32;vulgar) To have an orgasm, to feel the sensation of an orgasm.",
-                [
-                    "Synonym: climax"
-                ],
-                "(slang,&#32;often&#32;vulgar) To ejaculate.",
-                [
-                    "Synonym: ejaculate"
-                ],
-                "Eye dialect spelling of <i>come</i> (“move from further to nearer; arrive”)."
-            ],
-            "Adjective": [
-                "Clipping of <i>cumulative</i>."
-            ],
-            "Symbol (intl.)": [
-                "(international standards,&#32;obsolete) <i>Former&#x20;ISO 639-3 language code for </i><b>Cumeral</b><i>.</i>"
-            ]
-        },
-        [],
-        []
-    ],
-    "efficient": [
-        [
-            "/ɪˈfɪʃənt/"
-        ],
-        [
-            "1398, “making,” from Old French, from Latin <i>efficientem</i>, nominative <i>efficiēns</i>, participle of <i>efficere</i> (“work out, accomplish”) (see <i>effect</i>). Meaning “productive, skilled” is from 1787. <i>Efficiency apartment</i> is first recorded 1930, American English."
-        ],
-        {
-            "Adjective": [
-                "Making good, thorough, or careful use of resources; not consuming extra. Especially, making good use of time or energy.",
-                "Expressing the proportion of consumed energy that was successfully used in a process; the ratio of useful output to total input.",
-                "Causing effects, producing results; bringing into being; initiating change (rare except in philosophical and legal expression <i>efficient cause</i> = causative factor or agent).",
-                "(proscribed,&#32;old use) effective, efficacious"
-            ],
-            "Noun": [
-                "(<i>obsolete</i>) A cause; something that causes an effect."
-            ]
-        },
-        [],
-        []
-    ],
-    "first return time": [
-        [],
-        [],
-        {
-            "Noun": [
-                "(mathematics,&#32;stochastic process)The first hit time for the singleton set {<i>X</i><sub>0</sub>(<i>ω</i>)}, which is usually a given deterministic element of the state space, such as the origin of the coordinate system."
-            ]
-        },
-        [],
-        []
-    ],
-    "homogeneous": [
+	"ab": [
+		[
+			"/æb/"
+		],
+		[
+			"Clipping of English <i><b>Ab</b>khaz</i> or Russian <i>абха́з</i> (<b>ab</b>xáz).",
+			"Abbreviation of <i>abscess</i>.",
+			"From the spelling books and the fact that it was the first of the letter combinations."
+		],
+		{
+			"Noun": [
+				"(<i>informal</i>) Clipping of <i>abdominal muscle</i> [mid 20<sup>th</sup> century].",
+				"(<i>slang</i>) An abscess caused by injecting an illegal drug, usually heroin.",
+				"Abbreviation of <i>abortion</i>.",
+				"(<i>US</i>) The early stages of; the beginning process; the start."
+			],
+			"Verb": [
+				"(climbing,&#32;informal) To abseil.",
+				"Abbreviation of <i>abort</i>."
+			],
+			"Preposition": [
+				"Abbreviation of <i>about</i>."
+			],
+			"Adverb": [
+				"Abbreviation of <i>about</i>."
+			],
+			"Symbol (intl.)": [
+				"(<i>international standards</i>) <i>ISO 639-1 language code for </i><b>Abkhaz</b><i>.</i>"
+			]
+		},
+		[],
+		[]
+	],
+	"Acanthis": [
+		[],
+		[
+			"See <b>Acanthis (mythology)</b> on Wikipedia."
+		],
+		{
+			"Proper Noun (intl.)|f.": [
+				"A taxonomic genus within the family Fringillidae&nbsp;– redpolls, of northern woodlands, formerly included in <i>Carduelis</i>."
+			]
+		},
+		[],
+		[]
+	],
+	"cum": [
+		[
+			"/kʌm/"
+		],
+		[
+			"Clipping of English <i><b>Cum</b>eral</i>.",
+			"Learned borrowing from Latin <i>cum</i> (“with”).",
+			"Variant of <i>come</i>, attested (in the basic sense \"come, move from further to nearer, arrive\") since Old English. The sexual sense of <i>come</i> is attested since the 1650s. In this sense and spelling, attested from 1970s."
+		],
+		{
+			"Preposition": [
+				"Used in indicating a thing or person which has two or more roles, functions, or natures, or which has changed from one to another."
+			],
+			"Noun": [
+				"(colloquial,&#32;often&#32;vulgar) Semen.",
+				[
+					"Synonyms: jizz, (<i>chiefly UK</i>) spunk, (<i>US</i>) spooge, nut, skeet, junk, semen"
+				],
+				"(colloquial,&#32;often&#32;vulgar) Female ejaculatory discharge.",
+				"(colloquial,&#32;often&#32;vulgar) An ejaculation.",
+				"Abbreviation of <i>cubic metre</i>."
+			],
+			"Verb": [
+				"(slang,&#32;often&#32;vulgar) To have an orgasm, to feel the sensation of an orgasm.",
+				[
+					"Synonym: climax"
+				],
+				"(slang,&#32;often&#32;vulgar) To ejaculate.",
+				[
+					"Synonym: ejaculate"
+				],
+				"Eye dialect spelling of <i>come</i> (“move from further to nearer; arrive”)."
+			],
+			"Adjective": [
+				"Clipping of <i>cumulative</i>."
+			],
+			"Symbol (intl.)": [
+				"(international standards,&#32;obsolete) <i>Former&#x20;ISO 639-3 language code for </i><b>Cumeral</b><i>.</i>"
+			]
+		},
+		[],
+		[]
+	],
+	"efficient": [
+		[
+			"/ɪˈfɪʃənt/"
+		],
+		[
+			"1398, “making,” from Old French, from Latin <i>efficientem</i>, nominative <i>efficiēns</i>, participle of <i>efficere</i> (“work out, accomplish”) (see <i>effect</i>). Meaning “productive, skilled” is from 1787. <i>Efficiency apartment</i> is first recorded 1930, American English."
+		],
+		{
+			"Adjective": [
+				"Making good, thorough, or careful use of resources; not consuming extra. Especially, making good use of time or energy.",
+				"Expressing the proportion of consumed energy that was successfully used in a process; the ratio of useful output to total input.",
+				"Causing effects, producing results; bringing into being; initiating change (rare except in philosophical and legal expression <i>efficient cause</i> = causative factor or agent).",
+				"(proscribed,&#32;old use) effective, efficacious"
+			],
+			"Noun": [
+				"(<i>obsolete</i>) A cause; something that causes an effect."
+			]
+		},
+		[],
+		[]
+	],
+	"first return time": [
+		[],
+		[],
+		{
+			"Noun": [
+				"(mathematics,&#32;stochastic process)The first hit time for the singleton set {<i>X</i><sub>0</sub>(<i>ω</i>)}, which is usually a given deterministic element of the state space, such as the origin of the coordinate system."
+			]
+		},
+		[],
+		[]
+	],
+	"homogeneous": [
         [
             "UK: /ˌhɒm.ə(ʊ)ˈd͡ʒiː.nɪəs/",
             "US: /ˌhoʊ.moʊˈd͡ʒi.ni.əs/"
@@ -139,19 +139,19 @@
                     [
                         "(algebra,&#32;of a polynomial) Such that all its nonzero terms have the same degree.",
                         "(linear algebra,&#32;by specialization,&#32;of a system of linear equations) Such that all the constant terms are zero.",
-                        "(mathematical analysis,&#32;generalizing the case of polynomial functions,&#32;of a function <svg width=\"1.279ex\" height=\"2.509ex\" style=\"vertical-align:-0.671ex\" aria-labelledby=\"MathJax-SVG-1-Title\" focusable=\"false\" role=\"img\" viewBox=\"0 -791.3 550.5 1080.4\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\"><defs aria-hidden=\"true\"><path id=\"E1-MJMATHI-66\" d=\"m118-162q2 0 6-2t11-3 12-1q13 0 24 13t16 29q10 27 34 153t46 240 22 115v3h-47q-47 0-50 2-4 3-4 10l7 28q2 5 8 5t47 1q48 0 48 1 0 2 9 50t12 58q37 165 146 165 37-2 61-22t24-53q0-36-21-52t-42-17q-44 0-44 42 0 19 11 33t24 21l9 5q-16 6-30 6-12 0-23-10t-15-28q-7-29-16-78t-16-83-7-36q0-2 55-2 45 0 52-1t11-6q1-4-2-17t-5-16q-2-5-9-5t-54-1h-56l-23-122q-48-248-67-310-27-85-70-126-37-32-73-32-32 0-58 19t-26 54q0 37 21 54t42 17q44 0 44-42 0-19-11-33t-24-21l-9-5z\"/></defs><g transform=\"scale(1 -1)\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"0\" aria-hidden=\"true\"><use xlink:href=\"#E1-MJMATHI-66\"/></g></svg>) Such that if each of <svg width=\"1.279ex\" height=\"2.509ex\" style=\"vertical-align:-0.671ex\" aria-labelledby=\"MathJax-SVG-1-Title\" focusable=\"false\" role=\"img\" viewBox=\"0 -791.3 550.5 1080.4\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\"><defs aria-hidden=\"true\"><path id=\"E1-MJMATHI-66\" d=\"m118-162q2 0 6-2t11-3 12-1q13 0 24 13t16 29q10 27 34 153t46 240 22 115v3h-47q-47 0-50 2-4 3-4 10l7 28q2 5 8 5t47 1q48 0 48 1 0 2 9 50t12 58q37 165 146 165 37-2 61-22t24-53q0-36-21-52t-42-17q-44 0-44 42 0 19 11 33t24 21l9 5q-16 6-30 6-12 0-23-10t-15-28q-7-29-16-78t-16-83-7-36q0-2 55-2 45 0 52-1t11-6q1-4-2-17t-5-16q-2-5-9-5t-54-1h-56l-23-122q-48-248-67-310-27-85-70-126-37-32-73-32-32 0-58 19t-26 54q0 37 21 54t42 17q44 0 44-42 0-19-11-33t-24-21l-9-5z\"/></defs><g transform=\"scale(1 -1)\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"0\" aria-hidden=\"true\"><use xlink:href=\"#E1-MJMATHI-66\"/></g></svg> 's inputs are multiplied by the same scalar, <svg width=\"1.279ex\" height=\"2.509ex\" style=\"vertical-align:-0.671ex\" aria-labelledby=\"MathJax-SVG-1-Title\" focusable=\"false\" role=\"img\" viewBox=\"0 -791.3 550.5 1080.4\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\"><defs aria-hidden=\"true\"><path id=\"E1-MJMATHI-66\" d=\"m118-162q2 0 6-2t11-3 12-1q13 0 24 13t16 29q10 27 34 153t46 240 22 115v3h-47q-47 0-50 2-4 3-4 10l7 28q2 5 8 5t47 1q48 0 48 1 0 2 9 50t12 58q37 165 146 165 37-2 61-22t24-53q0-36-21-52t-42-17q-44 0-44 42 0 19 11 33t24 21l9 5q-16 6-30 6-12 0-23-10t-15-28q-7-29-16-78t-16-83-7-36q0-2 55-2 45 0 52-1t11-6q1-4-2-17t-5-16q-2-5-9-5t-54-1h-56l-23-122q-48-248-67-310-27-85-70-126-37-32-73-32-32 0-58 19t-26 54q0 37 21 54t42 17q44 0 44-42 0-19-11-33t-24-21l-9-5z\"/></defs><g transform=\"scale(1 -1)\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"0\" aria-hidden=\"true\"><use xlink:href=\"#E1-MJMATHI-66\"/></g></svg> 's output is multiplied by the same scalar to some fixed power (called the <i>degree of homogeneity</i> or <i>degree</i> of <svg width=\"1.279ex\" height=\"2.509ex\" style=\"vertical-align:-0.671ex\" aria-labelledby=\"MathJax-SVG-1-Title\" focusable=\"false\" role=\"img\" viewBox=\"0 -791.3 550.5 1080.4\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\"><defs aria-hidden=\"true\"><path id=\"E1-MJMATHI-66\" d=\"m118-162q2 0 6-2t11-3 12-1q13 0 24 13t16 29q10 27 34 153t46 240 22 115v3h-47q-47 0-50 2-4 3-4 10l7 28q2 5 8 5t47 1q48 0 48 1 0 2 9 50t12 58q37 165 146 165 37-2 61-22t24-53q0-36-21-52t-42-17q-44 0-44 42 0 19 11 33t24 21l9 5q-16 6-30 6-12 0-23-10t-15-28q-7-29-16-78t-16-83-7-36q0-2 55-2 45 0 52-1t11-6q1-4-2-17t-5-16q-2-5-9-5t-54-1h-56l-23-122q-48-248-67-310-27-85-70-126-37-32-73-32-32 0-58 19t-26 54q0 37 21 54t42 17q44 0 44-42 0-19-11-33t-24-21l-9-5z\"/></defs><g transform=\"scale(1 -1)\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"0\" aria-hidden=\"true\"><use xlink:href=\"#E1-MJMATHI-66\"/></g></svg>). (Formally and more generally,&#32;of a partial function <svg width=\"1.279ex\" height=\"2.509ex\" style=\"vertical-align:-0.671ex\" aria-labelledby=\"MathJax-SVG-1-Title\" focusable=\"false\" role=\"img\" viewBox=\"0 -791.3 550.5 1080.4\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\"><defs aria-hidden=\"true\"><path id=\"E1-MJMATHI-66\" d=\"m118-162q2 0 6-2t11-3 12-1q13 0 24 13t16 29q10 27 34 153t46 240 22 115v3h-47q-47 0-50 2-4 3-4 10l7 28q2 5 8 5t47 1q48 0 48 1 0 2 9 50t12 58q37 165 146 165 37-2 61-22t24-53q0-36-21-52t-42-17q-44 0-44 42 0 19 11 33t24 21l9 5q-16 6-30 6-12 0-23-10t-15-28q-7-29-16-78t-16-83-7-36q0-2 55-2 45 0 52-1t11-6q1-4-2-17t-5-16q-2-5-9-5t-54-1h-56l-23-122q-48-248-67-310-27-85-70-126-37-32-73-32-32 0-58 19t-26 54q0 37 21 54t42 17q44 0 44-42 0-19-11-33t-24-21l-9-5z\"/></defs><g transform=\"scale(1 -1)\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"0\" aria-hidden=\"true\"><use xlink:href=\"#E1-MJMATHI-66\"/></g></svg> between vector spaces whose domain is a linear cone) Satisfying the equality <svg width=\"15.366ex\" height=\"3.176ex\" style=\"vertical-align:-0.838ex\" aria-labelledby=\"MathJax-SVG-1-Title\" focusable=\"false\" role=\"img\" viewBox=\"0 -1006.6 6615.8 1367.4\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\"><defs aria-hidden=\"true\"><path id=\"E1-MJMATHI-66\" d=\"m118-162q2 0 6-2t11-3 12-1q13 0 24 13t16 29q10 27 34 153t46 240 22 115v3h-47q-47 0-50 2-4 3-4 10l7 28q2 5 8 5t47 1q48 0 48 1 0 2 9 50t12 58q37 165 146 165 37-2 61-22t24-53q0-36-21-52t-42-17q-44 0-44 42 0 19 11 33t24 21l9 5q-16 6-30 6-12 0-23-10t-15-28q-7-29-16-78t-16-83-7-36q0-2 55-2 45 0 52-1t11-6q1-4-2-17t-5-16q-2-5-9-5t-54-1h-56l-23-122q-48-248-67-310-27-85-70-126-37-32-73-32-32 0-58 19t-26 54q0 37 21 54t42 17q44 0 44-42 0-19-11-33t-24-21l-9-5z\"/><path id=\"E1-MJMAIN-28\" d=\"m94 250q0 69 10 131t23 107 37 88 38 67 42 52 33 34 25 21h17q14 0 14-9 0-3-17-21t-41-53-49-86-42-138-17-193 17-192 41-139 49-86 42-53 17-21q0-9-15-9h-16l-28 24q-94 85-137 212t-43 264z\"/><path id=\"E1-MJMATHI-73\" d=\"m131 289q0 32 16 65t56 61 97 27q62 0 90-27t29-60q0-32-17-47t-38-16q-13 0-24 8t-12 26q0 16 9 28t17 18 13 6q1 0 1 1 0 3-7 9t-25 11-39 6q-48 0-70-26t-23-53q0-25 19-35t55-17 52-15q66-29 66-96 0-28-11-56t-33-56-63-44-94-17q-77 0-109 29t-33 68q0 39 21 56t44 17q15 0 28-9t14-31q0-26-18-44t-31-18q-2-1-3-1t-1-2q1-3 8-8t31-13 55-7q36 0 62 11t38 28 17 31 5 25q0 28-21 42t-48 17-59 15-47 35q-17 25-17 58z\"/><path id=\"E1-MJMAINB-78\" d=\"m227 0q-15 3-106 3-81 0-93-3h-7v62h96l128 151-136 169h-83v62h8q15-3 109-3 104 0 122 3h9v-62h-28l35-43q34-42 35-42 4 0 38 44l35 41h-37v62h8q15-3 106-3 81 0 93 3h7v-62h-95l-116-136 149-183 41-1h41v-62h-8q-15 3-109 3-104 0-122-3h-9v62h28q0 1-40 50t-41 51l-87-100 19-1h18v-62h-8z\"/><path id=\"E1-MJMAIN-29\" d=\"m60 749 4 1q5 0 10 0h12l28-24q94-85 137-212t43-264q0-68-10-131t-23-107-37-88-38-67-41-51-32-33-23-19q-3-3-4-4h-12q-8 0-11 0t-5 3-3 9q1 1 11 13 155 161 155 475t-155 475q-10 12-11 13 0 8 5 11z\"/><path id=\"E1-MJMAIN-3D\" d=\"m56 347q0 13 14 20h637q15-8 15-20 0-11-14-19l-318-1h-318q-16 5-16 20zm0-194q0 15 16 20h636q14-10 14-20 0-13-15-20h-637q-14 7-14 20z\"/><path id=\"E1-MJMATHI-6B\" d=\"m121 647q0 10 4 23t12 13q1 0 72 5t73 6q12 0 12-8 0-7-50-209-50-198-50-205 19 10 29 19 24 18 69 63t70 61q40 27 76 27 30 0 47-19t18-54q0-25-7-42t-19-25-21-11-18-3q-20 0-32 11t-12 29q0 25 16 41t32 21l16 3q-12 12-24 12h-4q-32-3-63-25t-73-64-66-61q2-1 15-3t24-6 26-8 27-14 22-18 17-26 6-33q0-17-5-41t-6-40q0-40 27-40 48 0 78 119 2 8 20 8h4q16 0 16-9 0-5-3-14-41-141-118-141-45 0-73 26t-28 75q0 18 3 31t3 24q0 22-14 38t-35 23-34 11-18 3h-2q-12-42-21-81t-14-58-9-37-7-24-7-13-11-9q-13-9-28-9-17 0-26 10t-9 17q0 10 37 160t73 295l37 145q1 13-7 16t-39 5h-5q-10 0-13 0t-7 3-3 7z\"/></defs><g transform=\"scale(1 -1)\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"0\" aria-hidden=\"true\"><use xlink:href=\"#E1-MJMATHI-66\"/><use x=\"550\" xlink:href=\"#E1-MJMAIN-28\"/><use x=\"940\" xlink:href=\"#E1-MJMATHI-73\"/><use x=\"1409\" xlink:href=\"#E1-MJMAINB-78\"/><use x=\"2017\" xlink:href=\"#E1-MJMAIN-29\"/><use x=\"2684\" xlink:href=\"#E1-MJMAIN-3D\"/><g transform=\"translate(3740)\"><use xlink:href=\"#E1-MJMATHI-73\"/><use transform=\"scale(.707)\" x=\"663\" y=\"583\" xlink:href=\"#E1-MJMATHI-6B\"/></g><use x=\"4678\" xlink:href=\"#E1-MJMATHI-66\"/><use x=\"5229\" xlink:href=\"#E1-MJMAIN-28\"/><use x=\"5618\" xlink:href=\"#E1-MJMAINB-78\"/><use x=\"6226\" xlink:href=\"#E1-MJMAIN-29\"/></g></svg> for some integer <svg width=\"1.211ex\" height=\"2.176ex\" style=\"vertical-align:-0.338ex\" aria-labelledby=\"MathJax-SVG-1-Title\" focusable=\"false\" role=\"img\" viewBox=\"0 -791.3 521.5 936.9\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\"><defs aria-hidden=\"true\"><path id=\"E1-MJMATHI-6B\" d=\"m121 647q0 10 4 23t12 13q1 0 72 5t73 6q12 0 12-8 0-7-50-209-50-198-50-205 19 10 29 19 24 18 69 63t70 61q40 27 76 27 30 0 47-19t18-54q0-25-7-42t-19-25-21-11-18-3q-20 0-32 11t-12 29q0 25 16 41t32 21l16 3q-12 12-24 12h-4q-32-3-63-25t-73-64-66-61q2-1 15-3t24-6 26-8 27-14 22-18 17-26 6-33q0-17-5-41t-6-40q0-40 27-40 48 0 78 119 2 8 20 8h4q16 0 16-9 0-5-3-14-41-141-118-141-45 0-73 26t-28 75q0 18 3 31t3 24q0 22-14 38t-35 23-34 11-18 3h-2q-12-42-21-81t-14-58-9-37-7-24-7-13-11-9q-13-9-28-9-17 0-26 10t-9 17q0 10 37 160t73 295l37 145q1 13-7 16t-39 5h-5q-10 0-13 0t-7 3-3 7z\"/></defs><g transform=\"scale(1 -1)\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"0\" aria-hidden=\"true\"><use xlink:href=\"#E1-MJMATHI-6B\"/></g></svg> and for all <svg width=\"1.411ex\" height=\"1.676ex\" style=\"vertical-align:-0.338ex\" aria-labelledby=\"MathJax-SVG-1-Title\" focusable=\"false\" role=\"img\" viewBox=\"0 -576.1 607.5 721.6\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\"><defs aria-hidden=\"true\"><path id=\"E1-MJMAINB-78\" d=\"m227 0q-15 3-106 3-81 0-93-3h-7v62h96l128 151-136 169h-83v62h8q15-3 109-3 104 0 122 3h9v-62h-28l35-43q34-42 35-42 4 0 38 44l35 41h-37v62h8q15-3 106-3 81 0 93 3h7v-62h-95l-116-136 149-183 41-1h41v-62h-8q-15 3-109 3-104 0-122-3h-9v62h28q0 1-40 50t-41 51l-87-100 19-1h18v-62h-8z\"/></defs><g transform=\"scale(1 -1)\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"0\" aria-hidden=\"true\"><use xlink:href=\"#E1-MJMAINB-78\"/></g></svg> in the domain and <svg width=\"1.09ex\" height=\"1.676ex\" style=\"vertical-align:-0.338ex\" aria-labelledby=\"MathJax-SVG-1-Title\" focusable=\"false\" role=\"img\" viewBox=\"0 -576.1 469.5 721.6\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\"><defs aria-hidden=\"true\"><path id=\"E1-MJMATHI-73\" d=\"m131 289q0 32 16 65t56 61 97 27q62 0 90-27t29-60q0-32-17-47t-38-16q-13 0-24 8t-12 26q0 16 9 28t17 18 13 6q1 0 1 1 0 3-7 9t-25 11-39 6q-48 0-70-26t-23-53q0-25 19-35t55-17 52-15q66-29 66-96 0-28-11-56t-33-56-63-44-94-17q-77 0-109 29t-33 68q0 39 21 56t44 17q15 0 28-9t14-31q0-26-18-44t-31-18q-2-1-3-1t-1-2q1-3 8-8t31-13 55-7q36 0 62 11t38 28 17 31 5 25q0 28-21 42t-48 17-59 15-47 35q-17 25-17 58z\"/></defs><g transform=\"scale(1 -1)\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"0\" aria-hidden=\"true\"><use xlink:href=\"#E1-MJMATHI-73\"/></g></svg> scalars.",
+                        "(mathematical analysis,&#32;generalizing the case of polynomial functions,&#32;of a function <svg width=\".567em\" height=\".936em\" style=\"vertical-align:-0.225em\" viewBox=\"0 -72.1 58.7 95.6\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"m19-46.7h8.6q0.9-4.2 1.95-8.1t2.75-7q1.3-2.4 3.2-4.5t4.85-3.45 7.25-1.35q4.6 0 7.05 2.05t2.45 5.25q0 2.2-1.2 3.3t-2.8 1.1q-2 0-2.9-1.15t-1.1-2.75q-0.3-1.9-0.75-3.4t-2.25-1.5q-3.8 0-5.9 4t-3.2 10.4l-1.2 7.1h9.5l-0.6 4.1h-9.4l-5.7 34.1q-0.4 2.6-1.25 6.5t-2.35 8.15-3.65 7.95-5.25 6.05-7.2 2.35q-4.8 0-6.85-2.3t-2.05-4.9q0-2.1 1.05-3.5t2.95-1.4q2.3 0 3.1 1.35t1 3.1 0.6 3.1 1.8 1.35q2 0 3.5-2.6t2.6-6.45 1.8-7.65 1.1-6.3l6.5-38.9h-8.4z\" fill=\"currentColor\"/></svg>) Such that if each of <svg width=\".567em\" height=\".936em\" style=\"vertical-align:-0.225em\" viewBox=\"0 -72.1 58.7 95.6\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"m19-46.7h8.6q0.9-4.2 1.95-8.1t2.75-7q1.3-2.4 3.2-4.5t4.85-3.45 7.25-1.35q4.6 0 7.05 2.05t2.45 5.25q0 2.2-1.2 3.3t-2.8 1.1q-2 0-2.9-1.15t-1.1-2.75q-0.3-1.9-0.75-3.4t-2.25-1.5q-3.8 0-5.9 4t-3.2 10.4l-1.2 7.1h9.5l-0.6 4.1h-9.4l-5.7 34.1q-0.4 2.6-1.25 6.5t-2.35 8.15-3.65 7.95-5.25 6.05-7.2 2.35q-4.8 0-6.85-2.3t-2.05-4.9q0-2.1 1.05-3.5t2.95-1.4q2.3 0 3.1 1.35t1 3.1 0.6 3.1 1.8 1.35q2 0 3.5-2.6t2.6-6.45 1.8-7.65 1.1-6.3l6.5-38.9h-8.4z\" fill=\"currentColor\"/></svg> 's inputs are multiplied by the same scalar, <svg width=\".567em\" height=\".936em\" style=\"vertical-align:-0.225em\" viewBox=\"0 -72.1 58.7 95.6\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"m19-46.7h8.6q0.9-4.2 1.95-8.1t2.75-7q1.3-2.4 3.2-4.5t4.85-3.45 7.25-1.35q4.6 0 7.05 2.05t2.45 5.25q0 2.2-1.2 3.3t-2.8 1.1q-2 0-2.9-1.15t-1.1-2.75q-0.3-1.9-0.75-3.4t-2.25-1.5q-3.8 0-5.9 4t-3.2 10.4l-1.2 7.1h9.5l-0.6 4.1h-9.4l-5.7 34.1q-0.4 2.6-1.25 6.5t-2.35 8.15-3.65 7.95-5.25 6.05-7.2 2.35q-4.8 0-6.85-2.3t-2.05-4.9q0-2.1 1.05-3.5t2.95-1.4q2.3 0 3.1 1.35t1 3.1 0.6 3.1 1.8 1.35q2 0 3.5-2.6t2.6-6.45 1.8-7.65 1.1-6.3l6.5-38.9h-8.4z\" fill=\"currentColor\"/></svg> 's output is multiplied by the same scalar to some fixed power (called the <i>degree of homogeneity</i> or <i>degree</i> of <svg width=\".567em\" height=\".936em\" style=\"vertical-align:-0.225em\" viewBox=\"0 -72.1 58.7 95.6\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"m19-46.7h8.6q0.9-4.2 1.95-8.1t2.75-7q1.3-2.4 3.2-4.5t4.85-3.45 7.25-1.35q4.6 0 7.05 2.05t2.45 5.25q0 2.2-1.2 3.3t-2.8 1.1q-2 0-2.9-1.15t-1.1-2.75q-0.3-1.9-0.75-3.4t-2.25-1.5q-3.8 0-5.9 4t-3.2 10.4l-1.2 7.1h9.5l-0.6 4.1h-9.4l-5.7 34.1q-0.4 2.6-1.25 6.5t-2.35 8.15-3.65 7.95-5.25 6.05-7.2 2.35q-4.8 0-6.85-2.3t-2.05-4.9q0-2.1 1.05-3.5t2.95-1.4q2.3 0 3.1 1.35t1 3.1 0.6 3.1 1.8 1.35q2 0 3.5-2.6t2.6-6.45 1.8-7.65 1.1-6.3l6.5-38.9h-8.4z\" fill=\"currentColor\"/></svg>). (Formally and more generally,&#32;of a partial function <svg width=\".567em\" height=\".936em\" style=\"vertical-align:-0.225em\" viewBox=\"0 -72.1 58.7 95.6\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"m19-46.7h8.6q0.9-4.2 1.95-8.1t2.75-7q1.3-2.4 3.2-4.5t4.85-3.45 7.25-1.35q4.6 0 7.05 2.05t2.45 5.25q0 2.2-1.2 3.3t-2.8 1.1q-2 0-2.9-1.15t-1.1-2.75q-0.3-1.9-0.75-3.4t-2.25-1.5q-3.8 0-5.9 4t-3.2 10.4l-1.2 7.1h9.5l-0.6 4.1h-9.4l-5.7 34.1q-0.4 2.6-1.25 6.5t-2.35 8.15-3.65 7.95-5.25 6.05-7.2 2.35q-4.8 0-6.85-2.3t-2.05-4.9q0-2.1 1.05-3.5t2.95-1.4q2.3 0 3.1 1.35t1 3.1 0.6 3.1 1.8 1.35q2 0 3.5-2.6t2.6-6.45 1.8-7.65 1.1-6.3l6.5-38.9h-8.4z\" fill=\"currentColor\"/></svg> between vector spaces whose domain is a linear cone) Satisfying the equality <svg width=\"6.345em\" height=\"1.107em\" style=\"vertical-align:-0.225em\" viewBox=\"0 -89.22 636.51 112.72\" xmlns=\"http://www.w3.org/2000/svg\"><g fill=\"currentColor\"><path d=\"m19-46.7h8.6q0.9-4.2 1.95-8.1t2.75-7q1.3-2.4 3.2-4.5t4.85-3.45 7.25-1.35q4.6 0 7.05 2.05t2.45 5.25q0 2.2-1.2 3.3t-2.8 1.1q-2 0-2.9-1.15t-1.1-2.75q-0.3-1.9-0.75-3.4t-2.25-1.5q-3.8 0-5.9 4t-3.2 10.4l-1.2 7.1h9.5l-0.6 4.1h-9.4l-5.7 34.1q-0.4 2.6-1.25 6.5t-2.35 8.15-3.65 7.95-5.25 6.05-7.2 2.35q-4.8 0-6.85-2.3t-2.05-4.9q0-2.1 1.05-3.5t2.95-1.4q2.3 0 3.1 1.35t1 3.1 0.6 3.1 1.8 1.35q2 0 3.5-2.6t2.6-6.45 1.8-7.65 1.1-6.3l6.5-38.9h-8.4z\"/><path d=\"m62.2-27q0-16.7 7.25-28.5t19.35-18.1l1.6 2.6q-10.9 7.4-15.45 18.05t-4.55 25.95 4.55 25.95 15.45 18.05l-1.6 2.6q-12.1-6.3-19.35-18.1t-7.25-28.5z\"/><path d=\"m131.2-47.9-2.3 15.6h-2.4q-0.2-5.8-2.65-9.2t-6.85-3.4q-3.9 0-5.6 2.1t-1.7 4.3q0 2.1 1.45 4.05t3.65 4 4.4 4.45q3.2 3.4 5.55 6.65t2.35 8.05q0 2.9-1.45 5.75t-4.75 4.75-9 1.9q-4.7 0-7.55-1.15t-3.95-1.55h-0.3l-2.4 2.7h-2.2l2.6-16.7h2.5q0.8 6.5 3.05 9.9t7.35 3.4q3.5 0 5.65-1.7t2.15-5.6q0-4.1-2.25-6.95t-5.15-5.55q-2-2-4.05-3.9t-3.4-4.25-1.35-5.45q0-5.1 3.4-8.65t10.2-3.55q4 0 6.65 1.1t3.55 1.6h0.3l2.6-2.7z\"/><path d=\"m150.8 0h-18.1v-4q2.6 0 4.15-1.2t4.15-4l13.1-13.8-10.9-14.2q-2.7-3.5-4.9-4.9t-5.2-1.4v-3.8h27.2v3.8q-4 0-4 2.1 0 0.7 0.35 1.45t1.45 2.3 3.2 4.65l2 3.4h0.4l4.3-5.5q2.1-2.6 2.6-3.75t0.5-2.35q0-2.3-4.1-2.3v-3.8h18.1v3.8q-2.5 0-4.1 1.15t-3.6 3.35l-11.3 12.6 12.5 16.1q2.3 3.1 3.9 4.7t4.7 1.6v4h-27.1v-4q2.6 0 3.6-0.65t1-2.15q0-1.4-1.1-2.8l-6.6-10.1h-0.4l-7.7 9.4q-1 1.2-1.65 2.25t-0.65 2.15q0 1 0.95 1.45t3.25 0.45z\"/><path d=\"m218.7-27q0 16.7-7.25 28.5t-19.35 18.1l-1.6-2.6q11-7.4 15.5-18.05t4.5-25.95-4.5-25.95-15.5-18.05l1.6-2.6q12.1 6.3 19.35 18.1t7.25 28.5z\"/><path d=\"m326.03-32.7h-59.6v-6.8h59.6zm0 20.4h-59.6v-6.7h59.6z\"/><path d=\"m407.06-47.9-2.3 15.6h-2.4q-0.2-5.8-2.65-9.2t-6.85-3.4q-3.9 0-5.6 2.1t-1.7 4.3q0 2.1 1.45 4.05t3.65 4 4.4 4.45q3.2 3.4 5.55 6.65t2.35 8.05q0 2.9-1.45 5.75t-4.75 4.75-9 1.9q-4.7 0-7.55-1.15t-3.95-1.55h-0.3l-2.4 2.7h-2.2l2.6-16.7h2.5q0.8 6.5 3.05 9.9t7.35 3.4q3.5 0 5.65-1.7t2.15-5.6q0-4.1-2.25-6.95t-5.15-5.55q-2-2-4.05-3.9t-3.4-4.25-1.35-5.45q0-5.1 3.4-8.65t10.2-3.55q4 0 6.65 1.1t3.55 1.6h0.3l2.6-2.7z\"/><path d=\"m428.37-88.22-6.58 33.88h0.49l12.25-10.64q0.77-0.63 1.33-1.295t0.56-1.645-1.19-1.365-2.45-0.385l0.28-2.17h16.87l-0.28 2.17q-3.64 0.14-5.845 1.61t-4.375 3.29l-8.61 7.21 5.46 12.53q0.77 1.96 1.75 3.22t2.38 1.26q2.1 0 3.5-1.26t2.8-3.01l1.75 1.26q-0.07 0.07-0.21 0.42-0.49 0.7-1.4 2.065t-2.24 2.73-3.15 2.31-4.06 0.945q-1.96-0.07-3.22-1.12t-1.995-2.45-1.225-2.31l-5.39-12.67-4.48 3.85-2.66 13.79h-6.58l8.68-44.24t0.105-0.805 0.105-1.715q0-0.77-0.49-1.645t-2.03-0.875q-0.98 0-1.715 0.07t-0.735 0.07v-2.31l10.08-0.77z\"/><path d=\"m469.91-46.7h8.6q0.9-4.2 1.95-8.1t2.75-7q1.3-2.4 3.2-4.5t4.85-3.45 7.25-1.35q4.6 0 7.05 2.05t2.45 5.25q0 2.2-1.2 3.3t-2.8 1.1q-2 0-2.9-1.15t-1.1-2.75q-0.3-1.9-0.75-3.4t-2.25-1.5q-3.8 0-5.9 4t-3.2 10.4l-1.2 7.1h9.5l-0.6 4.1h-9.4l-5.7 34.1q-0.4 2.6-1.25 6.5t-2.35 8.15-3.65 7.95-5.25 6.05-7.2 2.35q-4.8 0-6.85-2.3t-2.05-4.9q0-2.1 1.05-3.5t2.95-1.4q2.3 0 3.1 1.35t1 3.1 0.6 3.1 1.8 1.35q2 0 3.5-2.6t2.6-6.45 1.8-7.65 1.1-6.3l6.5-38.9h-8.4z\"/><path d=\"m513.11-27q0-16.7 7.25-28.5t19.35-18.1l1.6 2.6q-10.9 7.4-15.45 18.05t-4.55 25.95 4.55 25.95 15.45 18.05l-1.6 2.6q-12.1-6.3-19.35-18.1t-7.25-28.5z\"/><path d=\"m563.11 0h-18.1v-4q2.6 0 4.15-1.2t4.15-4l13.1-13.8-10.9-14.2q-2.7-3.5-4.9-4.9t-5.2-1.4v-3.8h27.2v3.8q-4 0-4 2.1 0 0.7 0.35 1.45t1.45 2.3 3.2 4.65l2 3.4h0.4l4.3-5.5q2.1-2.6 2.6-3.75t0.5-2.35q0-2.3-4.1-2.3v-3.8h18.1v3.8q-2.5 0-4.1 1.15t-3.6 3.35l-11.3 12.6 12.5 16.1q2.3 3.1 3.9 4.7t4.7 1.6v4h-27.1v-4q2.6 0 3.6-0.65t1-2.15q0-1.4-1.1-2.8l-6.6-10.1h-0.4l-7.7 9.4q-1 1.2-1.65 2.25t-0.65 2.15q0 1 0.95 1.45t3.25 0.45z\"/><path d=\"m631.01-27q0 16.7-7.25 28.5t-19.35 18.1l-1.6-2.6q11-7.4 15.5-18.05t4.5-25.95-4.5-25.95-15.5-18.05l1.6-2.6q12.1 6.3 19.35 18.1t7.25 28.5z\"/></g></svg> for some integer <svg width=\".492em\" height=\".715em\" style=\"vertical-align:-0.010em\" viewBox=\"3.1 -71.5 51.2 73.5\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"m25.6-70.5-8.9 46.7h0.5l15.6-14.1q1.1-0.9 1.75-1.8t0.65-1.9q0-1.6-1.35-2.1t-3.15-0.5l0.3-2.5h21.5l-0.3 2.5q-5.1 0.1-7.9 1.9t-5.3 4.1l-11.1 9.8 7.4 17.2q1.1 2.5 2.15 3.95t3.25 1.45q2.6 0 4.45-1.75t3.45-4.05l2.1 1.4q-0.4 0.7-1.5 2.5t-2.9 3.8-4.15 3.45-5.25 1.45q-2.5 0-4.1-1.2t-2.55-3-1.75-3.6l-6.9-16.7-5.8 5.1-3.5 18.4h-8.2l11.8-60.8t0.15-1 0.15-2q0-3.2-3.5-3.2-0.9 0-2 0.1t-1.1 0.1v-2.6l13.8-1.1z\" fill=\"currentColor\"/></svg> and for all <svg width=\".548em\" height=\".473em\" style=\"vertical-align:0.000em\" viewBox=\"-.3 -48.3 56.8 49.3\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"m18.8 0h-18.1v-4q2.6 0 4.15-1.2t4.15-4l13.1-13.8-10.9-14.2q-2.7-3.5-4.9-4.9t-5.2-1.4v-3.8h27.2v3.8q-4 0-4 2.1 0 0.7 0.35 1.45t1.45 2.3 3.2 4.65l2 3.4h0.4l4.3-5.5q2.1-2.6 2.6-3.75t0.5-2.35q0-2.3-4.1-2.3v-3.8h18.1v3.8q-2.5 0-4.1 1.15t-3.6 3.35l-11.3 12.6 12.5 16.1q2.3 3.1 3.9 4.7t4.7 1.6v4h-27.1v-4q2.6 0 3.6-0.65t1-2.15q0-1.4-1.1-2.8l-6.6-10.1h-0.4l-7.7 9.4q-1 1.2-1.65 2.25t-0.65 2.15q0 1 0.95 1.45t3.25 0.45z\" fill=\"currentColor\"/></svg> in the domain and <svg width=\".365em\" height=\".49em\" style=\"vertical-align:-0.011em\" viewBox=\"1.1 -48.9 38.5 51\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"m37.8-47.9-2.3 15.6h-2.4q-0.2-5.8-2.65-9.2t-6.85-3.4q-3.9 0-5.6 2.1t-1.7 4.3q0 2.1 1.45 4.05t3.65 4 4.4 4.45q3.2 3.4 5.55 6.65t2.35 8.05q0 2.9-1.45 5.75t-4.75 4.75-9 1.9q-4.7 0-7.55-1.15t-3.95-1.55h-0.3l-2.4 2.7h-2.2l2.6-16.7h2.5q0.8 6.5 3.05 9.9t7.35 3.4q3.5 0 5.65-1.7t2.15-5.6q0-4.1-2.25-6.95t-5.15-5.55q-2-2-4.05-3.9t-3.4-4.25-1.35-5.45q0-5.1 3.4-8.65t10.2-3.55q4 0 6.65 1.1t3.55 1.6h0.3l2.6-2.7z\" fill=\"currentColor\"/></svg> scalars.",
                         "In ordinary differential equations (by analogy with the case for polynomial and functional homogeneity)&#58;"
                     ],
                     "In abstract algebra and geometry&#58;",
                     [
                         "(ring theory,&#32;of an element of a graded ring) Belonging to one of the summands of the grading (<i>if the ring is graded over the natural numbers and the element is in the </i>k<i>th summand, it is said to be </i>homogeneous<i> of </i>degree k<i>; if the ring is graded over a commutative monoid </i>I<i>, and the element is an element of the </i>i<i>th summand, it is said to be </i>of grade<i> i</i>)",
-                        "(<i>of a linear map <svg width=\"1.279ex\" height=\"2.509ex\" style=\"vertical-align:-0.671ex\" aria-labelledby=\"MathJax-SVG-1-Title\" focusable=\"false\" role=\"img\" viewBox=\"0 -791.3 550.5 1080.4\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\"><defs aria-hidden=\"true\"><path id=\"E1-MJMATHI-66\" d=\"m118-162q2 0 6-2t11-3 12-1q13 0 24 13t16 29q10 27 34 153t46 240 22 115v3h-47q-47 0-50 2-4 3-4 10l7 28q2 5 8 5t47 1q48 0 48 1 0 2 9 50t12 58q37 165 146 165 37-2 61-22t24-53q0-36-21-52t-42-17q-44 0-44 42 0 19 11 33t24 21l9 5q-16 6-30 6-12 0-23-10t-15-28q-7-29-16-78t-16-83-7-36q0-2 55-2 45 0 52-1t11-6q1-4-2-17t-5-16q-2-5-9-5t-54-1h-56l-23-122q-48-248-67-310-27-85-70-126-37-32-73-32-32 0-58 19t-26 54q0 37 21 54t42 17q44 0 44-42 0-19-11-33t-24-21l-9-5z\"/></defs><g transform=\"scale(1 -1)\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"0\" aria-hidden=\"true\"><use xlink:href=\"#E1-MJMATHI-66\"/></g></svg> between vector spaces graded by a commutative monoid <svg width=\"1.172ex\" height=\"2.176ex\" style=\"vertical-align:-0.338ex\" aria-labelledby=\"MathJax-SVG-1-Title\" focusable=\"false\" role=\"img\" viewBox=\"0 -791.3 504.5 936.9\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\"><defs aria-hidden=\"true\"><path id=\"E1-MJMATHI-49\" d=\"m43 1q-17 0-17 9 0 2 3 14 5 19 10 21 3 1 15 1h6q60 0 76 7 1 0 2 1 5 2 11 23t49 196q12 45 18 71 70 280 70 282-2 4-2 5-10 6-71 6h-20q-9 6-4 25 4 15 6 18t14 3h4q72-2 146-2 122 0 128 2h10q7-7 7-11t-3-17-7-16q-3-2-23-2-31 0-64-3-14-3-19-11-7-14-51-191-11-47-22-91-70-276-70-282 0-7 10-9t52-4h32q6-8 6-9t-3-18q-4-13-10-19h-16q-37 2-137 2-36 0-66 0t-48 0-22-1z\"/></defs><g transform=\"scale(1 -1)\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"0\" aria-hidden=\"true\"><use xlink:href=\"#E1-MJMATHI-49\"/></g></svg></i>) Which respects the grading of its domain and codomain. <i>Formally:</i> Satisfying <svg width=\"13.401ex\" height=\"3.009ex\" style=\"vertical-align:-1.005ex\" aria-labelledby=\"MathJax-SVG-1-Title\" focusable=\"false\" role=\"img\" viewBox=\"0 -863.1 5769.7 1295.7\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\"><defs aria-hidden=\"true\"><path id=\"E1-MJMATHI-66\" d=\"m118-162q2 0 6-2t11-3 12-1q13 0 24 13t16 29q10 27 34 153t46 240 22 115v3h-47q-47 0-50 2-4 3-4 10l7 28q2 5 8 5t47 1q48 0 48 1 0 2 9 50t12 58q37 165 146 165 37-2 61-22t24-53q0-36-21-52t-42-17q-44 0-44 42 0 19 11 33t24 21l9 5q-16 6-30 6-12 0-23-10t-15-28q-7-29-16-78t-16-83-7-36q0-2 55-2 45 0 52-1t11-6q1-4-2-17t-5-16q-2-5-9-5t-54-1h-56l-23-122q-48-248-67-310-27-85-70-126-37-32-73-32-32 0-58 19t-26 54q0 37 21 54t42 17q44 0 44-42 0-19-11-33t-24-21l-9-5z\"/><path id=\"E1-MJMAIN-28\" d=\"m94 250q0 69 10 131t23 107 37 88 38 67 42 52 33 34 25 21h17q14 0 14-9 0-3-17-21t-41-53-49-86-42-138-17-193 17-192 41-139 49-86 42-53 17-21q0-9-15-9h-16l-28 24q-94 85-137 212t-43 264z\"/><path id=\"E1-MJMATHI-56\" d=\"m52 648q0 22 13 35h11q42-3 105-3 118 0 139 3h10q6-6 6-9t-2-18q-5-15-9-19h-21q-22-2-30-2-29-5-32-15 0-2 29-251t30-251l73 117q73 117 146 236t75 123q4 7 4 15 0 24-44 28-18 0-18 11 0 1 2 13 3 14 6 18t13 4q2 0 12 0t34-1 64-1q69 0 87 2h7q7-7 7-11 0-17-9-32-3-3-17-3-13-1-24-2t-21-5-16-7-12-8-10-7-8-9-7-7l-193-310q-180-291-186-298-3-2-7-5l-18-1h-7q-18 0-18 7-3 6-39 320-38 318-39 321-5 11-62 11h-17q-7 5-7 11z\"/><path id=\"E1-MJMATHI-6A\" d=\"m297 596q0 31 21 48t43 17q17 0 28-10t14-28q0-28-19-47t-44-19q-18 0-30 10t-13 29zm-9-220q0 29-26 29-22 0-42-12t-35-31-24-37-17-32l-7-14q-2-1-16-1h-14q-6 6-6 8t4 13q21 49 59 92t88 50q1 0 8 0t12 1q24-1 44-10 25-14 38-31t13-53v-16l-49-199q-51-200-54-208-18-50-70-89t-119-40q-50 0-68 21t-19 46q0 27 19 46t46 20q17 0 29-10t13-31q0-36-32-55 6-1 14-1 34 0 62 28t43 66l11 42q11 43 26 104t32 125 27 111 11 57q0 7-1 11z\"/><path id=\"E1-MJMAIN-29\" d=\"m60 749 4 1q5 0 10 0h12l28-24q94-85 137-212t43-264q0-68-10-131t-23-107-37-88-38-67-41-51-32-33-23-19q-3-3-4-4h-12q-8 0-11 0t-5 3-3 9q1 1 11 13 155 161 155 475t-155 475q-10 12-11 13 0 8 5 11z\"/><path id=\"E1-MJMAIN-2286\" d=\"m84 346q0 122 82 200t194 89q1 0 10 0t25 0 35 1 45 0 49 0h155q15-8 15-20 0-9-13-19l-159-1h-81q-75 0-103-4t-72-24q-22-11-42-26t-45-42-40-67-15-87v-5q0-88 61-156 59-64 143-82 20-5 38-5t156-2h159q13-10 13-20 0-12-15-20h-153q-16 0-46 0t-46-1q-84 0-145 16t-117 70q-88 82-88 205zm20-477t0 13 14 20h561q15-8 15-20t-15-20h-561q-14 7-14 20z\"/><path id=\"E1-MJMATHI-57\" d=\"m436 683q14 0 50-1t67-2q51 0 85 1t39 1q18 0 18-8 0-4-3-15-5-18-9-20t-22-2q-25-1-40-5t-21-8-3-9q0-12 16-238t16-239l2 3q2 3 6 10t12 19 17 30 24 41 30 54 39 67q104 184 118 210t15 32q0 15-19 24t-42 9q-14 0-14 10 0 3 2 13 4 16 6 19t14 3q3 0 17 0t39 0 54-1q66 0 85 2 14 0 14-11 0-6-3-17t-7-15-10-3q-22 0-40-6t-30-14-19-17-12-16l-4-6-169-296q-168-296-169-297-6-7-24-7-15 0-19 5-3 3-19 246t-17 251l-12-18q-22-37-128-223-144-252-146-254t-5-4q-5-3-18-3-19 0-21 7 0 3-22 319t-23 318q-2 9-10 11t-39 4h-24q-7 7-7 11 1 23 13 35h12q42-3 100-3 125 0 137 3h10q6-6 6-9t-2-18q-5-15-9-19h-21q-61-3-65-17 30-460 34-484l235 414-2 37q-3 42-10 45-6 4-42 5-19 0-25 2t-6 9q0 2 2 12 1 4 2 9t1 7 3 4 4 2 8 1z\"/><path id=\"E1-MJMATHI-69\" d=\"m184 600q0 24 19 42t44 19q18 0 30-12t13-30q0-23-20-42t-44-20q-15 0-28 10t-14 33zm-163-313q0 8 9 31t24 51 44 51 60 22q39 0 65-23t27-62q0-17-14-56t-40-105-42-113q-5-22-5-32 0-25 17-25 9 0 19 3t23 14 27 35 25 59q3 12 5 14t17 2q20 0 20-10 0-8-9-31t-25-51-45-50-62-22q-32 0-59 21t-28 64q0 17 5 32t43 114q38 101 44 121t7 39q0 24-17 24h-2q-30 0-55-33t-38-84q-1-1-2-3t-1-3-2-2-3-1-4 0-8 0h-14q-6 6-6 9z\"/><path id=\"E1-MJMAIN-2B\" d=\"m56 237t0 13 14 20h299v150l1 150q10 13 19 13 13 0 20-15v-298h298q15-8 15-20t-15-20h-298v-298q-8-14-18-14h-4q-12 0-18 14v298h-299q-14 7-14 20z\"/></defs><g transform=\"scale(1 -1)\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"0\" aria-hidden=\"true\"><use xlink:href=\"#E1-MJMATHI-66\"/><use x=\"550\" xlink:href=\"#E1-MJMAIN-28\"/><g transform=\"translate(940)\"><use xlink:href=\"#E1-MJMATHI-56\"/><use transform=\"scale(.707)\" x=\"825\" y=\"-213\" xlink:href=\"#E1-MJMATHI-6A\"/></g><use x=\"1915\" xlink:href=\"#E1-MJMAIN-29\"/><use x=\"2582\" xlink:href=\"#E1-MJMAIN-2286\"/><g transform=\"translate(3638)\"><use xlink:href=\"#E1-MJMATHI-57\"/><g transform=\"translate(944,-150)\"><use transform=\"scale(.707)\" xlink:href=\"#E1-MJMATHI-69\"/><use transform=\"scale(.707)\" x=\"345\" xlink:href=\"#E1-MJMAIN-2B\"/><use transform=\"scale(.707)\" x=\"1124\" xlink:href=\"#E1-MJMATHI-6A\"/></g></g></g></svg> for fixed <svg width=\".802ex\" height=\"2.176ex\" style=\"vertical-align:-0.338ex\" aria-labelledby=\"MathJax-SVG-1-Title\" focusable=\"false\" role=\"img\" viewBox=\"0 -791.3 345.5 936.9\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\"><defs aria-hidden=\"true\"><path id=\"E1-MJMATHI-69\" d=\"m184 600q0 24 19 42t44 19q18 0 30-12t13-30q0-23-20-42t-44-20q-15 0-28 10t-14 33zm-163-313q0 8 9 31t24 51 44 51 60 22q39 0 65-23t27-62q0-17-14-56t-40-105-42-113q-5-22-5-32 0-25 17-25 9 0 19 3t23 14 27 35 25 59q3 12 5 14t17 2q20 0 20-10 0-8-9-31t-25-51-45-50-62-22q-32 0-59 21t-28 64q0 17 5 32t43 114q38 101 44 121t7 39q0 24-17 24h-2q-30 0-55-33t-38-84q-1-1-2-3t-1-3-2-2-3-1-4 0-8 0h-14q-6 6-6 9z\"/></defs><g transform=\"scale(1 -1)\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"0\" aria-hidden=\"true\"><use xlink:href=\"#E1-MJMATHI-69\"/></g></svg> (called the <i>degree</i> or <i>grade</i> of <svg width=\"1.279ex\" height=\"2.509ex\" style=\"vertical-align:-0.671ex\" aria-labelledby=\"MathJax-SVG-1-Title\" focusable=\"false\" role=\"img\" viewBox=\"0 -791.3 550.5 1080.4\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\"><defs aria-hidden=\"true\"><path id=\"E1-MJMATHI-66\" d=\"m118-162q2 0 6-2t11-3 12-1q13 0 24 13t16 29q10 27 34 153t46 240 22 115v3h-47q-47 0-50 2-4 3-4 10l7 28q2 5 8 5t47 1q48 0 48 1 0 2 9 50t12 58q37 165 146 165 37-2 61-22t24-53q0-36-21-52t-42-17q-44 0-44 42 0 19 11 33t24 21l9 5q-16 6-30 6-12 0-23-10t-15-28q-7-29-16-78t-16-83-7-36q0-2 55-2 45 0 52-1t11-6q1-4-2-17t-5-16q-2-5-9-5t-54-1h-56l-23-122q-48-248-67-310-27-85-70-126-37-32-73-32-32 0-58 19t-26 54q0 37 21 54t42 17q44 0 44-42 0-19-11-33t-24-21l-9-5z\"/></defs><g transform=\"scale(1 -1)\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"0\" aria-hidden=\"true\"><use xlink:href=\"#E1-MJMATHI-66\"/></g></svg>), <svg width=\"2.265ex\" height=\"2.843ex\" style=\"vertical-align:-1.005ex\" aria-labelledby=\"MathJax-SVG-1-Title\" focusable=\"false\" role=\"img\" viewBox=\"0 -791.3 975.2 1223.9\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\"><defs aria-hidden=\"true\"><path id=\"E1-MJMATHI-56\" d=\"m52 648q0 22 13 35h11q42-3 105-3 118 0 139 3h10q6-6 6-9t-2-18q-5-15-9-19h-21q-22-2-30-2-29-5-32-15 0-2 29-251t30-251l73 117q73 117 146 236t75 123q4 7 4 15 0 24-44 28-18 0-18 11 0 1 2 13 3 14 6 18t13 4q2 0 12 0t34-1 64-1q69 0 87 2h7q7-7 7-11 0-17-9-32-3-3-17-3-13-1-24-2t-21-5-16-7-12-8-10-7-8-9-7-7l-193-310q-180-291-186-298-3-2-7-5l-18-1h-7q-18 0-18 7-3 6-39 320-38 318-39 321-5 11-62 11h-17q-7 5-7 11z\"/><path id=\"E1-MJMATHI-6A\" d=\"m297 596q0 31 21 48t43 17q17 0 28-10t14-28q0-28-19-47t-44-19q-18 0-30 10t-13 29zm-9-220q0 29-26 29-22 0-42-12t-35-31-24-37-17-32l-7-14q-2-1-16-1h-14q-6 6-6 8t4 13q21 49 59 92t88 50q1 0 8 0t12 1q24-1 44-10 25-14 38-31t13-53v-16l-49-199q-51-200-54-208-18-50-70-89t-119-40q-50 0-68 21t-19 46q0 27 19 46t46 20q17 0 29-10t13-31q0-36-32-55 6-1 14-1 34 0 62 28t43 66l11 42q11 43 26 104t32 125 27 111 11 57q0 7-1 11z\"/></defs><g transform=\"scale(1 -1)\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"0\" aria-hidden=\"true\"><use xlink:href=\"#E1-MJMATHI-56\"/><use transform=\"scale(.707)\" x=\"825\" y=\"-213\" xlink:href=\"#E1-MJMATHI-6A\"/></g></svg> the <svg width=\".985ex\" height=\"2.509ex\" style=\"margin-left:-0.027ex;vertical-align:-0.671ex\" aria-labelledby=\"MathJax-SVG-1-Title\" focusable=\"false\" role=\"img\" viewBox=\"-11.5 -791.3 424 1080.4\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\"><defs aria-hidden=\"true\"><path id=\"E1-MJMATHI-6A\" d=\"m297 596q0 31 21 48t43 17q17 0 28-10t14-28q0-28-19-47t-44-19q-18 0-30 10t-13 29zm-9-220q0 29-26 29-22 0-42-12t-35-31-24-37-17-32l-7-14q-2-1-16-1h-14q-6 6-6 8t4 13q21 49 59 92t88 50q1 0 8 0t12 1q24-1 44-10 25-14 38-31t13-53v-16l-49-199q-51-200-54-208-18-50-70-89t-119-40q-50 0-68 21t-19 46q0 27 19 46t46 20q17 0 29-10t13-31q0-36-32-55 6-1 14-1 34 0 62 28t43 66l11 42q11 43 26 104t32 125 27 111 11 57q0 7-1 11z\"/></defs><g transform=\"scale(1 -1)\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"0\" aria-hidden=\"true\"><use xlink:href=\"#E1-MJMATHI-6A\"/></g></svg>th component of the grading of <svg width=\"1.279ex\" height=\"2.509ex\" style=\"vertical-align:-0.671ex\" aria-labelledby=\"MathJax-SVG-1-Title\" focusable=\"false\" role=\"img\" viewBox=\"0 -791.3 550.5 1080.4\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\"><defs aria-hidden=\"true\"><path id=\"E1-MJMATHI-66\" d=\"m118-162q2 0 6-2t11-3 12-1q13 0 24 13t16 29q10 27 34 153t46 240 22 115v3h-47q-47 0-50 2-4 3-4 10l7 28q2 5 8 5t47 1q48 0 48 1 0 2 9 50t12 58q37 165 146 165 37-2 61-22t24-53q0-36-21-52t-42-17q-44 0-44 42 0 19 11 33t24 21l9 5q-16 6-30 6-12 0-23-10t-15-28q-7-29-16-78t-16-83-7-36q0-2 55-2 45 0 52-1t11-6q1-4-2-17t-5-16q-2-5-9-5t-54-1h-56l-23-122q-48-248-67-310-27-85-70-126-37-32-73-32-32 0-58 19t-26 54q0 37 21 54t42 17q44 0 44-42 0-19-11-33t-24-21l-9-5z\"/></defs><g transform=\"scale(1 -1)\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"0\" aria-hidden=\"true\"><use xlink:href=\"#E1-MJMATHI-66\"/></g></svg> 's domain, <svg width=\"3.282ex\" height=\"2.509ex\" style=\"vertical-align:-0.671ex\" aria-labelledby=\"MathJax-SVG-1-Title\" focusable=\"false\" role=\"img\" viewBox=\"0 -791.3 1413.3 1080.4\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\"><defs aria-hidden=\"true\"><path id=\"E1-MJMATHI-57\" d=\"m436 683q14 0 50-1t67-2q51 0 85 1t39 1q18 0 18-8 0-4-3-15-5-18-9-20t-22-2q-25-1-40-5t-21-8-3-9q0-12 16-238t16-239l2 3q2 3 6 10t12 19 17 30 24 41 30 54 39 67q104 184 118 210t15 32q0 15-19 24t-42 9q-14 0-14 10 0 3 2 13 4 16 6 19t14 3q3 0 17 0t39 0 54-1q66 0 85 2 14 0 14-11 0-6-3-17t-7-15-10-3q-22 0-40-6t-30-14-19-17-12-16l-4-6-169-296q-168-296-169-297-6-7-24-7-15 0-19 5-3 3-19 246t-17 251l-12-18q-22-37-128-223-144-252-146-254t-5-4q-5-3-18-3-19 0-21 7 0 3-22 319t-23 318q-2 9-10 11t-39 4h-24q-7 7-7 11 1 23 13 35h12q42-3 100-3 125 0 137 3h10q6-6 6-9t-2-18q-5-15-9-19h-21q-61-3-65-17 30-460 34-484l235 414-2 37q-3 42-10 45-6 4-42 5-19 0-25 2t-6 9q0 2 2 12 1 4 2 9t1 7 3 4 4 2 8 1z\"/><path id=\"E1-MJMATHI-6B\" d=\"m121 647q0 10 4 23t12 13q1 0 72 5t73 6q12 0 12-8 0-7-50-209-50-198-50-205 19 10 29 19 24 18 69 63t70 61q40 27 76 27 30 0 47-19t18-54q0-25-7-42t-19-25-21-11-18-3q-20 0-32 11t-12 29q0 25 16 41t32 21l16 3q-12 12-24 12h-4q-32-3-63-25t-73-64-66-61q2-1 15-3t24-6 26-8 27-14 22-18 17-26 6-33q0-17-5-41t-6-40q0-40 27-40 48 0 78 119 2 8 20 8h4q16 0 16-9 0-5-3-14-41-141-118-141-45 0-73 26t-28 75q0 18 3 31t3 24q0 22-14 38t-35 23-34 11-18 3h-2q-12-42-21-81t-14-58-9-37-7-24-7-13-11-9q-13-9-28-9-17 0-26 10t-9 17q0 10 37 160t73 295l37 145q1 13-7 16t-39 5h-5q-10 0-13 0t-7 3-3 7z\"/></defs><g transform=\"scale(1 -1)\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"0\" aria-hidden=\"true\"><use xlink:href=\"#E1-MJMATHI-57\"/><use transform=\"scale(.707)\" x=\"1335\" y=\"-213\" xlink:href=\"#E1-MJMATHI-6B\"/></g></svg> the <svg width=\"1.211ex\" height=\"2.176ex\" style=\"vertical-align:-0.338ex\" aria-labelledby=\"MathJax-SVG-1-Title\" focusable=\"false\" role=\"img\" viewBox=\"0 -791.3 521.5 936.9\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\"><defs aria-hidden=\"true\"><path id=\"E1-MJMATHI-6B\" d=\"m121 647q0 10 4 23t12 13q1 0 72 5t73 6q12 0 12-8 0-7-50-209-50-198-50-205 19 10 29 19 24 18 69 63t70 61q40 27 76 27 30 0 47-19t18-54q0-25-7-42t-19-25-21-11-18-3q-20 0-32 11t-12 29q0 25 16 41t32 21l16 3q-12 12-24 12h-4q-32-3-63-25t-73-64-66-61q2-1 15-3t24-6 26-8 27-14 22-18 17-26 6-33q0-17-5-41t-6-40q0-40 27-40 48 0 78 119 2 8 20 8h4q16 0 16-9 0-5-3-14-41-141-118-141-45 0-73 26t-28 75q0 18 3 31t3 24q0 22-14 38t-35 23-34 11-18 3h-2q-12-42-21-81t-14-58-9-37-7-24-7-13-11-9q-13-9-28-9-17 0-26 10t-9 17q0 10 37 160t73 295l37 145q1 13-7 16t-39 5h-5q-10 0-13 0t-7 3-3 7z\"/></defs><g transform=\"scale(1 -1)\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"0\" aria-hidden=\"true\"><use xlink:href=\"#E1-MJMATHI-6B\"/></g></svg>th component of the grading of <svg width=\"1.279ex\" height=\"2.509ex\" style=\"vertical-align:-0.671ex\" aria-labelledby=\"MathJax-SVG-1-Title\" focusable=\"false\" role=\"img\" viewBox=\"0 -791.3 550.5 1080.4\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\"><defs aria-hidden=\"true\"><path id=\"E1-MJMATHI-66\" d=\"m118-162q2 0 6-2t11-3 12-1q13 0 24 13t16 29q10 27 34 153t46 240 22 115v3h-47q-47 0-50 2-4 3-4 10l7 28q2 5 8 5t47 1q48 0 48 1 0 2 9 50t12 58q37 165 146 165 37-2 61-22t24-53q0-36-21-52t-42-17q-44 0-44 42 0 19 11 33t24 21l9 5q-16 6-30 6-12 0-23-10t-15-28q-7-29-16-78t-16-83-7-36q0-2 55-2 45 0 52-1t11-6q1-4-2-17t-5-16q-2-5-9-5t-54-1h-56l-23-122q-48-248-67-310-27-85-70-126-37-32-73-32-32 0-58 19t-26 54q0 37 21 54t42 17q44 0 44-42 0-19-11-33t-24-21l-9-5z\"/></defs><g transform=\"scale(1 -1)\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"0\" aria-hidden=\"true\"><use xlink:href=\"#E1-MJMATHI-66\"/></g></svg> 's codomain, and + representing the monoid operation in <svg width=\"1.172ex\" height=\"2.176ex\" style=\"vertical-align:-0.338ex\" aria-labelledby=\"MathJax-SVG-1-Title\" focusable=\"false\" role=\"img\" viewBox=\"0 -791.3 504.5 936.9\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\"><defs aria-hidden=\"true\"><path id=\"E1-MJMATHI-49\" d=\"m43 1q-17 0-17 9 0 2 3 14 5 19 10 21 3 1 15 1h6q60 0 76 7 1 0 2 1 5 2 11 23t49 196q12 45 18 71 70 280 70 282-2 4-2 5-10 6-71 6h-20q-9 6-4 25 4 15 6 18t14 3h4q72-2 146-2 122 0 128 2h10q7-7 7-11t-3-17-7-16q-3-2-23-2-31 0-64-3-14-3-19-11-7-14-51-191-11-47-22-91-70-276-70-282 0-7 10-9t52-4h32q6-8 6-9t-3-18q-4-13-10-19h-16q-37 2-137 2-36 0-66 0t-48 0-22-1z\"/></defs><g transform=\"scale(1 -1)\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"0\" aria-hidden=\"true\"><use xlink:href=\"#E1-MJMATHI-49\"/></g></svg>.",
+                        "(<i>of a linear map <svg width=\".567em\" height=\".936em\" style=\"vertical-align:-0.225em\" viewBox=\"0 -72.1 58.7 95.6\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"m19-46.7h8.6q0.9-4.2 1.95-8.1t2.75-7q1.3-2.4 3.2-4.5t4.85-3.45 7.25-1.35q4.6 0 7.05 2.05t2.45 5.25q0 2.2-1.2 3.3t-2.8 1.1q-2 0-2.9-1.15t-1.1-2.75q-0.3-1.9-0.75-3.4t-2.25-1.5q-3.8 0-5.9 4t-3.2 10.4l-1.2 7.1h9.5l-0.6 4.1h-9.4l-5.7 34.1q-0.4 2.6-1.25 6.5t-2.35 8.15-3.65 7.95-5.25 6.05-7.2 2.35q-4.8 0-6.85-2.3t-2.05-4.9q0-2.1 1.05-3.5t2.95-1.4q2.3 0 3.1 1.35t1 3.1 0.6 3.1 1.8 1.35q2 0 3.5-2.6t2.6-6.45 1.8-7.65 1.1-6.3l6.5-38.9h-8.4z\" fill=\"currentColor\"/></svg> between vector spaces graded by a commutative monoid <svg width=\".421em\" height=\".657em\" style=\"vertical-align:0.000em\" viewBox=\"-2.3 -66.7 44.1 67.7\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"m11.7-13.1 8.2-39.4q0.9-3.9 0.85-6.15t-1.85-3.15-6.4-0.9l0.6-3h27.7l-0.6 3q-4.4 0-6.6 0.9t-3.1 3.15-1.7 6.15l-8.2 39.8q-0.3 1.6-0.5 2.9t-0.2 2.4q0 2.8 1.65 3.6t6.35 0.8l-0.6 3h-27.3l0.6-3q4.1 0 6.15-0.7t3.05-2.85 1.9-6.55z\" fill=\"currentColor\"/></svg></i>) Which respects the grading of its domain and codomain. <i>Formally:</i> Satisfying <svg width=\"5.573em\" height=\"1.104em\" style=\"vertical-align:-0.368em\" viewBox=\"0 -74.6 559.26 112.42\" xmlns=\"http://www.w3.org/2000/svg\"><g fill=\"currentColor\"><path d=\"m19-46.7h8.6q0.9-4.2 1.95-8.1t2.75-7q1.3-2.4 3.2-4.5t4.85-3.45 7.25-1.35q4.6 0 7.05 2.05t2.45 5.25q0 2.2-1.2 3.3t-2.8 1.1q-2 0-2.9-1.15t-1.1-2.75q-0.3-1.9-0.75-3.4t-2.25-1.5q-3.8 0-5.9 4t-3.2 10.4l-1.2 7.1h9.5l-0.6 4.1h-9.4l-5.7 34.1q-0.4 2.6-1.25 6.5t-2.35 8.15-3.65 7.95-5.25 6.05-7.2 2.35q-4.8 0-6.85-2.3t-2.05-4.9q0-2.1 1.05-3.5t2.95-1.4q2.3 0 3.1 1.35t1 3.1 0.6 3.1 1.8 1.35q2 0 3.5-2.6t2.6-6.45 1.8-7.65 1.1-6.3l6.5-38.9h-8.4z\"/><path d=\"m62.2-27q0-16.7 7.25-28.5t19.35-18.1l1.6 2.6q-10.9 7.4-15.45 18.05t-4.55 25.95 4.55 25.95 15.45 18.05l-1.6 2.6q-12.1-6.3-19.35-18.1t-7.25-28.5z\"/><path d=\"m121.1-12.5 27.3-41q1.4-2 2.25-3.7t0.85-2.9q0-1.5-1.3-2.05t-4.7-0.55l0.2-3h21.6l-0.2 3q-2.7 0-4.6 0.8t-3.85 3.05-5.05 6.85l-36.7 52.5h-3.3l-5.6-54.1q-0.6-5-2.2-7.05t-5.6-2.05l0.2-3h24.5l-0.3 3q-3.8 0-6 1.5t-2 4.9q0 0.5 0.15 1.8t0.15 1.8l3 28.5 0.7 11.7z\"/><path d=\"m164.3 17.5 4.48-24.78t0.14-0.665 0.14-1.715q0-0.84-0.525-1.645t-2.135-0.805q-0.91 0-1.645 0.07t-0.735 0.07v-2.31l10.08-0.77h2.52l-5.18 29.47q-0.49 2.24-1.19 5.18t-1.855 5.95-2.87 5.565-4.095 4.13-5.67 1.575q-2.66 0-4.27-0.91t-2.275-2.205-0.665-2.555q0-1.54 0.875-2.59t2.345-1.05q1.68 0 2.38 1.015t0.98 2.345 0.7 2.345 1.54 1.015 2.065-1.33 1.715-3.395 1.4-4.375 1.05-4.375 0.7-3.255zm14-42.42q0 2.03-1.26 3.185t-3.22 1.155q-1.75 0-2.975-1.12t-1.225-3.22 1.225-3.255 2.975-1.155q1.96 0 3.22 1.19t1.26 3.22z\"/><path d=\"m211.11-27q0 16.7-7.25 28.5t-19.35 18.1l-1.6-2.6q11-7.4 15.5-18.05t4.5-25.95-4.5-25.95-15.5-18.05l1.6-2.6q12.1 6.3 19.35 18.1t7.25 28.5z\"/><path d=\"m316.24-5.2h-30.2q-8.1 0-14.15-4t-9.4-10.5-3.35-14.1 3.4-14 9.5-10.35 14.3-3.95h29.9v6.7h-29.4q-7.2 0-11.55 3.15t-6.35 8.05-2 10.4 2 10.5 6.4 8.15 11.6 3.15h29.3zm0 15.8h-56.1v-6.8h56.1z\"/><path d=\"m460.77-65.7-0.3 3q-3.6 0.1-5.8 1.6t-4.8 5.3l-35.2 56.4h-2.9l-3.3-38.9h-0.4l-25.7 38.9h-2.8l-4.9-54.3q-0.4-4.9-2.1-6.95t-6-2.05l0.5-3h25l-0.5 3q-4.3 0-6 0.85t-1.9 2.85q0 0.2 0 0.6 0 0.8 0 1.95t0.2 2.55l2.6 28.2 0.5 9.6h0.6l20.2-29.3-0.7-7.9q-0.4-4.3-1.05-6.3t-2.1-2.55-4.35-0.55l0.5-3h25.5l-0.5 3q-5.5 0-7.35 1.8t-1.45 7.4l2.4 27 0.4 10.2h0.5l21.3-33.5q1.6-2.5 3-5.2t1.4-4.9q0-1.5-1.1-2.15t-4.4-0.65l0.6-3z\"/><path d=\"m472.02-15.05-5.25 26.18t-0.14 0.7-0.28 1.61-0.14 1.47q0 1.61 1.54 1.61 1.33 0 2.415-0.735t1.89-1.68 1.295-1.505l1.75 1.4q-1.33 1.82-2.765 3.57t-3.36 2.905-4.655 1.155q-2.38 0-3.745-0.945t-1.365-2.905q0-0.91 0.245-2.38t0.945-4.69l3.78-17.99t0.14-0.665 0.14-1.715q0-0.84-0.525-1.645t-2.135-0.805q-0.84 0-1.645 0.07t-0.805 0.07v-2.31l10.15-0.77zm1.61-9.87q0 2.03-1.225 3.185t-3.185 1.155q-1.75 0-2.975-1.12t-1.225-3.22 1.225-3.255 2.975-1.155q1.96 0 3.185 1.19t1.225 3.22z\"/><path d=\"m525.85 5.11h-18.9v19.11h-5.81v-19.11h-18.97v-5.46h18.97v-19.18h5.81v19.18h18.9z\"/><path d=\"m542.65 17.5 4.48-24.78t0.14-0.665 0.14-1.715q0-0.84-0.525-1.645t-2.135-0.805q-0.91 0-1.645 0.07t-0.735 0.07v-2.31l10.08-0.77h2.52l-5.18 29.47q-0.49 2.24-1.19 5.18t-1.855 5.95-2.87 5.565-4.095 4.13-5.67 1.575q-2.66 0-4.27-0.91t-2.275-2.205-0.665-2.555q0-1.54 0.875-2.59t2.345-1.05q1.68 0 2.38 1.015t0.98 2.345 0.7 2.345 1.54 1.015 2.065-1.33 1.715-3.395 1.4-4.375 1.05-4.375 0.7-3.255zm14-42.42q0 2.03-1.26 3.185t-3.22 1.155q-1.75 0-2.975-1.12t-1.225-3.22 1.225-3.255 2.975-1.155q1.96 0 3.22 1.19t1.26 3.22z\"/></g></svg> for fixed <svg width=\".222em\" height=\".674em\" style=\"vertical-align:-0.009em\" viewBox=\"4.2 -67.5 24.2 69.4\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"m21.9-47.6-7.5 35.6t-0.25 1.55-0.25 2.65q0 1.9 1.8 1.9 2.6 0 4.6-1.95t3.2-3.25l2 1.5q-1.7 2.4-3.7 4.85t-4.5 4.05-5.8 1.6q-6.3 0-6.3-5.3 0-1.3 0.35-3.35t1.35-6.45l5.1-23.8t0.15-0.9 0.15-2.2q0-1-0.6-1.95t-2.6-0.95q-1.3 0-2.35 0.1t-1.05 0.1v-2.7l14-1.1zm2.4-13.4q0 2.5-1.6 3.95t-3.9 1.45q-2.2 0-3.7-1.4t-1.5-4 1.5-4.05 4-1.45 3.85 1.5 1.35 4z\" fill=\"currentColor\"/></svg> (called the <i>degree</i> or <i>grade</i> of <svg width=\".567em\" height=\".936em\" style=\"vertical-align:-0.225em\" viewBox=\"0 -72.1 58.7 95.6\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"m19-46.7h8.6q0.9-4.2 1.95-8.1t2.75-7q1.3-2.4 3.2-4.5t4.85-3.45 7.25-1.35q4.6 0 7.05 2.05t2.45 5.25q0 2.2-1.2 3.3t-2.8 1.1q-2 0-2.9-1.15t-1.1-2.75q-0.3-1.9-0.75-3.4t-2.25-1.5q-3.8 0-5.9 4t-3.2 10.4l-1.2 7.1h9.5l-0.6 4.1h-9.4l-5.7 34.1q-0.4 2.6-1.25 6.5t-2.35 8.15-3.65 7.95-5.25 6.05-7.2 2.35q-4.8 0-6.85-2.3t-2.05-4.9q0-2.1 1.05-3.5t2.95-1.4q2.3 0 3.1 1.35t1 3.1 0.6 3.1 1.8 1.35q2 0 3.5-2.6t2.6-6.45 1.8-7.65 1.1-6.3l6.5-38.9h-8.4z\" fill=\"currentColor\"/></svg>), <svg width=\".797em\" height=\"1.025em\" style=\"vertical-align:-0.368em\" viewBox=\"5.8 -66.7 81.71 104.52\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"m27.7-12.5 27.3-41q1.4-2 2.25-3.7t0.85-2.9q0-1.5-1.3-2.05t-4.7-0.55l0.2-3h21.6l-0.2 3q-2.7 0-4.6 0.8t-3.85 3.05-5.05 6.85l-36.7 52.5h-3.3l-5.6-54.1q-0.6-5-2.2-7.05t-5.6-2.05l0.2-3h24.5l-0.3 3q-3.8 0-6 1.5t-2 4.9q0 0.5 0.15 1.8t0.15 1.8l3 28.5 0.7 11.7z\" fill=\"currentColor\"/><path d=\"m70.9 17.5 4.48-24.78t0.14-0.665 0.14-1.715q0-0.84-0.525-1.645t-2.135-0.805q-0.91 0-1.645 0.07t-0.735 0.07v-2.31l10.08-0.77h2.52l-5.18 29.47q-0.49 2.24-1.19 5.18t-1.855 5.95-2.87 5.565-4.095 4.13-5.67 1.575q-2.66 0-4.27-0.91t-2.275-2.205-0.665-2.555q0-1.54 0.875-2.59t2.345-1.05q1.68 0 2.38 1.015t0.98 2.345 0.7 2.345 1.54 1.015 2.065-1.33 1.715-3.395 1.4-4.375 1.05-4.375 0.7-3.255zm14-42.42q0 2.03-1.26 3.185t-3.22 1.155q-1.75 0-2.975-1.12t-1.225-3.22 1.225-3.255 2.975-1.155q1.96 0 3.22 1.19t1.26 3.22z\" fill=\"currentColor\"/></svg> the <svg width=\".422em\" height=\".89em\" style=\"vertical-align:-0.225em\" viewBox=\"-.1 -67.5 44.2 91\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"m21.4-4.9 6.1-33.1t0.15-0.9 0.15-2.2q0-1-0.6-1.95t-2.6-0.95q-1.3 0-2.35 0.1t-1.05 0.1v-2.7l14-1.1h2.2l-7 38.8q-0.5 2.9-1.45 6.9t-2.55 8.25-3.85 7.9-5.4 5.95-7.25 2.3q-4.8 0-6.9-2.35t-2.1-5.15q0-1.6 0.95-3.1t3.05-1.5 2.9 1.35 1.1 3.05 0.75 3.05 1.95 1.35 2.85-1.9 2.5-4.85 2-6.3 1.5-6.3 0.95-4.75zm18.6-56.1q0 2.5-1.45 3.9t-3.95 1.4-3.95-1.35-1.45-3.95 1.45-4.05 3.95-1.45 3.95 1.55 1.45 3.95z\" fill=\"currentColor\"/></svg>th component of the grading of <svg width=\".567em\" height=\".936em\" style=\"vertical-align:-0.225em\" viewBox=\"0 -72.1 58.7 95.6\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"m19-46.7h8.6q0.9-4.2 1.95-8.1t2.75-7q1.3-2.4 3.2-4.5t4.85-3.45 7.25-1.35q4.6 0 7.05 2.05t2.45 5.25q0 2.2-1.2 3.3t-2.8 1.1q-2 0-2.9-1.15t-1.1-2.75q-0.3-1.9-0.75-3.4t-2.25-1.5q-3.8 0-5.9 4t-3.2 10.4l-1.2 7.1h9.5l-0.6 4.1h-9.4l-5.7 34.1q-0.4 2.6-1.25 6.5t-2.35 8.15-3.65 7.95-5.25 6.05-7.2 2.35q-4.8 0-6.85-2.3t-2.05-4.9q0-2.1 1.05-3.5t2.95-1.4q2.3 0 3.1 1.35t1 3.1 0.6 3.1 1.8 1.35q2 0 3.5-2.6t2.6-6.45 1.8-7.65 1.1-6.3l6.5-38.9h-8.4z\" fill=\"currentColor\"/></svg> 's domain, <svg width=\"1.306em\" height=\".876em\" style=\"vertical-align:-0.219em\" viewBox=\"5.8 -66.7 132.65 89.61\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"m101-65.7-0.3 3q-3.6 0.1-5.8 1.6t-4.8 5.3l-35.2 56.4h-2.9l-3.3-38.9h-0.4l-25.7 38.9h-2.8l-4.9-54.3q-0.4-4.9-2.1-6.95t-6-2.05l0.5-3h25l-0.5 3q-4.3 0-6 0.85t-1.9 2.85q0 0.2 0 0.6 0 0.8 0 1.95t0.2 2.55l2.6 28.2 0.5 9.6h0.6l20.2-29.3-0.7-7.9q-0.4-4.3-1.05-6.3t-2.1-2.55-4.35-0.55l0.5-3h25.5l-0.5 3q-5.5 0-7.35 1.8t-1.45 7.4l2.4 27 0.4 10.2h0.5l21.3-33.5q1.6-2.5 3-5.2t1.4-4.9q0-1.5-1.1-2.15t-4.4-0.65l0.6-3z\" fill=\"currentColor\"/><path d=\"m114.91-31.22-6.58 33.88h0.49l12.25-10.64q0.77-0.63 1.33-1.295t0.56-1.645-1.19-1.365-2.45-0.385l0.28-2.17h16.87l-0.28 2.17q-3.64 0.14-5.845 1.61t-4.375 3.29l-8.61 7.21 5.46 12.53q0.77 1.96 1.75 3.22t2.38 1.26q2.1 0 3.5-1.26t2.8-3.01l1.75 1.26q-0.07 0.07-0.21 0.42-0.49 0.7-1.4 2.065t-2.24 2.73-3.15 2.31-4.06 0.945q-1.96-0.07-3.22-1.12t-1.995-2.45-1.225-2.31l-5.39-12.67-4.48 3.85-2.66 13.79h-6.58l8.68-44.24t0.105-0.805 0.105-1.715q0-0.77-0.49-1.645t-2.03-0.875q-0.98 0-1.715 0.07t-0.735 0.07v-2.31l10.08-0.77z\" fill=\"currentColor\"/></svg> the <svg width=\".492em\" height=\".715em\" style=\"vertical-align:-0.010em\" viewBox=\"3.1 -71.5 51.2 73.5\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"m25.6-70.5-8.9 46.7h0.5l15.6-14.1q1.1-0.9 1.75-1.8t0.65-1.9q0-1.6-1.35-2.1t-3.15-0.5l0.3-2.5h21.5l-0.3 2.5q-5.1 0.1-7.9 1.9t-5.3 4.1l-11.1 9.8 7.4 17.2q1.1 2.5 2.15 3.95t3.25 1.45q2.6 0 4.45-1.75t3.45-4.05l2.1 1.4q-0.4 0.7-1.5 2.5t-2.9 3.8-4.15 3.45-5.25 1.45q-2.5 0-4.1-1.2t-2.55-3-1.75-3.6l-6.9-16.7-5.8 5.1-3.5 18.4h-8.2l11.8-60.8t0.15-1 0.15-2q0-3.2-3.5-3.2-0.9 0-2 0.1t-1.1 0.1v-2.6l13.8-1.1z\" fill=\"currentColor\"/></svg>th component of the grading of <svg width=\".567em\" height=\".936em\" style=\"vertical-align:-0.225em\" viewBox=\"0 -72.1 58.7 95.6\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"m19-46.7h8.6q0.9-4.2 1.95-8.1t2.75-7q1.3-2.4 3.2-4.5t4.85-3.45 7.25-1.35q4.6 0 7.05 2.05t2.45 5.25q0 2.2-1.2 3.3t-2.8 1.1q-2 0-2.9-1.15t-1.1-2.75q-0.3-1.9-0.75-3.4t-2.25-1.5q-3.8 0-5.9 4t-3.2 10.4l-1.2 7.1h9.5l-0.6 4.1h-9.4l-5.7 34.1q-0.4 2.6-1.25 6.5t-2.35 8.15-3.65 7.95-5.25 6.05-7.2 2.35q-4.8 0-6.85-2.3t-2.05-4.9q0-2.1 1.05-3.5t2.95-1.4q2.3 0 3.1 1.35t1 3.1 0.6 3.1 1.8 1.35q2 0 3.5-2.6t2.6-6.45 1.8-7.65 1.1-6.3l6.5-38.9h-8.4z\" fill=\"currentColor\"/></svg> 's codomain, and + representing the monoid operation in <svg width=\".421em\" height=\".657em\" style=\"vertical-align:0.000em\" viewBox=\"-2.3 -66.7 44.1 67.7\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"m11.7-13.1 8.2-39.4q0.9-3.9 0.85-6.15t-1.85-3.15-6.4-0.9l0.6-3h27.7l-0.6 3q-4.4 0-6.6 0.9t-3.1 3.15-1.7 6.15l-8.2 39.8q-0.3 1.6-0.5 2.9t-0.2 2.4q0 2.8 1.65 3.6t6.35 0.8l-0.6 3h-27.3l0.6-3q4.1 0 6.15-0.7t3.05-2.85 1.9-6.55z\" fill=\"currentColor\"/></svg>.",
                         "(geometry,&#32;of a space equipped with a group action) <i>Informally</i>: Everywhere the same, uniform, in the sense that any point can be moved to any other (via the group action) while respecting the structure of the space. <i>Formally</i>: Such that the group action is transitively and acts by automorphisms on the space (some authors also require that the action be faithful).",
                         "(<i>geometry</i>) Of or relating to homogeneous coordinates."
                     ],
                     "In miscellaneous other senses&#58;",
                     [
-                        "(probability theory,&#32;Fourier analysis,&#32;of a distribution <svg width=\"1.499ex\" height=\"2.176ex\" style=\"vertical-align:-0.338ex\" aria-labelledby=\"MathJax-SVG-1-Title\" focusable=\"false\" role=\"img\" viewBox=\"0 -791.3 645.5 936.9\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\"><defs aria-hidden=\"true\"><path id=\"E1-MJMATHI-53\" d=\"m308 24q59 0 108 52t50 121q0 63-52 87-106 27-136 37t-42 20q-60 42-60 121 0 61 32 111t65 75q29 25 70 40t64 16h18q96 0 139-64 1 0 13 13t26 29 20 22q1 0 4 0t5 1q13 0 13-7t-28-121-32-118-16-3q-20 0-20 9 0 6 1 10 0 3 1 19t2 26q0 34-9 59t-18 37-25 25q-36 21-82 21-57 0-106-46t-50-106q0-30 15-52t41-31q4-2 70-19t67-18q34-11 66-48t32-100q0-26-8-56-5-22-18-49t-36-59-66-60-94-38q-12-2-34-2-99 0-154 55l-10 11-28-31q-23-27-28-31t-13-4q-13 0-13 8 0 3 58 235 2 6 20 6h13q6-6 6-11 0-2-1-9t-4-21-2-33q2-39 18-66t43-40 52-18 53-5z\"/></defs><g transform=\"scale(1 -1)\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"0\" aria-hidden=\"true\"><use xlink:href=\"#E1-MJMATHI-53\"/></g></svg> on Euclidean n-space (or on <svg width=\"7.721ex\" height=\"2.843ex\" style=\"vertical-align:-0.838ex\" aria-labelledby=\"MathJax-SVG-1-Title\" focusable=\"false\" role=\"img\" viewBox=\"0 -863.1 3324.1 1223.9\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\"><defs aria-hidden=\"true\"><path id=\"E1-MJAMS-52\" d=\"m17 665q0 7 11 18h193q194-2 218-6 22-4 42-10t35-13 28-15 22-16 18-16 13-15 10-14 7-13 4-11l3-6q5-18 5-51 0-50-13-78-35-71-140-93l-18-5q7-11 18-29t44-66 61-85 59-69 49-37q19-5 19-19 0-9-12-17h-183q-7 7-106 160l-98 151h-38v-127q2-116 3-124 3-17 20-21 4-1 28-3 25 0 34-7 9-11 0-25l-7-4h-318q-12 6-12 17 0 19 39 19 41 3 46 17 5 8 5 289t-5 291q-6 13-46 16-38 0-38 17zm224-630q-3 7-4 10t-2 33-2 85 0 174v284l4 14 7 13h-111q3-7 4-10t2-35 2-86 0-176q0-210-1-252t-6-52q-1-1-1-2h108zm216 461q0 44-8 74t-24 45-25 19-23 9q-3 0-38 5-39 0-58-13-10-7-11-25t-2-129v-135h16q43 0 91 6 46 12 64 40t18 104zm35 41t0-41-4-69-10-38-9-18-5-10q0-1 1-1 4 0 32 10 96 30 96 125 0 97-116 135l-20 7 4-11q13-15 27-65 4-24 4-65zm-28-294q-53 74-54 74-6 0-9-2-17 0-31-3h-24l180-277h93l-13 15q-53 59-142 193z\"/><path id=\"E1-MJMATHI-6E\" d=\"m21 287q1 6 3 16t12 38 20 47 33 37 46 17q36 0 60-18t30-34 6-21q0-2 1-2l11 11q61 64 139 64 54 0 87-27t34-79-38-157-38-127q0-26 17-26 6 0 9 1 29 5 52 38t35 80q2 8 20 8 20 0 20-8 0-1-4-15-8-29-22-57t-46-56-69-27q-47 0-68 27t-21 56q0 19 36 120t37 152q0 59-44 59h-5q-86 0-145-101l-7-12-33-134q-33-131-38-141-13-27-43-27-13 0-21 6t-11 12-2 10q0 13 38 163t40 163q1 5 1 23 0 39-24 39-38 0-63-100-6-20-6-21-2-6-19-6h-14q-6 6-6 9z\"/><path id=\"E1-MJMAIN-2216\" d=\"m56 731q0 9 6 14t13 5q10 0 17-10 4-7 178-485t174-486q0-8-6-13t-14-6q-10 0-17 10-3 4-177 482t-174 489z\"/><path id=\"E1-MJMAIN-7B\" d=\"m434-231q0-13-6-19h-18q-129 0-180 66-5 7-8 12t-5 11-4 13-2 15-1 22-1 27 0 37 0 47q0 21 0 53-1 89-5 100-1 1-1 2-14 36-50 56t-71 20q-11 0-14 3t-3 16 3 16 14 3q34 0 70 20t51 56q5 11 5 32t1 152v50q0 55 6 77t29 42q26 26 80 42 37 8 53 9 2 0 13 0t18 1h20q6-6 6-18 0-13-3-16-2-3-16-3-53-3-83-24t-36-42q-5-13-5-148v-82q0-47-3-64t-17-39q-31-43-87-59l-14-5 14-5q18-6 36-15t42-34 28-59q1-6 1-136 0-135 5-148 10-27 43-45t76-21q14 0 16-3 3-3 3-15z\"/><path id=\"E1-MJMAINB-30\" d=\"m266 654h16q218 0 242-236 5-48 5-98 0-195-73-268-59-62-169-62-177 0-224 164-18 58-18 162 0 188 68 269 27 33 72 51t81 18zm108-106q-27 56-88 56-39 0-68-29-21-23-25-64t-5-200q0-152 8-195 6-29 29-52t62-23q52 0 80 46 12 20 15 65t4 177q0 189-12 219z\"/><path id=\"E1-MJMAIN-7D\" d=\"m65 731q0 14 3 16t20 3q83 0 128-25t63-55q9-21 10-35t2-134q1-139 2-144 13-45 52-66t72-22q11 0 14-3t3-16-3-16-14-3q-37 0-72-21t-47-53q-5-14-6-36t-1-149v-51q0-55-6-77t-29-42q-54-52-167-52-18 0-21 3t-3 17q0 6 0 7t1 5 3 4 8 1q14 0 31 3t38 10 37 23 24 38q1 5 2 142l1 136q13 57 70 91 35 17 50 20-25 7-50 20-55 34-68 82l-2 10-1 136q-1 137-2 142-12 40-53 56t-77 17q-9 0-10 3t-2 15z\"/></defs><g transform=\"scale(1 -1)\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"0\" aria-hidden=\"true\"><use xlink:href=\"#E1-MJAMS-52\"/><use transform=\"scale(.707)\" x=\"1021\" y=\"583\" xlink:href=\"#E1-MJMATHI-6E\"/><use x=\"1247\" xlink:href=\"#E1-MJMAIN-2216\"/><use x=\"1747\" xlink:href=\"#E1-MJMAIN-7B\"/><use x=\"2248\" xlink:href=\"#E1-MJMAINB-30\"/><use x=\"2823\" xlink:href=\"#E1-MJMAIN-7D\"/></g></svg>)) <i>Informally</i>: Determined by its restriction to the unit sphere. <i>Formally</i>: Such that, for all real <svg width=\"5.101ex\" height=\"2.176ex\" style=\"vertical-align:-0.338ex\" aria-labelledby=\"MathJax-SVG-1-Title\" focusable=\"false\" role=\"img\" viewBox=\"0 -791.3 2196.1 936.9\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\"><defs aria-hidden=\"true\"><path id=\"E1-MJMATHI-74\" d=\"m26 385q-7 7-7 10 0 4 3 16t5 14q2 5 9 5t51 1h53l19 80q3 11 7 29t7 26 6 20 8 17 10 12 14 9 18 2q18-1 25-11t7-19q0-7-9-47t-20-79l-10-37q0-2 50-2h51q7-7 7-11 0-22-13-35h-107l-36-145q-39-160-39-172 0-42 27-42 35 0 68 34t53 84q2 6 5 7t15 2h4q15 0 15-8 0-3-3-12-5-16-18-38t-34-47-51-42-61-17q-30 0-57 15t-39 52q-2 8-2 27v18l35 140q35 141 36 142 0 2-51 2h-51z\"/><path id=\"E1-MJMAIN-3E\" d=\"m84 520q0 8 4 13t8 6l3 1q7 0 154-69t291-137l143-69q7-5 7-15t-7-15q-2-2-292-139l-288-136h-6q-18 2-18 20 0 1 0 3-1 7 15 16 19 10 150 72 78 37 130 61l248 118-248 118q-288 136-292 141-2 4-2 11z\"/><path id=\"E1-MJMAIN-30\" d=\"m96 585q56 81 153 81 48 0 96-26t78-92q37-83 37-228 0-155-43-237-20-42-55-67t-61-31-51-7q-26 0-52 6t-61 32-55 67q-43 82-43 237 0 174 57 265zm225 12q-30 32-71 32-42 0-72-32-25-26-33-72t-8-192q0-158 8-208t36-79q28-30 69-30 40 0 68 30 29 30 36 84t8 203q0 145-8 191t-33 73z\"/></defs><g transform=\"scale(1 -1)\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"0\" aria-hidden=\"true\"><use xlink:href=\"#E1-MJMATHI-74\"/><use x=\"639\" xlink:href=\"#E1-MJMAIN-3E\"/><use x=\"1695\" xlink:href=\"#E1-MJMAIN-30\"/></g></svg> and test functions <svg width=\"4.606ex\" height=\"2.843ex\" style=\"vertical-align:-0.838ex\" aria-labelledby=\"MathJax-SVG-1-Title\" focusable=\"false\" role=\"img\" viewBox=\"0 -863.1 1983 1223.9\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\"><defs aria-hidden=\"true\"><path id=\"E1-MJMATHI-3D5\" d=\"m409 688q4 6 12 6h21q6-6 6-8 0-7-30-123-7-28-14-59t-12-46l-4-16q0-1 9-1t32-6 48-17q44-21 73-61t29-97-31-109-77-86-97-54-95-21h-4l-24-95q-6-23-13-55-8-32-11-38t-12-7h-6q-20 0-20 7 0 5 22 95l23 92q0 1-8 1-5 0-20 2t-45 14-54 30-45 53-19 82q0 60 33 113t81 86 97 52 88 19q5 0 6 4l30 122q31 119 31 121zm-287-538q0-34 12-59t33-38 36-18 34-8h7l93 377q-4 0-11-1t-29-8-42-16-44-29-41-46q-18-28-33-67-15-46-15-87zm378 132q0 38-16 65t-40 38-39 15-24 4h-3l-46-187-48-188q0-2 1-2 8 0 32 6t40 14q43 19 74 53t44 70 19 64 6 48z\"/><path id=\"E1-MJMAIN-28\" d=\"m94 250q0 69 10 131t23 107 37 88 38 67 42 52 33 34 25 21h17q14 0 14-9 0-3-17-21t-41-53-49-86-42-138-17-193 17-192 41-139 49-86 42-53 17-21q0-9-15-9h-16l-28 24q-94 85-137 212t-43 264z\"/><path id=\"E1-MJMAINB-78\" d=\"m227 0q-15 3-106 3-81 0-93-3h-7v62h96l128 151-136 169h-83v62h8q15-3 109-3 104 0 122 3h9v-62h-28l35-43q34-42 35-42 4 0 38 44l35 41h-37v62h8q15-3 106-3 81 0 93 3h7v-62h-95l-116-136 149-183 41-1h41v-62h-8q-15 3-109 3-104 0-122-3h-9v62h28q0 1-40 50t-41 51l-87-100 19-1h18v-62h-8z\"/><path id=\"E1-MJMAIN-29\" d=\"m60 749 4 1q5 0 10 0h12l28-24q94-85 137-212t43-264q0-68-10-131t-23-107-37-88-38-67-41-51-32-33-23-19q-3-3-4-4h-12q-8 0-11 0t-5 3-3 9q1 1 11 13 155 161 155 475t-155 475q-10 12-11 13 0 8 5 11z\"/></defs><g transform=\"scale(1 -1)\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"0\" aria-hidden=\"true\"><use xlink:href=\"#E1-MJMATHI-3D5\"/><use x=\"596\" xlink:href=\"#E1-MJMAIN-28\"/><use x=\"986\" xlink:href=\"#E1-MJMAINB-78\"/><use x=\"1593\" xlink:href=\"#E1-MJMAIN-29\"/></g></svg>, the equality <svg width=\"25.749ex\" height=\"3.009ex\" style=\"vertical-align:-0.838ex\" aria-labelledby=\"MathJax-SVG-1-Title\" focusable=\"false\" role=\"img\" viewBox=\"0 -934.9 11086 1295.7\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\"><defs aria-hidden=\"true\"><path id=\"E1-MJMATHI-53\" d=\"m308 24q59 0 108 52t50 121q0 63-52 87-106 27-136 37t-42 20q-60 42-60 121 0 61 32 111t65 75q29 25 70 40t64 16h18q96 0 139-64 1 0 13 13t26 29 20 22q1 0 4 0t5 1q13 0 13-7t-28-121-32-118-16-3q-20 0-20 9 0 6 1 10 0 3 1 19t2 26q0 34-9 59t-18 37-25 25q-36 21-82 21-57 0-106-46t-50-106q0-30 15-52t41-31q4-2 70-19t67-18q34-11 66-48t32-100q0-26-8-56-5-22-18-49t-36-59-66-60-94-38q-12-2-34-2-99 0-154 55l-10 11-28-31q-23-27-28-31t-13-4q-13 0-13 8 0 3 58 235 2 6 20 6h13q6-6 6-11 0-2-1-9t-4-21-2-33q2-39 18-66t43-40 52-18 53-5z\"/><path id=\"E1-MJMAIN-5B\" d=\"m118-250v1e3h137v-40h-97v-920h97v-40h-137z\"/><path id=\"E1-MJMATHI-74\" d=\"m26 385q-7 7-7 10 0 4 3 16t5 14q2 5 9 5t51 1h53l19 80q3 11 7 29t7 26 6 20 8 17 10 12 14 9 18 2q18-1 25-11t7-19q0-7-9-47t-20-79l-10-37q0-2 50-2h51q7-7 7-11 0-22-13-35h-107l-36-145q-39-160-39-172 0-42 27-42 35 0 68 34t53 84q2 6 5 7t15 2h4q15 0 15-8 0-3-3-12-5-16-18-38t-34-47-51-42-61-17q-30 0-57 15t-39 52q-2 8-2 27v18l35 140q35 141 36 142 0 2-51 2h-51z\"/><path id=\"E1-MJMAIN-2212\" d=\"m84 237t0 13 14 20h581q15-8 15-20t-15-20h-581q-14 7-14 20z\"/><path id=\"E1-MJMATHI-6E\" d=\"m21 287q1 6 3 16t12 38 20 47 33 37 46 17q36 0 60-18t30-34 6-21q0-2 1-2l11 11q61 64 139 64 54 0 87-27t34-79-38-157-38-127q0-26 17-26 6 0 9 1 29 5 52 38t35 80q2 8 20 8 20 0 20-8 0-1-4-15-8-29-22-57t-46-56-69-27q-47 0-68 27t-21 56q0 19 36 120t37 152q0 59-44 59h-5q-86 0-145-101l-7-12-33-134q-33-131-38-141-13-27-43-27-13 0-21 6t-11 12-2 10q0 13 38 163t40 163q1 5 1 23 0 39-24 39-38 0-63-100-6-20-6-21-2-6-19-6h-14q-6 6-6 9z\"/><path id=\"E1-MJMATHI-3D5\" d=\"m409 688q4 6 12 6h21q6-6 6-8 0-7-30-123-7-28-14-59t-12-46l-4-16q0-1 9-1t32-6 48-17q44-21 73-61t29-97-31-109-77-86-97-54-95-21h-4l-24-95q-6-23-13-55-8-32-11-38t-12-7h-6q-20 0-20 7 0 5 22 95l23 92q0 1-8 1-5 0-20 2t-45 14-54 30-45 53-19 82q0 60 33 113t81 86 97 52 88 19q5 0 6 4l30 122q31 119 31 121zm-287-538q0-34 12-59t33-38 36-18 34-8h7l93 377q-4 0-11-1t-29-8-42-16-44-29-41-46q-18-28-33-67-15-46-15-87zm378 132q0 38-16 65t-40 38-39 15-24 4h-3l-46-187-48-188q0-2 1-2 8 0 32 6t40 14q43 19 74 53t44 70 19 64 6 48z\"/><path id=\"E1-MJMAIN-28\" d=\"m94 250q0 69 10 131t23 107 37 88 38 67 42 52 33 34 25 21h17q14 0 14-9 0-3-17-21t-41-53-49-86-42-138-17-193 17-192 41-139 49-86 42-53 17-21q0-9-15-9h-16l-28 24q-94 85-137 212t-43 264z\"/><path id=\"E1-MJMAINB-78\" d=\"m227 0q-15 3-106 3-81 0-93-3h-7v62h96l128 151-136 169h-83v62h8q15-3 109-3 104 0 122 3h9v-62h-28l35-43q34-42 35-42 4 0 38 44l35 41h-37v62h8q15-3 106-3 81 0 93 3h7v-62h-95l-116-136 149-183 41-1h41v-62h-8q-15 3-109 3-104 0-122-3h-9v62h28q0 1-40 50t-41 51l-87-100 19-1h18v-62h-8z\"/><path id=\"E1-MJMAIN-2F\" d=\"m423 750q9 0 15-6t6-14q0-5-173-482t-179-488q-7-10-17-10-7 0-13 5t-6 14q0 10 174 488t177 483q4 10 16 10z\"/><path id=\"E1-MJMAIN-29\" d=\"m60 749 4 1q5 0 10 0h12l28-24q94-85 137-212t43-264q0-68-10-131t-23-107-37-88-38-67-41-51-32-33-23-19q-3-3-4-4h-12q-8 0-11 0t-5 3-3 9q1 1 11 13 155 161 155 475t-155 475q-10 12-11 13 0 8 5 11z\"/><path id=\"E1-MJMAIN-5D\" d=\"m22 710v40h137v-1e3h-137v40h97v920h-97z\"/><path id=\"E1-MJMAIN-3D\" d=\"m56 347q0 13 14 20h637q15-8 15-20 0-11-14-19l-318-1h-318q-16 5-16 20zm0-194q0 15 16 20h636q14-10 14-20 0-13-15-20h-637q-14 7-14 20z\"/><path id=\"E1-MJMATHI-6D\" d=\"m21 287q1 6 3 16t12 38 20 47 32 37 44 17 43-7 30-18 16-22 8-19l2-7q0-2 1-2l11 11q60 64 141 64 17 0 31-2t26-7 19-10 15-12 10-13 8-13 4-12 3-9 2-7l8 10q63 75 149 75 54 0 87-27t34-79q0-51-38-158t-38-128q1-14 5-19t15-5q28 0 52 30t39 82q3 11 6 13t16 2q20 0 20-8 0-1-4-15-8-29-22-57t-46-56-69-27q-47 0-68 27t-21 56q0 19 36 120t37 152q0 59-44 59h-5q-86 0-145-101l-7-12-33-134q-33-131-38-141-13-27-43-27-13 0-21 7t-11 12-3 10q0 11 34 143l36 146q3 15 3 38 0 59-44 59h-5q-86 0-145-101l-7-12-33-134q-33-131-38-141-13-27-43-27-13 0-21 6t-11 12-2 10q0 13 38 164 39 154 39 161 3 15 3 27 0 36-25 36-22 0-37-28t-23-61-12-36q-2-2-16-2h-14q-6 6-6 9z\"/></defs><g transform=\"scale(1 -1)\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"0\" aria-hidden=\"true\"><use xlink:href=\"#E1-MJMATHI-53\"/><use x=\"645\" xlink:href=\"#E1-MJMAIN-5B\"/><g transform=\"translate(924)\"><use xlink:href=\"#E1-MJMATHI-74\"/><g transform=\"translate(361,412)\"><use transform=\"scale(.707)\" xlink:href=\"#E1-MJMAIN-2212\"/><use transform=\"scale(.707)\" x=\"778\" xlink:href=\"#E1-MJMATHI-6E\"/></g></g><use x=\"2360\" xlink:href=\"#E1-MJMATHI-3D5\"/><use x=\"2957\" xlink:href=\"#E1-MJMAIN-28\"/><use x=\"3346\" xlink:href=\"#E1-MJMAINB-78\"/><use x=\"3954\" xlink:href=\"#E1-MJMAIN-2F\"/><use x=\"4454\" xlink:href=\"#E1-MJMATHI-74\"/><use x=\"4816\" xlink:href=\"#E1-MJMAIN-29\"/><use x=\"5205\" xlink:href=\"#E1-MJMAIN-5D\"/><use x=\"5761\" xlink:href=\"#E1-MJMAIN-3D\"/><g transform=\"translate(6818)\"><use xlink:href=\"#E1-MJMATHI-74\"/><use transform=\"scale(.707)\" x=\"511\" y=\"583\" xlink:href=\"#E1-MJMATHI-6D\"/></g><use x=\"7900\" xlink:href=\"#E1-MJMATHI-53\"/><use x=\"8546\" xlink:href=\"#E1-MJMAIN-5B\"/><use x=\"8824\" xlink:href=\"#E1-MJMATHI-3D5\"/><use x=\"9421\" xlink:href=\"#E1-MJMAIN-28\"/><use x=\"9810\" xlink:href=\"#E1-MJMAINB-78\"/><use x=\"10418\" xlink:href=\"#E1-MJMAIN-29\"/><use x=\"10807\" xlink:href=\"#E1-MJMAIN-5D\"/></g></svg> holds for some fixed real or complex <svg width=\"2.04ex\" height=\"1.676ex\" style=\"vertical-align:-0.338ex\" aria-labelledby=\"MathJax-SVG-1-Title\" focusable=\"false\" role=\"img\" viewBox=\"0 -576.1 878.5 721.6\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\"><defs aria-hidden=\"true\"><path id=\"E1-MJMATHI-6D\" d=\"m21 287q1 6 3 16t12 38 20 47 32 37 44 17 43-7 30-18 16-22 8-19l2-7q0-2 1-2l11 11q60 64 141 64 17 0 31-2t26-7 19-10 15-12 10-13 8-13 4-12 3-9 2-7l8 10q63 75 149 75 54 0 87-27t34-79q0-51-38-158t-38-128q1-14 5-19t15-5q28 0 52 30t39 82q3 11 6 13t16 2q20 0 20-8 0-1-4-15-8-29-22-57t-46-56-69-27q-47 0-68 27t-21 56q0 19 36 120t37 152q0 59-44 59h-5q-86 0-145-101l-7-12-33-134q-33-131-38-141-13-27-43-27-13 0-21 7t-11 12-3 10q0 11 34 143l36 146q3 15 3 38 0 59-44 59h-5q-86 0-145-101l-7-12-33-134q-33-131-38-141-13-27-43-27-13 0-21 6t-11 12-2 10q0 13 38 164 39 154 39 161 3 15 3 27 0 36-25 36-22 0-37-28t-23-61-12-36q-2-2-16-2h-14q-6 6-6 9z\"/></defs><g transform=\"scale(1 -1)\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"0\" aria-hidden=\"true\"><use xlink:href=\"#E1-MJMATHI-6D\"/></g></svg>.",
+                        "(probability theory,&#32;Fourier analysis,&#32;of a distribution <svg width=\".515em\" height=\".682em\" style=\"vertical-align:-0.015em\" viewBox=\"1.4 -67.7 53.5 70.2\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"m50.5-47.3h-2.9q-0.3-8.3-3-12.05t-10.3-3.75q-6.2 0-9.7 3t-3.5 8.4q0 4.6 3.6 7.9t8.5 6.3q3.7 2.4 6.95 4.8t5.35 5.6 2.1 8q0 6.4-3.2 10.9t-8.5 6.95-11.5 2.45q-5.2 0-8.2-0.75t-4.65-1.5-2.85-0.75q-1 0-2 0.9t-1.3 2.4h-3l4.2-21.6h2.8q0.5 6.9 1.95 10.6t4.45 5.1 8 1.4q6.2 0 10.3-2.8t4.2-8.6q0-4.3-1.85-7.25t-4.95-5.25-6.6-4.6q-0.1-0.1-0.2-0.1-3.3-2.1-6.05-4.3t-4.4-5.25-1.65-7.65q0-5.8 3.1-9.8t8.1-6.05 10.6-2.05q4.4 0 6.85 0.7t3.85 1.45 2.5 0.75q2.5 0 3.9-2.9h2.4z\" fill=\"currentColor\"/></svg> on Euclidean n-space (or on <svg width=\"2.649em\" height=\".933em\" style=\"vertical-align:-0.197em\" viewBox=\"6.2 -74.6 266.88 95.3\" xmlns=\"http://www.w3.org/2000/svg\"><g fill=\"currentColor\"><path d=\"m50.3 0-19.3-26.8h-7.4v26.8h-16.4v-65.7h32.8q5.6 0 10.75 1.8t8.45 6 3.3 11.4q0 7.5-3.7 11.8t-9.5 6.2l21.5 28.5zm-5.8-61.2q-2.3-0.3-4.8-0.3h-16.1v30.6h14.9q1.5 0 3-0.15t3-0.35zm-33-0.3v57.3h7.8v-57.3zm33.3 34.1q-3.4 0.6-7.3 0.6h-1.3l16.3 22.6h9.8zm13-19.2q0-5.6-2.55-8.8t-6.45-4.7v27.4q3.8-1.5 6.4-4.8t2.6-9.1z\"/><path d=\"m114.48-44.47 1.75 1.4q-0.77 1.19-2.1 3.045t-3.395 3.29-5.075 1.435q-3.22 0-4.235-1.4t-1.015-3.01q0-0.77 0.14-1.645t0.21-1.225l4.34-17.08t0.245-1.155 0.245-2.275q0-1.4-0.49-2.31t-1.89-0.91q-1.68 0-3.675 1.435t-4.025 3.745-3.815 4.865-3.15 4.83-1.995 3.675l-2.59 11.76h-6.65l6.02-28.21t0.14-0.875 0.14-1.785q0-0.98-0.56-1.61t-2.03-0.63q-0.7 0-1.47 0.07t-0.77 0.07v-2.31l10.01-0.77h2.59l-3.78 15.75h0.84q0.98-1.68 2.695-4.34t4.13-5.285 5.425-4.445 6.58-1.82q3.15 0 4.2 1.75t1.05 3.85q0 1.4-0.245 2.94t-0.455 2.45l-4.2 17.71t-0.07 0.42-0.07 0.98q0 1.54 1.47 1.54 1.96 0 3.29-1.4t2.24-2.52z\"/><path d=\"m148.18 8.9-26-79.8h5.5l26 79.8z\"/><path d=\"m159.68-24.5v-5q2.4-0.3 4.45-0.8t3.3-1.95 1.25-4.45q0-1.8-0.3-4.6t-0.65-6.1-0.65-6.4-0.3-5.3q0-5.8 2.6-8.9t6.85-4.35 9.15-1.25v3.2q-2.8 0-5.4 0.75t-4.2 2.9-1.6 6.45q0 2.5 0.4 5.85t0.75 6.8 0.35 6.55q0 6.2-2.7 9.25t-6.5 4.55v0.6q3.8 1.5 6.5 4.55t2.7 9.25q0 3-0.35 6.55t-0.75 6.85-0.4 5.9q0 4.3 1.6 6.45t4.2 2.9 5.4 0.75v3.2q-4.9 0-9.15-1.25t-6.85-4.4-2.6-8.85q0-2.3 0.3-5.4t0.65-6.35 0.65-6.1 0.3-4.65q0-3-1.25-4.45t-3.3-2-4.45-0.75z\"/><path d=\"m236.68-31.7q0 6.4-1.25 12.3t-3.9 10.5-6.85 7.3-10.1 2.7q-6 0-10.2-2.65t-6.8-7.25-3.8-10.6-1.2-12.6q0-9.5 2.55-16.75t7.5-11.35 12.15-4.1q6.5 0 11.4 3.85t7.7 11.1 2.8 17.55zm-9.7 0.6q0-15.2-3.15-22.45t-9.35-7.25q-5.9 0-9.1 7.2t-3.2 22.1q0 14.5 3.2 21.75t9.2 7.25q5.9 0 9.15-7.1t3.25-21.5z\"/><path d=\"m269.58-29.5v5q-2.3 0.2-4.4 0.75t-3.35 2-1.25 4.45q0 1.8 0.3 4.65t0.65 6.1 0.65 6.35 0.3 5.4q0 5.7-2.6 8.85t-6.85 4.4-9.15 1.25v-3.2q2.9 0 5.45-0.75t4.15-2.9 1.6-6.45q0-2.6-0.35-5.9t-0.75-6.85-0.4-6.55q0-6.2 2.7-9.25t6.5-4.55v-0.6q-3.8-1.5-6.5-4.55t-2.7-9.25q0-3.1 0.4-6.55t0.75-6.8 0.35-5.85q0-4.3-1.6-6.45t-4.15-2.9-5.45-0.75v-3.2q4.9 0 9.15 1.25t6.85 4.35 2.6 8.9q0 2.2-0.3 5.3t-0.65 6.4-0.65 6.1-0.3 4.6q0 3 1.25 4.45t3.35 1.95 4.4 0.8z\"/></g></svg>)) <i>Informally</i>: Determined by its restriction to the unit sphere. <i>Formally</i>: Such that, for all real <svg width=\"2.222em\" height=\".667em\" style=\"vertical-align:-0.025em\" viewBox=\"4.3 -65.2 224.16 68.7\" xmlns=\"http://www.w3.org/2000/svg\"><g fill=\"currentColor\"><path d=\"m31.7-46.7-0.8 3.9h-10.1l-5.9 29.8t-0.35 1.85-0.35 3.15q0 0.8 0.35 1.45t1.35 0.65q2.2 0 4.05-1.3t4.45-4.7l2 1.5q-1.4 1.9-3.4 4.6t-4.8 4.7-6.8 2q-3.1 0-4.6-1.5t-1.5-3.8q0-1.3 0.3-3.15t0.4-2.55l6.8-32.7h-5.7l0.4-2.1q3.2-1.7 5.35-3.3t4.1-4.2 4.45-6.9h3l-2.8 12.6z\"/><path d=\"m134.43-25.5-57.9 28v-6.7l44.2-21.8-44.2-21.8v-6.9l57.9 28.2z\"/><path d=\"m224.76-31.7q0 6.4-1.25 12.3t-3.9 10.5-6.85 7.3-10.1 2.7q-6 0-10.2-2.65t-6.8-7.25-3.8-10.6-1.2-12.6q0-9.5 2.55-16.75t7.5-11.35 12.15-4.1q6.5 0 11.4 3.85t7.7 11.1 2.8 17.55zm-9.7 0.6q0-15.2-3.15-22.45t-9.35-7.25q-5.9 0-9.1 7.2t-3.2 22.1q0 14.5 3.2 21.75t9.2 7.25q5.9 0 9.15-7.1t3.25-21.5z\"/></g></svg> and test functions <svg width=\"1.81em\" height=\".956em\" style=\"vertical-align:-0.220em\" viewBox=\"2.4 -74.6 183 97.6\" xmlns=\"http://www.w3.org/2000/svg\"><g fill=\"currentColor\"><path d=\"m3.4-22q0-6.7 2.65-12.25t7.85-9.2 12.8-4.45l0.6-20.6h8.1l1 0.9q-0.6 4.3-1.15 9.35t-1.05 10.35q9.4 1 14.6 7.25t5.2 16.65q0 10.8-6.3 17.45t-16.8 7.65l-0.5 20.9h-8.1l-1-0.9q1-7.8 1.7-12.4t1.1-7.6q-5.5-0.5-10.25-3.05t-7.6-7.45-2.85-12.6zm4.6-0.2q0 5.1 2.55 8.3t6.45 4.8 7.7 2.1q0.3-3.2 0.6-8.3t0.6-11.3 0.5-12.6q-8.7 0.9-13.55 5.65t-4.85 11.35zm41.4-1.1q0-6.7-4.3-10.9t-11.8-5q-0.8 9.4-1.35 17.95t-0.75 14.25q4.9-0.5 9.05-2.4t6.65-5.35 2.5-8.55z\"/><path d=\"m62-27q0-16.7 7.25-28.5t19.35-18.1l1.6 2.6q-10.9 7.4-15.45 18.05t-4.55 25.95 4.55 25.95 15.45 18.05l-1.6 2.6q-12.1-6.3-19.35-18.1t-7.25-28.5z\"/><path d=\"m112 0h-18.1v-4q2.6 0 4.15-1.2t4.15-4l13.1-13.8-10.9-14.2q-2.7-3.5-4.9-4.9t-5.2-1.4v-3.8h27.2v3.8q-4 0-4 2.1 0 0.7 0.35 1.45t1.45 2.3 3.2 4.65l2 3.4h0.4l4.3-5.5q2.1-2.6 2.6-3.75t0.5-2.35q0-2.3-4.1-2.3v-3.8h18.1v3.8q-2.5 0-4.1 1.15t-3.6 3.35l-11.3 12.6 12.5 16.1q2.3 3.1 3.9 4.7t4.7 1.6v4h-27.1v-4q2.6 0 3.6-0.65t1-2.15q0-1.4-1.1-2.8l-6.6-10.1h-0.4l-7.7 9.4q-1 1.2-1.65 2.25t-0.65 2.15q0 1 0.95 1.45t3.25 0.45z\"/><path d=\"m179.9-27q0 16.7-7.25 28.5t-19.35 18.1l-1.6-2.6q11-7.4 15.5-18.05t4.5-25.95-4.5-25.95-15.5-18.05l1.6-2.6q12.1 6.3 19.35 18.1t7.25 28.5z\"/></g></svg>, the equality <svg width=\"10.642em\" height=\".956em\" style=\"vertical-align:-0.220em\" viewBox=\"1.4 -74.6 1066.2 97.6\" xmlns=\"http://www.w3.org/2000/svg\"><g fill=\"currentColor\"><path d=\"m50.5-47.3h-2.9q-0.3-8.3-3-12.05t-10.3-3.75q-6.2 0-9.7 3t-3.5 8.4q0 4.6 3.6 7.9t8.5 6.3q3.7 2.4 6.95 4.8t5.35 5.6 2.1 8q0 6.4-3.2 10.9t-8.5 6.95-11.5 2.45q-5.2 0-8.2-0.75t-4.65-1.5-2.85-0.75q-1 0-2 0.9t-1.3 2.4h-3l4.2-21.6h2.8q0.5 6.9 1.95 10.6t4.45 5.1 8 1.4q6.2 0 10.3-2.8t4.2-8.6q0-4.3-1.85-7.25t-4.95-5.25-6.6-4.6q-0.1-0.1-0.2-0.1-3.3-2.1-6.05-4.3t-4.4-5.25-1.65-7.65q0-5.8 3.1-9.8t8.1-6.05 10.6-2.05q4.4 0 6.85 0.7t3.85 1.45 2.5 0.75q2.5 0 3.9-2.9h2.4z\"/><path d=\"m83.8 19.6h-20.9v-93.2h20.9v3.2h-13v86.8h13z\"/><path d=\"m120.5-46.7-0.8 3.9h-10.1l-5.9 29.8t-0.35 1.85-0.35 3.15q0 0.8 0.35 1.45t1.35 0.65q2.2 0 4.05-1.3t4.45-4.7l2 1.5q-1.4 1.9-3.4 4.6t-4.8 4.7-6.8 2q-3.1 0-4.6-1.5t-1.5-3.8q0-1.3 0.3-3.15t0.4-2.55l6.8-32.7h-5.7l0.4-2.1q3.2-1.7 5.35-3.3t4.1-4.2 4.45-6.9h3l-2.8 12.6z\"/><path d=\"m172.96-52.19h-43.68v-5.46h43.68z\"/><path d=\"m214.54-44.77 1.75 1.4q-0.77 1.19-2.1 3.045t-3.395 3.29-5.075 1.435q-3.22 0-4.235-1.4t-1.015-3.01q0-0.77 0.14-1.645t0.21-1.225l4.34-17.08t0.245-1.155 0.245-2.275q0-1.4-0.49-2.31t-1.89-0.91q-1.68 0-3.675 1.435t-4.025 3.745-3.815 4.865-3.15 4.83-1.995 3.675l-2.59 11.76h-6.65l6.02-28.21t0.14-0.875 0.14-1.785q0-0.98-0.56-1.61t-2.03-0.63q-0.7 0-1.47 0.07t-0.77 0.07v-2.31l10.01-0.77h2.59l-3.78 15.75h0.84q0.98-1.68 2.695-4.34t4.13-5.285 5.425-4.445 6.58-1.82q3.15 0 4.2 1.75t1.05 3.85q0 1.4-0.245 2.94t-0.455 2.45l-4.2 17.71t-0.07 0.42-0.07 0.98q0 1.54 1.47 1.54 1.96 0 3.29-1.4t2.24-2.52z\"/><path d=\"m222.14-22q0-6.7 2.65-12.25t7.85-9.2 12.8-4.45l0.6-20.6h8.1l1 0.9q-0.6 4.3-1.15 9.35t-1.05 10.35q9.4 1 14.6 7.25t5.2 16.65q0 10.8-6.3 17.45t-16.8 7.65l-0.5 20.9h-8.1l-1-0.9q1-7.8 1.7-12.4t1.1-7.6q-5.5-0.5-10.25-3.05t-7.6-7.45-2.85-12.6zm4.6-0.2q0 5.1 2.55 8.3t6.45 4.8 7.7 2.1q0.3-3.2 0.6-8.3t0.6-11.3 0.5-12.6q-8.7 0.9-13.55 5.65t-4.85 11.35zm41.4-1.1q0-6.7-4.3-10.9t-11.8-5q-0.8 9.4-1.35 17.95t-0.75 14.25q4.9-0.5 9.05-2.4t6.65-5.35 2.5-8.55z\"/><path d=\"m280.74-27q0-16.7 7.25-28.5t19.35-18.1l1.6 2.6q-10.9 7.4-15.45 18.05t-4.55 25.95 4.55 25.95 15.45 18.05l-1.6 2.6q-12.1-6.3-19.35-18.1t-7.25-28.5z\"/><path d=\"m330.74 0h-18.1v-4q2.6 0 4.15-1.2t4.15-4l13.1-13.8-10.9-14.2q-2.7-3.5-4.9-4.9t-5.2-1.4v-3.8h27.2v3.8q-4 0-4 2.1 0 0.7 0.35 1.45t1.45 2.3 3.2 4.65l2 3.4h0.4l4.3-5.5q2.1-2.6 2.6-3.75t0.5-2.35q0-2.3-4.1-2.3v-3.8h18.1v3.8q-2.5 0-4.1 1.15t-3.6 3.35l-11.3 12.6 12.5 16.1q2.3 3.1 3.9 4.7t4.7 1.6v4h-27.1v-4q2.6 0 3.6-0.65t1-2.15q0-1.4-1.1-2.8l-6.6-10.1h-0.4l-7.7 9.4q-1 1.2-1.65 2.25t-0.65 2.15q0 1 0.95 1.45t3.25 0.45z\"/><path d=\"m402.54-70.9-26 79.8h-5.6l26.1-79.8z\"/><path d=\"m437.74-46.7-0.8 3.9h-10.1l-5.9 29.8t-0.35 1.85-0.35 3.15q0 0.8 0.35 1.45t1.35 0.65q2.2 0 4.05-1.3t4.45-4.7l2 1.5q-1.4 1.9-3.4 4.6t-4.8 4.7-6.8 2q-3.1 0-4.6-1.5t-1.5-3.8q0-1.3 0.3-3.15t0.4-2.55l6.8-32.7h-5.7l0.4-2.1q3.2-1.7 5.35-3.3t4.1-4.2 4.45-6.9h3l-2.8 12.6z\"/><path d=\"m471.04-27q0 16.7-7.25 28.5t-19.35 18.1l-1.6-2.6q11-7.4 15.5-18.05t4.5-25.95-4.5-25.95-15.5-18.05l1.6-2.6q12.1 6.3 19.35 18.1t7.25 28.5z\"/><path d=\"m501.44 19.6h-20.9v-3.2h13v-86.8h-13v-3.2h20.9z\"/><path d=\"m613.27-32.7h-59.6v-6.8h59.6zm0 20.4h-59.6v-6.7h59.6z\"/><path d=\"m688.2-46.7-0.8 3.9h-10.1l-5.9 29.8t-0.35 1.85-0.35 3.15q0 0.8 0.35 1.45t1.35 0.65q2.2 0 4.05-1.3t4.45-4.7l2 1.5q-1.4 1.9-3.4 4.6t-4.8 4.7-6.8 2q-3.1 0-4.6-1.5t-1.5-3.8q0-1.3 0.3-3.15t0.4-2.55l6.8-32.7h-5.7l0.4-2.1q3.2-1.7 5.35-3.3t4.1-4.2 4.45-6.9h3l-2.8 12.6z\"/><path d=\"m724.56-36h-6.79q1.61-6.02 3.01-12.11t2.73-12.18q0.07-0.35 0.21-1.225t0.14-1.575q0-1.4-0.49-2.31t-1.89-0.91q-1.89 0-4.095 1.855t-4.41 4.76-4.2 6.265-3.465 6.44l-2.45 10.99h-6.65l6.02-28.21t0.105-0.875 0.105-1.785q0-0.98-0.525-1.61t-1.995-0.63q-0.7 0-1.47 0.07t-0.77 0.07v-2.31l9.94-0.77h2.59l-3.71 15.75h0.84q0.98-1.82 2.66-4.48t3.99-5.285 5.25-4.375 6.37-1.75q3.08 0 4.025 1.75t0.945 3.85q0 1.05-0.14 2.275t-0.28 2.1-0.21 1.015l-1.12 4.48h0.84q1.05-1.96 2.66-4.585t3.815-5.11 4.935-4.13 6.09-1.645q3.08 0 4.13 1.75t1.05 3.85q0 1.4-0.28 2.94t-0.42 2.45l-4.2 17.71t-0.105 0.42-0.105 0.98q0 1.54 1.54 1.54 1.89 0 3.255-1.4t2.205-2.52l1.82 1.4q-0.84 1.19-2.17 3.045t-3.36 3.29-5.04 1.435q-3.22 0-4.305-1.4t-1.085-3.01q0-0.77 0.21-1.645t0.28-1.225l3.71-14.42q0.35-1.33 0.77-3.22t0.42-2.87q0-1.4-0.525-2.31t-1.925-0.91q-1.47 0-3.255 1.365t-3.64 3.605-3.605 4.865-3.22 5.18-2.38 4.585z\"/><path d=\"m809.01-47.3h-2.9q-0.3-8.3-3-12.05t-10.3-3.75q-6.2 0-9.7 3t-3.5 8.4q0 4.6 3.6 7.9t8.5 6.3q3.7 2.4 6.95 4.8t5.35 5.6 2.1 8q0 6.4-3.2 10.9t-8.5 6.95-11.5 2.45q-5.2 0-8.2-0.75t-4.65-1.5-2.85-0.75q-1 0-2 0.9t-1.3 2.4h-3l4.2-21.6h2.8q0.5 6.9 1.95 10.6t4.45 5.1 8 1.4q6.2 0 10.3-2.8t4.2-8.6q0-4.3-1.85-7.25t-4.95-5.25-6.6-4.6q-0.1-0.1-0.2-0.1-3.3-2.1-6.05-4.3t-4.4-5.25-1.65-7.65q0-5.8 3.1-9.8t8.1-6.05 10.6-2.05q4.4 0 6.85 0.7t3.85 1.45 2.5 0.75q2.5 0 3.9-2.9h2.4z\"/><path d=\"m842.31 19.6h-20.9v-93.2h20.9v3.2h-13v86.8h13z\"/><path d=\"m850.71-22q0-6.7 2.65-12.25t7.85-9.2 12.8-4.45l0.6-20.6h8.1l1 0.9q-0.6 4.3-1.15 9.35t-1.05 10.35q9.4 1 14.6 7.25t5.2 16.65q0 10.8-6.3 17.45t-16.8 7.65l-0.5 20.9h-8.1l-1-0.9q1-7.8 1.7-12.4t1.1-7.6q-5.5-0.5-10.25-3.05t-7.6-7.45-2.85-12.6zm4.6-0.2q0 5.1 2.55 8.3t6.45 4.8 7.7 2.1q0.3-3.2 0.6-8.3t0.6-11.3 0.5-12.6q-8.7 0.9-13.55 5.65t-4.85 11.35zm41.4-1.1q0-6.7-4.3-10.9t-11.8-5q-0.8 9.4-1.35 17.95t-0.75 14.25q4.9-0.5 9.05-2.4t6.65-5.35 2.5-8.55z\"/><path d=\"m909.31-27q0-16.7 7.25-28.5t19.35-18.1l1.6 2.6q-10.9 7.4-15.45 18.05t-4.55 25.95 4.55 25.95 15.45 18.05l-1.6 2.6q-12.1-6.3-19.35-18.1t-7.25-28.5z\"/><path d=\"m959.31 0h-18.1v-4q2.6 0 4.15-1.2t4.15-4l13.1-13.8-10.9-14.2q-2.7-3.5-4.9-4.9t-5.2-1.4v-3.8h27.2v3.8q-4 0-4 2.1 0 0.7 0.35 1.45t1.45 2.3 3.2 4.65l2 3.4h0.4l4.3-5.5q2.1-2.6 2.6-3.75t0.5-2.35q0-2.3-4.1-2.3v-3.8h18.1v3.8q-2.5 0-4.1 1.15t-3.6 3.35l-11.3 12.6 12.5 16.1q2.3 3.1 3.9 4.7t4.7 1.6v4h-27.1v-4q2.6 0 3.6-0.65t1-2.15q0-1.4-1.1-2.8l-6.6-10.1h-0.4l-7.7 9.4q-1 1.2-1.65 2.25t-0.65 2.15q0 1 0.95 1.45t3.25 0.45z\"/><path d=\"m1027.2-27q0 16.7-7.25 28.5t-19.35 18.1l-1.6-2.6q11-7.4 15.5-18.05t4.5-25.95-4.5-25.95-15.5-18.05l1.6-2.6q12.1 6.3 19.35 18.1t7.25 28.5z\"/><path d=\"m1057.6 19.6h-20.9v-3.2h13v-86.8h-13v-3.2h20.9z\"/></g></svg> holds for some fixed real or complex <svg width=\".783em\" height=\".489em\" style=\"vertical-align:-0.010em\" viewBox=\"3.7 -48.9 80.3 50.9\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"m40.3 0h-8.3q2.2-8 4.15-16.15t3.75-16.35q0.1-0.2 0.35-1.6t0.25-2.6q0-1.7-0.65-2.85t-2.35-1.15q-2.5 0-5.45 2.6t-5.9 6.7-5.6 8.8-4.55 8.9l-3.1 13.7h-8.2l8-38t0.15-1.1 0.15-2.2q0-1.3-0.7-2t-2.5-0.7q-1 0-2.1 0.1t-1.1 0.1v-2.7l13.8-1.1h2.3l-5 21.7h0.8q1.6-3 3.95-6.75t5.4-7.25 6.75-5.75 8-2.25q3.8 0 5.05 2.2t1.25 4.9q0 2.2-0.4 4.6t-0.5 2.8l-1.7 6.4h0.8q1.6-2.9 3.9-6.45t5.25-6.85 6.4-5.45 7.35-2.15q3.8 0 5.1 2.2t1.3 4.9q0 1.9-0.4 4.1t-0.6 3.3l-5.5 23.1t-0.15 0.75-0.15 1.65q0 1.9 1.9 1.9 2.6 0 4.45-1.9t3.05-3.3l2 1.5q-1.3 1.8-3.15 4.35t-4.4 4.45-6.15 1.9q-3.8 0-5.2-1.85t-1.4-4.05q0-1.2 0.2-2.35t0.3-1.55l5.1-19.4q0.5-2 1.05-4.45t0.55-4.05q0-1.7-0.65-2.85t-2.35-1.15q-1.9 0-4.25 1.9t-4.9 4.95-4.9 6.7-4.3 7.15-3.05 6.2z\" fill=\"currentColor\"/></svg>.",
                         "(set theory,&#32;order theory,&#32;of a relation) Holding between a set and itself; being an endorelation."
                     ]
                 ]
@@ -160,451 +160,451 @@
         [],
         []
     ],
-    "humans": [
-        [],
-        [],
-        {},
-        [
-            "human"
-        ],
-        []
-    ],
-    "it's": [
-        [
-            "/ɪts/"
-        ],
-        [
-            "Contraction of ‘it is’, ‘it has’ or 'it was'.",
-            "From <i>it</i> +‎ <i>-’s</i> (possessive marker)."
-        ],
-        {
-            "Contraction": [
-                "Contraction of <i>it is</i>.",
-                "Contraction of <i>it has</i>.",
-                "(<i>proscribed</i>) Contraction of <i>it was</i>",
-                "(<i>dialectal</i>) There's, there is; there're, there are."
-            ],
-            "Determiner": [
-                "Obsolete form of <i>its</i>.",
-                "Misspelling of <i>its</i>."
-            ]
-        },
-        [],
-        []
-    ],
-    "Mars": [
-        [
-            "UK: /ˈmɑːz/",
-            "US: /ˈmɑɹz/"
-        ],
-        [
-            "From Middle English&#32;<i>Mars</i>, from Latin&#32;<i>Mārs</i>&#32;(“god of war”), from older Latin (older than 75 <small>BCE</small>) <i>Māvors</i>.",
-            "Possibly a variant of <i>Marrs</i>, itself from <i>Marr</i> with post-medieval excrescent <i>-s</i>.",
-            "The Mars bar was named after Franklin Clarence Mars, who founded the company that produces these chocolate bars.",
-            "From Ukrainian <i>Марс</i> (Mars)."
-        ],
-        {
-            "Proper Noun": [
-                "(<i>astronomy</i>) The fourth planet in the solar system. Symbol: <b>♂</b>",
-                "(<i>Roman mythology</i>) The Roman god of war.",
-                [
-                    "Synonym: Ares"
-                ],
-                "(<i>poetic</i>) War; a personification of war.",
-                "A surname.",
-                "A brand of chocolate bar with caramel and nougat filling.",
-                "A village in Semenivka urban hromada, Novhorod-Siverskyi Raion, Chernihiv Oblast, Ukraine."
-            ],
-            "Noun": [
-                "(heraldry,&#32;rare) Gules (red), in the postmedieval practice of blazoning the tinctures of certain sovereigns' (especially British monarchs') coats as planets.",
-                "(obsolete,&#32;alchemy,&#32;chemistry) Iron.",
-                "Alternative form of <i>Mas</i>."
-            ]
-        },
-        [],
-        []
-    ],
-    "memoized": [
-        [],
-        [],
-        {},
-        [
-            "memoize"
-        ],
-        []
-    ],
-    "portmanteau": [
-        [
-            "UK: /pɔːtˈmæn.təʊ/",
-            "US: /pɔːɹtˈmæntoʊ/"
-        ],
-        [
-            "From Middle French <i>portemanteau</i> (“coat stand”), from <i>porte</i> (“carries”, third-person singular present indicative of <i>porter</i> (“to carry”)) +‎ <i>manteau</i> (“coat”), literally “[that which] carries coat”.",
-            "First used by Lewis Carroll in <i>Through the Looking-Glass</i> to describe the words he coined in “Jabberwocky”."
-        ],
-        {
-            "Noun": [
-                "A large travelling case usually made of leather, and opening into two equal sections.",
-                "(Australia,&#32;dated) A schoolbag.",
-                [
-                    "Synonyms: port, school port"
-                ],
-                "(<i>archaic</i>) A hook on which to hang clothing.",
-                "(<i>linguistics</i>) A word formed by putting two words together and thereby their meaning e.g. shrinkflation.",
-                [
-                    "Synonyms: blend, frankenword, portmanteau word, portmantologism"
-                ],
-                "A portmanteau film."
-            ],
-            "Adjective": [
-                "(attributive,&#32;linguistics) Made by combining two (or more) words, stories, etc., in the manner of a linguistic portmanteau."
-            ],
-            "Verb": [
-                "(<i>transitive</i>) To create a portmanteau word."
-            ]
-        },
-        [],
-        []
-    ],
-    "primordial": [
-        ["/pɹaɪ̯ˈmɔːɹi.əl/"],
-        ["Blend of <i>prime</i> +\u200e <i>factorial</i>. Coined by American engineer and mathematician Harvey Dubner."],
-        {
-            "Noun": [
-                "(<i>number theory</i>) Any number belonging to the integer sequence whose <i>n</i>th element is the product of the first <i>n</i> primes.",
-                [
-                    "Synonym: primorial number"
-                ],
-                "(<i>number theory</i>) A unary operation, denoted by the postfix symbol # and defined on the nonnegative integers, which maps 0 to 1, 1 to 1, and each subsequent number to the product of all primes less than or equal to it; the value mapped to by said operation for a given input."
-            ]
-        },
-        [],
-        []
-    ],
-    "someone": [
-        [
-            "/ˈsʌmwʌn/"
-        ],
-        [
-            "From Middle English <i>sum on</i>, <i>sum one</i>, <i>sum oon</i>, equivalent to <i>some</i> +‎ <i>one</i>."
-        ],
-        {
-            "Pronoun": [
-                "One or some person of unspecified or indefinite identity."
-            ],
-            "Noun": [
-                "A partially specified but unnamed person.",
-                "An important person."
-            ]
-        },
-        [],
-        []
-    ],
-    "scourge": [
-        [
-            "UK: /skɜːd͡ʒ/",
-            "US: /skɜɹd͡ʒ/"
-        ],
-        [
-            "From Middle English <i>scourge</i> (“a lash, whip, scourge; affliction, calamity; person who causes affliction or calamity; shoot of a vine”), and then either:",
-            "CognatesItalian <i>scuriada</i>, <i>scuriata</i>",
-            "From Middle English <i>scourgen</i> (“to whip, scourge; to afflict; to punish”), and then either:"
-        ],
-        {
-            "Noun": [
-                "(weaponry,&#32;chiefly&#32;historical) A whip, often made of leather and having multiple tails; a lash.",
-                "(<i>figurative</i>)",
-                [
-                    "A person or thing regarded as an agent of divine punishment.",
-                    "A source of persistent (and often widespread) pain and suffering or trouble, such as a cruel ruler, disease, pestilence, or war."
-                ]
-            ],
-            "Verb": [
-                "To strike (a person, an animal, etc.) with a scourge <i>(noun etymology 1 sense&nbsp;1)</i> or whip; to flog, to whip.",
-                [
-                    "Synonym: whip"
-                ],
-                "To drive, or force (a person, an animal, etc.) to move, with or as if with a scourge or whip.",
-                "(<i>figurative</i>)",
-                [
-                    "To punish (a person, an animal, etc.); to chastise.",
-                    "To cause (someone or something) persistent (and often widespread) pain and suffering or trouble; to afflict, to torment.",
-                    "(Scotland,&#32;agriculture) Of a crop or a farmer: to deplete the fertility of (land or soil)."
-                ]
-            ]
-        },
-        [],
-        []
-    ],
-    "the": [
-        [
-            "/ðiː/"
-        ],
-        [
-            "From Middle English <i>þe</i>, from Old English <i>þē</i>&nbsp;m (“the, that”, demonstrative pronoun), a late variant of <i>sē</i>, the <i>s-</i> (which occurred in the masculine and feminine nominative singular only) having been replaced by the <i>þ-</i> from the oblique stem.",
-            "replaced words, cognates",
-            "Originally neutral nominative, in Middle English it superseded all previous Old English nominative forms (<i>sē</i>&nbsp;m, <i>sēo</i>&nbsp;f, <i>þæt</i>&nbsp;n, <i>þā</i>&nbsp;pl); <i>sē</i> is from Proto-West Germanic <i>&#42;siz</i>, from Proto-Germanic <i>&#42;sa</i>, ultimately from Proto-Indo-European <i>&#42;só</i>.",
-            "Cognate with Saterland Frisian <i>die</i> (“the”), West Frisian <i>de</i> (“the”), Dutch <i>de</i> (“the”), German Low German <i>de</i> (“the”), German <i>der</i> (“the”), Danish <i>de</i> (“the”), Swedish <i>de</i> (“the”), Icelandic <i>sá</i> (“that”) within Germanic and with Sanskrit <i>स</i> (sá, “the, that”), Ancient Greek <i>ὁ</i> (ho, “the”), Tocharian B <i>se</i> (“this”) among other Indo-European languages.",
-            "From Middle English <i>the</i>, <i>thy</i>, <i>thi</i>, from Old English <i>þē̆</i>, probably a neuter instrumental form (\"by that, thereby\")—alongside the more common <i>þȳ</i> and <i>þon</i>—of the demonstrative pronoun <i>sē</i> (\"that\"). Compare Dutch <i>des <i>te</i></i> (\"the, the more\"), German <i>des<i>to</i></i> (\"the, all the more\"), Norwegian <i>for<i>di</i></i> and Norwegian <i>av di</i> (\"because\"), Icelandic <i>því</i> (“the; because”), Faroese <i>tí</i>, Swedish <i>ty</i>."
-        ],
-        {
-            "Article": [
-                "Used before a noun phrase, including a simple noun",
-                [
-                    "The definite grammatical article that shows that the noun phrase that immediately follows it is definitely identifiable...",
-                    [
-                        "...because it has already been mentioned, is to be completely specified in the same sentence, or very shortly thereafter. [from 10th c.]",
-                        "...because it is presumed to be definitely known in context or from shared knowledge."
-                    ],
-                    "When stressed, indicates that it describes something which is considered to be best or exclusively worthy of attention. [from 18th c.]",
-                    "Used before a noun phrase beginning with superlative or comparative adjective or an ordinal number, indicating that the noun refers to a single item.",
-                    "Introducing a singular term to be taken generically&#58; preceding a name of something standing for a whole class. [from 9th c.]",
-                    "Used with the plural of a surname to indicate the entire family."
-                ],
-                "Used with an adjective",
-                [
-                    "Added to a superlative or an ordinal number to make it into a substantive. [from 9th c.]",
-                    "Used before an adjective, indicating all things (especially persons) described by that adjective. [from 9th c.]",
-                    "Used before a demonym ending in <i>-ish</i> or <i>-ese</i> to refer to people of a given country collectively."
-                ]
-            ],
-            "Adverb": [
-                "With a comparative or with <i>more</i> and a verb phrase, establishes a correlation with one or more other such comparatives.",
-                "With a comparative, and often with <i>for it</i>, indicates a result more like said comparative. This can be negated with <i>none</i>.",
-                "(<i>with a superlative adjective</i>) Beyond all others."
-            ],
-            "Preposition": [
-                "For each; per."
-            ],
-            "Pronoun": [
-                "Obsolete form of <i>thee</i>."
-            ],
-            "Symbol (intl.)": [
-                "(<i>international standards</i>) <i>ISO 639-3 language code for </i><b>Chitwania Tharu</b><i>.</i>"
-            ]
-        },
-        [],
-        []
-    ],
-    "they's": [
-        [],
-        [],
-        {
-            "Contraction": [
-                "(<i>dialect</i>) Contraction of <i>they (<i>third-person pronoun</i>) is</i>.",
-                "(<i>dialect</i>) Contraction of <i>they (=there) is</i>."
-            ],
-            "Determiner": [
-                "(<i>African-American Vernacular</i>) Synonym of <i>their</i>."
-            ]
-        },
-        [],
-        []
-    ],
-    "um": [
-        [
-            "/ʌm/"
-        ],
-        [
-            "From <i>u-</i> (“micro-”) +‎ <i>m</i> (“metre”).",
-            "Onomatopoeic.",
-            "Variant form of <i>-um</i>."
-        ],
-        {
-            "Interjection": [
-                "Expression of hesitation, uncertainty or space filler in conversation.",
-                [
-                    "Synonyms: er, hmm, uh, eh"
-                ],
-                "(<i>chiefly&#32;US</i>) Dated spelling of <i>mmm</i>.",
-                "An expression to forcefully call attention to something wrong.",
-                "(<i>childish</i>) An expression of shocked disapproval used by a child who witnesses forbidden behavior."
-            ],
-            "Verb": [
-                "(<i>intransitive</i>) To make the <i>um</i> sound to express uncertainty or hesitancy."
-            ],
-            "Noun": [
-                "An occurrence of the interjection \"um\"."
-            ],
-            "Particle": [
-                "(dated,&#32;sometimes&#32;humorous,&#32;often&#32;offensive) An undifferentiated determiner or article&#59; a miscellaneous linking word, or filler with nonspecific meaning&#59; representation of broken English stereotypically or comically attributed to Native Americans."
-            ],
-            "Symbol (intl.)": [
-                "(metrology,&#32;informal,&#32;proscribed) Alternative form of <i>μm</i>."
-            ]
-        },
-        [],
-        []
-    ],
-    "us": [
-        [
-            "/ʌs/"
-        ],
-        [
-            "From <i>u-</i> (“micro-”) +‎ <i>s</i> (“second”).",
-            "From Middle English <i>us</i>, from Old English <i>ūs</i> (“us”, dative personal pronoun), from Proto-West Germanic <i>&#42;uns</i>, from Proto-Germanic <i>&#42;uns</i> (“us”), from Proto-Indo-European <i>&#42;n̥swé</i>, alteration of <i>&#42;n̥smé</i> (“us”). The compensatory lengthening was lost in Middle English due to the word being unstressed when used. Cognate with Saterland Frisian <i>uus</i> (“us”), West Frisian <i>us</i>, <i>ús</i> (“us”), Low German <i>uns</i>, <i>us</i> (“us”), Dutch <i>ons</i> (“us”), German <i>uns</i> (“us”), Danish <i>os</i> (“us”), Latin <i>nōs</i> (“we, us”).",
-            "From <i>u-</i> (“micro-, 10<sup>-6</sup>”) +‎ <i>s</i> (“second”)."
-        ],
-        {
-            "Pronoun": [
-                "Me and at least one other person, excluding the person(s) being addressed. (exclusive <i>us</i>.)",
-                "Me and at least one other person, including the person(s) being addressed. (inclusive <i>us</i>.)",
-                "We, used in the same circumstances where \"me\" would be used instead of \"I\", e.g. for the pronoun in isolation or as the complement of the copula&#58;",
-                "Any entity that the speaker is a part of or identifies with, such as place of employment or education, nation, region, language, etc.",
-                "People in general.",
-                "(<i>colloquial</i>) The person(s) being addressed.",
-                "(<i>colloquial</i>) Used to imply connection between the speaker's experiences or activities and a group of listeners.",
-                "(Commonwealth,&#32;colloquial,&#32;chiefly with certain verbs such as <i>give</i>, <i>get</i>, <i>fetch</i>, etc.) Me.",
-                "(<i>Northumbria</i>) Me (in all contexts)."
-            ],
-            "Determiner": [
-                "Designates the speaker(s)&#47;writer(s) as constituting or belonging to the stated category of people (objective case).",
-                "(<i>proscribed</i>) Designates the speaker(s)&#47;writer(s) as constituting or belonging to the stated category of people (subjective case).",
-                "(Northern England,&#32;Nottinghamshire) Our."
-            ],
-            "Symbol": [
-                "Alternative spelling of <i>μs</i>: microsecond."
-            ],
-            "Noun": [
-                "(<i>rare</i>) Alternative form of <i>u's</i>."
-            ],
-            "Symbol (intl.)": [
-                "(metrology,&#32;informal,&#32;proscribed) Alternative form of <i>μs</i>."
-            ]
-        },
-        [],
-        []
-    ],
-    "water": [
-        [
-            "UK: /ˈwɔː.tə/",
-            "US: /ˈwɔ.təɹ/"
-        ],
-        [
-            "From Middle English <i>water</i>, from Old English <i>wæter</i> (“water”), from Proto-West Germanic <i>&#42;watar</i>, from Proto-Germanic <i>&#42;watōr</i> (“water”), from Proto-Indo-European <i>&#42;wódr̥</i> (“water”).",
-            "Cognates",
-            "Cognate with Scots <i>watter</i> (“water”), Yola <i>wadher</i>, <i>waudher</i> (“water”), North Frisian <i>weeder</i>, <i>Weeter</i>, <i>wååder</i> (“water”), Saterland Frisian <i>Woater</i> (“water”), West Frisian <i>wetter</i> (“water”), Cimbrian <i>bassar</i>, <i>bazzar</i> (“water”), Dutch <i>water</i> (“water”), Dutch Low Saxon <i>water</i>, <i>wotter</i> (“water”), German <i>Wasser</i> (“water”), German Low German <i>Water</i>, <i>Woter</i> (“water”), Gottscheerish <i>boßər</i>, <i>bàsser</i> (“water”), Limburgish <i>Waater</i>, <i>water</i> (“water”), Luxembourgish <i>Waasser</i> (“water”), Mòcheno <i>bòsser</i> (“water”), Vilamovian <i>woser</i> (“water”), West Flemish <i>woater</i> (“water”), Yiddish <i>וואַסער</i> (vaser, “water”), Danish <i>vand</i> (“water”), Elfdalian <i>wattn</i> (“water”), Faroese, Icelandic, Norwegian Nynorsk <i>vatn</i> (“water”), Norwegian Bokmål <i>vann</i> (“water”), Swedish <i>vatten</i> (“water”), Gothic <i>𐍅𐌰𐍄𐍉</i> (watō, “water”), Old Irish <i>coin fodorne</i> (“otters”, literally “water-dogs”), Latin <i>unda</i> (“wave”), Lithuanian <i>vanduõ</i> (“water”), Russian <i>вода́</i> (vodá, “water”), Albanian <i>ujë</i> (“water”), Ancient Greek <i>ὕδωρ</i> (húdōr, “water”), Armenian <i>գետ</i> (get, “river”), Sanskrit <i>उदन्</i> (udán, “wave, water”), Hittite <i>𒉿𒀀𒋻</i> (wa-a-tar).",
-            "From Middle English <i>wateren</i>, from Old English <i>wæterian</i>, from Proto-Germanic <i>&#42;watrōną</i>, <i>&#42;watrijaną</i>, from Proto-Germanic <i>&#42;watōr</i> (“water”), from Proto-Indo-European <i>&#42;wódr̥</i> (“water”).",
-            "Cognate with Scots <i>watter</i> (“water”), Saterland Frisian <i>woaterje</i> (“to water”), West Frisian <i>wetterje</i> (“to water”), Dutch <i>wateren</i> (“to water”), German Low German <i>watern</i> (“to water”), German <i>wässern</i> (“to water”), Danish <i>vande</i> (“to water”), Swedish <i>vattna</i> (“to water”), Icelandic <i>vatna</i> (“to water”)."
-        ],
-        {
-            "Noun": [
-                "(<i>uncountable</i>) A inorganic compound (of molecular formula H<sub>2</sub>O) found at room temperature and pressure as a clear liquid; it is present naturally as rain, and found in rivers, lakes and seas; its solid form is ice and its gaseous form is steam.",
-                [
-                    "(uncountable,&#32;in particular) The liquid form of this substance: liquid H<sub>2</sub>O.",
-                    "(<i>countable</i>) A serving of liquid water."
-                ],
-                "(alchemy,&#32;philosophy) The aforementioned liquid, considered one of the Classical elements or basic elements of alchemy.",
-                "(<i>uncountable&#32;or&#32;in the plural</i>) Water in a body; an area of open water.",
-                "(poetic,&#32;archaic&#32;or&#32;dialectal) A body of water, almost always a river, sometimes a lake or reservoir, especially in the names given to such bodies.",
-                "A combination of water and other substance(s).",
-                [
-                    "(<i>sometimes&#32;countable</i>) Mineral water.",
-                    "(countable,&#32;often&#32;in the plural) Spa water.",
-                    "(<i>pharmacy</i>) A solution in water of a gaseous or readily volatile substance.",
-                    "Urine. [from 15th c.]",
-                    "Amniotic fluid or the amniotic sac containing it. (<i>Used only in the plural in the UK but often also in the singular in North America.</i>)",
-                    "(colloquial,&#32;medicine) Fluids in the body, especially when causing swelling."
-                ],
-                "(business,&#32;often&#32;attributive) The water supply, as a service or utility.",
-                "(figuratively,&#32;in the plural&#32;or&#32;in the singular) A state of affairs; conditions; usually with an adjective indicating an adverse condition.",
-                "(colloquial,&#32;figuratively) A person's intuition.",
-                [
-                    "Synonym: bones"
-                ],
-                "(uncountable,&#32;dated,&#32;finance) Excess valuation of securities.",
-                "A particular quality or appearance suggestive of water:",
-                [
-                    "The limpidity and lustre of a precious stone, especially a diamond.",
-                    "A wavy, lustrous pattern or decoration such as is imparted to linen, silk, metals, etc."
-                ]
-            ],
-            "Verb": [
-                "(<i>transitive</i>) To pour water into the soil surrounding (plants).",
-                "(<i>transitive</i>) To wet or supply with water; to moisten; to overflow with water; to irrigate.",
-                "(<i>transitive</i>) To provide (animals) with water for drinking.",
-                "(<i>intransitive</i>) To get or take in water.",
-                "(transitive,&#32;colloquial) To urinate onto.",
-                [
-                    "Synonym: see urinate"
-                ],
-                "(<i>transitive</i>) To dilute.",
-                [
-                    "Synonym: water down"
-                ],
-                "(transitive,&#32;dated,&#32;finance) To overvalue (securities), especially through deceptive accounting.",
-                "(<i>intransitive</i>) To fill with or secrete water or similar liquid.",
-                "(<i>transitive</i>) To wet and calender, as cloth, so as to impart to it a lustrous appearance in wavy lines; to diversify with wavelike lines."
-            ]
-        },
-        [],
-        []
-    ],
-    "word": [
-        [
-            "UK: /wɜːd/",
-            "US: /wɜɹd/"
-        ],
-        [
-            "From Middle English <i>word</i>, from Old English <i>word</i>, from Proto-West Germanic <i>&#42;word</i>, from Proto-Germanic <i>&#42;wurdą</i>, from Proto-Indo-European <i>&#42;wr̥dʰh₁om</i>. Doublet of <i>verb</i> and <i>verve</i>; further related to <i>vrata</i>.",
-            "Variant of <i>worth</i> (“to become, turn into, grow, get”), from Middle English <i>worthen</i>, from Old English <i>weorþan</i> (“to turn into, become, grow”), from Proto-West Germanic <i>&#42;werþan</i>, from Proto-Germanic <i>&#42;werþaną</i> (“to turn, turn into, become”). More at worth § Verb."
-        ],
-        {
-            "Noun": [
-                "(<i>semantics</i>) The smallest unit of language that has a particular meaning and can be expressed by itself; the smallest discrete, meaningful unit of language. (contrast <i>morpheme</i>.)",
-                [
-                    "The smallest discrete unit of spoken language with a particular meaning, composed of one or more phonemes and one or more morphemes",
-                    "The smallest discrete unit of written language with a particular meaning, composed of one or more letters or symbols and one or more morphemes",
-                    "A discrete, meaningful unit of language approved by an authority or native speaker (<i>compare non-word</i>)."
-                ],
-                "Something like such a unit of language:",
-                [
-                    "A sequence of letters, characters, or sounds, considered as a discrete entity, though it does not necessarily belong to a language or have a meaning.",
-                    "(<i>telegraphy</i>) A unit of text equivalent to five characters and one space. [from 19th c.]",
-                    "(<i>computing</i>) A fixed-size group of bits handled as a unit by a machine and which can be stored in or retrieved from a typical register (so that it has the same size as such a register). [from 20th c.]",
-                    "(<i>computing</i>) With regards to Intel or Intel-compatible hardware and/or in the context of Windows programming, a group of exactly 16 bits regardless of the actual processor capabilities; a fossilized unit referring to the small word size of historical CPUs. [from 20th c.]",
-                    "(<i>computer science</i>) A finite string that is not a command or operator. [from 20th c.]",
-                    "(<i>group theory</i>) A group element, expressed as a product of group elements."
-                ],
-                "The fact or act of speaking, as opposed to taking action. [from 9th c].",
-                "(<i>now&#32;rare&#32;outside certain phrases</i>) Something that someone said; a comment, utterance; speech. [from 10th c.]",
-                "(<i>obsolete&#32;outside certain phrases</i>) A watchword or rallying cry, a verbal signal (even when consisting of multiple words).",
-                "(<i>obsolete</i>) A proverb or motto.",
-                "(<i>uncountable</i>) News; tidings. [from 10th c.]",
-                "An order; a request or instruction; an expression of will. [from 10th c.]",
-                "A promise; an oath or guarantee. [from 10th c.]",
-                [
-                    "Synonym: promise"
-                ],
-                "A brief discussion or conversation. [from 15th c.]",
-                "(<i>meiosis</i>) A minor reprimand.",
-                "(<i>in the plural</i>) <i>See</i> <b>words</b>.",
-                "(theology,&#32;sometimes <b>Word</b>) Communication from God; the message of the Christian gospel; the Bible, Scripture. [from 10th c.]",
-                [
-                    "Synonyms: word of God, Bible"
-                ],
-                "(theology,&#32;sometimes <b>Word</b>) Logos, Christ. [from 8th c.]",
-                [
-                    "Synonyms: God, Logos"
-                ]
-            ],
-            "Verb": [
-                "(<i>transitive</i>) To say or write (something) using particular words; to phrase (something).",
-                [
-                    "Synonyms: express, phrase, put into words, state"
-                ],
-                "(transitive,&#32;obsolete) To flatter with words, to cajole.",
-                "(<i>transitive</i>) To ply or overpower with words.",
-                "(transitive,&#32;rare) To conjure with a word.",
-                "(intransitive,&#32;archaic) To speak, to use words; to converse, to discourse.",
-                "Alternative form of <i>worth</i> (“to become”)."
-            ],
-            "Interjection": [
-                "(<i>slang</i>) Truth, indeed, that is the truth! The shortened form of the statement \"My word is my bond.\"",
-                "(slang,&#32;emphatic,&#32;stereotypically&#32;African-American Vernacular) An abbreviated form of <i>word up</i>&#59; a statement of the acknowledgment of fact with a hint of nonchalant approval."
-            ]
-        },
-        [],
-        []
-    ]
+	"humans": [
+		[],
+		[],
+		{},
+		[
+			"human"
+		],
+		[]
+	],
+	"it's": [
+		[
+			"/ɪts/"
+		],
+		[
+			"Contraction of ‘it is’, ‘it has’ or 'it was'.",
+			"From <i>it</i> +‎ <i>-’s</i> (possessive marker)."
+		],
+		{
+			"Contraction": [
+				"Contraction of <i>it is</i>.",
+				"Contraction of <i>it has</i>.",
+				"(<i>proscribed</i>) Contraction of <i>it was</i>",
+				"(<i>dialectal</i>) There's, there is; there're, there are."
+			],
+			"Determiner": [
+				"Obsolete form of <i>its</i>.",
+				"Misspelling of <i>its</i>."
+			]
+		},
+		[],
+		[]
+	],
+	"Mars": [
+		[
+			"UK: /ˈmɑːz/",
+			"US: /ˈmɑɹz/"
+		],
+		[
+			"From Middle English&#32;<i>Mars</i>, from Latin&#32;<i>Mārs</i>&#32;(“god of war”), from older Latin (older than 75 <small>BCE</small>) <i>Māvors</i>.",
+			"Possibly a variant of <i>Marrs</i>, itself from <i>Marr</i> with post-medieval excrescent <i>-s</i>.",
+			"The Mars bar was named after Franklin Clarence Mars, who founded the company that produces these chocolate bars.",
+			"From Ukrainian <i>Марс</i> (Mars)."
+		],
+		{
+			"Proper Noun": [
+				"(<i>astronomy</i>) The fourth planet in the solar system. Symbol: <b>♂</b>",
+				"(<i>Roman mythology</i>) The Roman god of war.",
+				[
+					"Synonym: Ares"
+				],
+				"(<i>poetic</i>) War; a personification of war.",
+				"A surname.",
+				"A brand of chocolate bar with caramel and nougat filling.",
+				"A village in Semenivka urban hromada, Novhorod-Siverskyi Raion, Chernihiv Oblast, Ukraine."
+			],
+			"Noun": [
+				"(heraldry,&#32;rare) Gules (red), in the postmedieval practice of blazoning the tinctures of certain sovereigns' (especially British monarchs') coats as planets.",
+				"(obsolete,&#32;alchemy,&#32;chemistry) Iron.",
+				"Alternative form of <i>Mas</i>."
+			]
+		},
+		[],
+		[]
+	],
+	"memoized": [
+		[],
+		[],
+		{},
+		[
+			"memoize"
+		],
+		[]
+	],
+	"portmanteau": [
+		[
+			"UK: /pɔːtˈmæn.təʊ/",
+			"US: /pɔːɹtˈmæntoʊ/"
+		],
+		[
+			"From Middle French <i>portemanteau</i> (“coat stand”), from <i>porte</i> (“carries”, third-person singular present indicative of <i>porter</i> (“to carry”)) +‎ <i>manteau</i> (“coat”), literally “[that which] carries coat”.",
+			"First used by Lewis Carroll in <i>Through the Looking-Glass</i> to describe the words he coined in “Jabberwocky”."
+		],
+		{
+			"Noun": [
+				"A large travelling case usually made of leather, and opening into two equal sections.",
+				"(Australia,&#32;dated) A schoolbag.",
+				[
+					"Synonyms: port, school port"
+				],
+				"(<i>archaic</i>) A hook on which to hang clothing.",
+				"(<i>linguistics</i>) A word formed by putting two words together and thereby their meaning e.g. shrinkflation.",
+				[
+					"Synonyms: blend, frankenword, portmanteau word, portmantologism"
+				],
+				"A portmanteau film."
+			],
+			"Adjective": [
+				"(attributive,&#32;linguistics) Made by combining two (or more) words, stories, etc., in the manner of a linguistic portmanteau."
+			],
+			"Verb": [
+				"(<i>transitive</i>) To create a portmanteau word."
+			]
+		},
+		[],
+		[]
+	],
+	"primordial": [
+		["/pɹaɪ̯ˈmɔːɹi.əl/"],
+		["Blend of <i>prime</i> +\u200e <i>factorial</i>. Coined by American engineer and mathematician Harvey Dubner."],
+		{
+			"Noun": [
+				"(<i>number theory</i>) Any number belonging to the integer sequence whose <i>n</i>th element is the product of the first <i>n</i> primes.",
+				[
+					"Synonym: primorial number"
+				],
+				"(<i>number theory</i>) A unary operation, denoted by the postfix symbol # and defined on the nonnegative integers, which maps 0 to 1, 1 to 1, and each subsequent number to the product of all primes less than or equal to it; the value mapped to by said operation for a given input."
+			]
+		},
+		[],
+		[]
+	],
+	"someone": [
+		[
+			"/ˈsʌmwʌn/"
+		],
+		[
+			"From Middle English <i>sum on</i>, <i>sum one</i>, <i>sum oon</i>, equivalent to <i>some</i> +‎ <i>one</i>."
+		],
+		{
+			"Pronoun": [
+				"One or some person of unspecified or indefinite identity."
+			],
+			"Noun": [
+				"A partially specified but unnamed person.",
+				"An important person."
+			]
+		},
+		[],
+		[]
+	],
+	"scourge": [
+		[
+			"UK: /skɜːd͡ʒ/",
+			"US: /skɜɹd͡ʒ/"
+		],
+		[
+			"From Middle English <i>scourge</i> (“a lash, whip, scourge; affliction, calamity; person who causes affliction or calamity; shoot of a vine”), and then either:",
+			"CognatesItalian <i>scuriada</i>, <i>scuriata</i>",
+			"From Middle English <i>scourgen</i> (“to whip, scourge; to afflict; to punish”), and then either:"
+		],
+		{
+			"Noun": [
+				"(weaponry,&#32;chiefly&#32;historical) A whip, often made of leather and having multiple tails; a lash.",
+				"(<i>figurative</i>)",
+				[
+					"A person or thing regarded as an agent of divine punishment.",
+					"A source of persistent (and often widespread) pain and suffering or trouble, such as a cruel ruler, disease, pestilence, or war."
+				]
+			],
+			"Verb": [
+				"To strike (a person, an animal, etc.) with a scourge <i>(noun etymology 1 sense&nbsp;1)</i> or whip; to flog, to whip.",
+				[
+					"Synonym: whip"
+				],
+				"To drive, or force (a person, an animal, etc.) to move, with or as if with a scourge or whip.",
+				"(<i>figurative</i>)",
+				[
+					"To punish (a person, an animal, etc.); to chastise.",
+					"To cause (someone or something) persistent (and often widespread) pain and suffering or trouble; to afflict, to torment.",
+					"(Scotland,&#32;agriculture) Of a crop or a farmer: to deplete the fertility of (land or soil)."
+				]
+			]
+		},
+		[],
+		[]
+	],
+	"the": [
+		[
+			"/ðiː/"
+		],
+		[
+			"From Middle English <i>þe</i>, from Old English <i>þē</i>&nbsp;m (“the, that”, demonstrative pronoun), a late variant of <i>sē</i>, the <i>s-</i> (which occurred in the masculine and feminine nominative singular only) having been replaced by the <i>þ-</i> from the oblique stem.",
+			"replaced words, cognates",
+			"Originally neutral nominative, in Middle English it superseded all previous Old English nominative forms (<i>sē</i>&nbsp;m, <i>sēo</i>&nbsp;f, <i>þæt</i>&nbsp;n, <i>þā</i>&nbsp;pl); <i>sē</i> is from Proto-West Germanic <i>&#42;siz</i>, from Proto-Germanic <i>&#42;sa</i>, ultimately from Proto-Indo-European <i>&#42;só</i>.",
+			"Cognate with Saterland Frisian <i>die</i> (“the”), West Frisian <i>de</i> (“the”), Dutch <i>de</i> (“the”), German Low German <i>de</i> (“the”), German <i>der</i> (“the”), Danish <i>de</i> (“the”), Swedish <i>de</i> (“the”), Icelandic <i>sá</i> (“that”) within Germanic and with Sanskrit <i>स</i> (sá, “the, that”), Ancient Greek <i>ὁ</i> (ho, “the”), Tocharian B <i>se</i> (“this”) among other Indo-European languages.",
+			"From Middle English <i>the</i>, <i>thy</i>, <i>thi</i>, from Old English <i>þē̆</i>, probably a neuter instrumental form (\"by that, thereby\")—alongside the more common <i>þȳ</i> and <i>þon</i>—of the demonstrative pronoun <i>sē</i> (\"that\"). Compare Dutch <i>des <i>te</i></i> (\"the, the more\"), German <i>des<i>to</i></i> (\"the, all the more\"), Norwegian <i>for<i>di</i></i> and Norwegian <i>av di</i> (\"because\"), Icelandic <i>því</i> (“the; because”), Faroese <i>tí</i>, Swedish <i>ty</i>."
+		],
+		{
+			"Article": [
+				"Used before a noun phrase, including a simple noun",
+				[
+					"The definite grammatical article that shows that the noun phrase that immediately follows it is definitely identifiable...",
+					[
+						"...because it has already been mentioned, is to be completely specified in the same sentence, or very shortly thereafter. [from 10th c.]",
+						"...because it is presumed to be definitely known in context or from shared knowledge."
+					],
+					"When stressed, indicates that it describes something which is considered to be best or exclusively worthy of attention. [from 18th c.]",
+					"Used before a noun phrase beginning with superlative or comparative adjective or an ordinal number, indicating that the noun refers to a single item.",
+					"Introducing a singular term to be taken generically&#58; preceding a name of something standing for a whole class. [from 9th c.]",
+					"Used with the plural of a surname to indicate the entire family."
+				],
+				"Used with an adjective",
+				[
+					"Added to a superlative or an ordinal number to make it into a substantive. [from 9th c.]",
+					"Used before an adjective, indicating all things (especially persons) described by that adjective. [from 9th c.]",
+					"Used before a demonym ending in <i>-ish</i> or <i>-ese</i> to refer to people of a given country collectively."
+				]
+			],
+			"Adverb": [
+				"With a comparative or with <i>more</i> and a verb phrase, establishes a correlation with one or more other such comparatives.",
+				"With a comparative, and often with <i>for it</i>, indicates a result more like said comparative. This can be negated with <i>none</i>.",
+				"(<i>with a superlative adjective</i>) Beyond all others."
+			],
+			"Preposition": [
+				"For each; per."
+			],
+			"Pronoun": [
+				"Obsolete form of <i>thee</i>."
+			],
+			"Symbol (intl.)": [
+				"(<i>international standards</i>) <i>ISO 639-3 language code for </i><b>Chitwania Tharu</b><i>.</i>"
+			]
+		},
+		[],
+		[]
+	],
+	"they's": [
+		[],
+		[],
+		{
+			"Contraction": [
+				"(<i>dialect</i>) Contraction of <i>they (<i>third-person pronoun</i>) is</i>.",
+				"(<i>dialect</i>) Contraction of <i>they (=there) is</i>."
+			],
+			"Determiner": [
+				"(<i>African-American Vernacular</i>) Synonym of <i>their</i>."
+			]
+		},
+		[],
+		[]
+	],
+	"um": [
+		[
+			"/ʌm/"
+		],
+		[
+			"From <i>u-</i> (“micro-”) +‎ <i>m</i> (“metre”).",
+			"Onomatopoeic.",
+			"Variant form of <i>-um</i>."
+		],
+		{
+			"Interjection": [
+				"Expression of hesitation, uncertainty or space filler in conversation.",
+				[
+					"Synonyms: er, hmm, uh, eh"
+				],
+				"(<i>chiefly&#32;US</i>) Dated spelling of <i>mmm</i>.",
+				"An expression to forcefully call attention to something wrong.",
+				"(<i>childish</i>) An expression of shocked disapproval used by a child who witnesses forbidden behavior."
+			],
+			"Verb": [
+				"(<i>intransitive</i>) To make the <i>um</i> sound to express uncertainty or hesitancy."
+			],
+			"Noun": [
+				"An occurrence of the interjection \"um\"."
+			],
+			"Particle": [
+				"(dated,&#32;sometimes&#32;humorous,&#32;often&#32;offensive) An undifferentiated determiner or article&#59; a miscellaneous linking word, or filler with nonspecific meaning&#59; representation of broken English stereotypically or comically attributed to Native Americans."
+			],
+			"Symbol (intl.)": [
+				"(metrology,&#32;informal,&#32;proscribed) Alternative form of <i>μm</i>."
+			]
+		},
+		[],
+		[]
+	],
+	"us": [
+		[
+			"/ʌs/"
+		],
+		[
+			"From <i>u-</i> (“micro-”) +‎ <i>s</i> (“second”).",
+			"From Middle English <i>us</i>, from Old English <i>ūs</i> (“us”, dative personal pronoun), from Proto-West Germanic <i>&#42;uns</i>, from Proto-Germanic <i>&#42;uns</i> (“us”), from Proto-Indo-European <i>&#42;n̥swé</i>, alteration of <i>&#42;n̥smé</i> (“us”). The compensatory lengthening was lost in Middle English due to the word being unstressed when used. Cognate with Saterland Frisian <i>uus</i> (“us”), West Frisian <i>us</i>, <i>ús</i> (“us”), Low German <i>uns</i>, <i>us</i> (“us”), Dutch <i>ons</i> (“us”), German <i>uns</i> (“us”), Danish <i>os</i> (“us”), Latin <i>nōs</i> (“we, us”).",
+			"From <i>u-</i> (“micro-, 10<sup>-6</sup>”) +‎ <i>s</i> (“second”)."
+		],
+		{
+			"Pronoun": [
+				"Me and at least one other person, excluding the person(s) being addressed. (exclusive <i>us</i>.)",
+				"Me and at least one other person, including the person(s) being addressed. (inclusive <i>us</i>.)",
+				"We, used in the same circumstances where \"me\" would be used instead of \"I\", e.g. for the pronoun in isolation or as the complement of the copula&#58;",
+				"Any entity that the speaker is a part of or identifies with, such as place of employment or education, nation, region, language, etc.",
+				"People in general.",
+				"(<i>colloquial</i>) The person(s) being addressed.",
+				"(<i>colloquial</i>) Used to imply connection between the speaker's experiences or activities and a group of listeners.",
+				"(Commonwealth,&#32;colloquial,&#32;chiefly with certain verbs such as <i>give</i>, <i>get</i>, <i>fetch</i>, etc.) Me.",
+				"(<i>Northumbria</i>) Me (in all contexts)."
+			],
+			"Determiner": [
+				"Designates the speaker(s)&#47;writer(s) as constituting or belonging to the stated category of people (objective case).",
+				"(<i>proscribed</i>) Designates the speaker(s)&#47;writer(s) as constituting or belonging to the stated category of people (subjective case).",
+				"(Northern England,&#32;Nottinghamshire) Our."
+			],
+			"Symbol": [
+				"Alternative spelling of <i>μs</i>: microsecond."
+			],
+			"Noun": [
+				"(<i>rare</i>) Alternative form of <i>u's</i>."
+			],
+			"Symbol (intl.)": [
+				"(metrology,&#32;informal,&#32;proscribed) Alternative form of <i>μs</i>."
+			]
+		},
+		[],
+		[]
+	],
+	"water": [
+		[
+			"UK: /ˈwɔː.tə/",
+			"US: /ˈwɔ.təɹ/"
+		],
+		[
+			"From Middle English <i>water</i>, from Old English <i>wæter</i> (“water”), from Proto-West Germanic <i>&#42;watar</i>, from Proto-Germanic <i>&#42;watōr</i> (“water”), from Proto-Indo-European <i>&#42;wódr̥</i> (“water”).",
+			"Cognates",
+			"Cognate with Scots <i>watter</i> (“water”), Yola <i>wadher</i>, <i>waudher</i> (“water”), North Frisian <i>weeder</i>, <i>Weeter</i>, <i>wååder</i> (“water”), Saterland Frisian <i>Woater</i> (“water”), West Frisian <i>wetter</i> (“water”), Cimbrian <i>bassar</i>, <i>bazzar</i> (“water”), Dutch <i>water</i> (“water”), Dutch Low Saxon <i>water</i>, <i>wotter</i> (“water”), German <i>Wasser</i> (“water”), German Low German <i>Water</i>, <i>Woter</i> (“water”), Gottscheerish <i>boßər</i>, <i>bàsser</i> (“water”), Limburgish <i>Waater</i>, <i>water</i> (“water”), Luxembourgish <i>Waasser</i> (“water”), Mòcheno <i>bòsser</i> (“water”), Vilamovian <i>woser</i> (“water”), West Flemish <i>woater</i> (“water”), Yiddish <i>וואַסער</i> (vaser, “water”), Danish <i>vand</i> (“water”), Elfdalian <i>wattn</i> (“water”), Faroese, Icelandic, Norwegian Nynorsk <i>vatn</i> (“water”), Norwegian Bokmål <i>vann</i> (“water”), Swedish <i>vatten</i> (“water”), Gothic <i>𐍅𐌰𐍄𐍉</i> (watō, “water”), Old Irish <i>coin fodorne</i> (“otters”, literally “water-dogs”), Latin <i>unda</i> (“wave”), Lithuanian <i>vanduõ</i> (“water”), Russian <i>вода́</i> (vodá, “water”), Albanian <i>ujë</i> (“water”), Ancient Greek <i>ὕδωρ</i> (húdōr, “water”), Armenian <i>գետ</i> (get, “river”), Sanskrit <i>उदन्</i> (udán, “wave, water”), Hittite <i>𒉿𒀀𒋻</i> (wa-a-tar).",
+			"From Middle English <i>wateren</i>, from Old English <i>wæterian</i>, from Proto-Germanic <i>&#42;watrōną</i>, <i>&#42;watrijaną</i>, from Proto-Germanic <i>&#42;watōr</i> (“water”), from Proto-Indo-European <i>&#42;wódr̥</i> (“water”).",
+			"Cognate with Scots <i>watter</i> (“water”), Saterland Frisian <i>woaterje</i> (“to water”), West Frisian <i>wetterje</i> (“to water”), Dutch <i>wateren</i> (“to water”), German Low German <i>watern</i> (“to water”), German <i>wässern</i> (“to water”), Danish <i>vande</i> (“to water”), Swedish <i>vattna</i> (“to water”), Icelandic <i>vatna</i> (“to water”)."
+		],
+		{
+			"Noun": [
+				"(<i>uncountable</i>) A inorganic compound (of molecular formula H<sub>2</sub>O) found at room temperature and pressure as a clear liquid; it is present naturally as rain, and found in rivers, lakes and seas; its solid form is ice and its gaseous form is steam.",
+				[
+					"(uncountable,&#32;in particular) The liquid form of this substance: liquid H<sub>2</sub>O.",
+					"(<i>countable</i>) A serving of liquid water."
+				],
+				"(alchemy,&#32;philosophy) The aforementioned liquid, considered one of the Classical elements or basic elements of alchemy.",
+				"(<i>uncountable&#32;or&#32;in the plural</i>) Water in a body; an area of open water.",
+				"(poetic,&#32;archaic&#32;or&#32;dialectal) A body of water, almost always a river, sometimes a lake or reservoir, especially in the names given to such bodies.",
+				"A combination of water and other substance(s).",
+				[
+					"(<i>sometimes&#32;countable</i>) Mineral water.",
+					"(countable,&#32;often&#32;in the plural) Spa water.",
+					"(<i>pharmacy</i>) A solution in water of a gaseous or readily volatile substance.",
+					"Urine. [from 15th c.]",
+					"Amniotic fluid or the amniotic sac containing it. (<i>Used only in the plural in the UK but often also in the singular in North America.</i>)",
+					"(colloquial,&#32;medicine) Fluids in the body, especially when causing swelling."
+				],
+				"(business,&#32;often&#32;attributive) The water supply, as a service or utility.",
+				"(figuratively,&#32;in the plural&#32;or&#32;in the singular) A state of affairs; conditions; usually with an adjective indicating an adverse condition.",
+				"(colloquial,&#32;figuratively) A person's intuition.",
+				[
+					"Synonym: bones"
+				],
+				"(uncountable,&#32;dated,&#32;finance) Excess valuation of securities.",
+				"A particular quality or appearance suggestive of water:",
+				[
+					"The limpidity and lustre of a precious stone, especially a diamond.",
+					"A wavy, lustrous pattern or decoration such as is imparted to linen, silk, metals, etc."
+				]
+			],
+			"Verb": [
+				"(<i>transitive</i>) To pour water into the soil surrounding (plants).",
+				"(<i>transitive</i>) To wet or supply with water; to moisten; to overflow with water; to irrigate.",
+				"(<i>transitive</i>) To provide (animals) with water for drinking.",
+				"(<i>intransitive</i>) To get or take in water.",
+				"(transitive,&#32;colloquial) To urinate onto.",
+				[
+					"Synonym: see urinate"
+				],
+				"(<i>transitive</i>) To dilute.",
+				[
+					"Synonym: water down"
+				],
+				"(transitive,&#32;dated,&#32;finance) To overvalue (securities), especially through deceptive accounting.",
+				"(<i>intransitive</i>) To fill with or secrete water or similar liquid.",
+				"(<i>transitive</i>) To wet and calender, as cloth, so as to impart to it a lustrous appearance in wavy lines; to diversify with wavelike lines."
+			]
+		},
+		[],
+		[]
+	],
+	"word": [
+		[
+			"UK: /wɜːd/",
+			"US: /wɜɹd/"
+		],
+		[
+			"From Middle English <i>word</i>, from Old English <i>word</i>, from Proto-West Germanic <i>&#42;word</i>, from Proto-Germanic <i>&#42;wurdą</i>, from Proto-Indo-European <i>&#42;wr̥dʰh₁om</i>. Doublet of <i>verb</i> and <i>verve</i>; further related to <i>vrata</i>.",
+			"Variant of <i>worth</i> (“to become, turn into, grow, get”), from Middle English <i>worthen</i>, from Old English <i>weorþan</i> (“to turn into, become, grow”), from Proto-West Germanic <i>&#42;werþan</i>, from Proto-Germanic <i>&#42;werþaną</i> (“to turn, turn into, become”). More at worth § Verb."
+		],
+		{
+			"Noun": [
+				"(<i>semantics</i>) The smallest unit of language that has a particular meaning and can be expressed by itself; the smallest discrete, meaningful unit of language. (contrast <i>morpheme</i>.)",
+				[
+					"The smallest discrete unit of spoken language with a particular meaning, composed of one or more phonemes and one or more morphemes",
+					"The smallest discrete unit of written language with a particular meaning, composed of one or more letters or symbols and one or more morphemes",
+					"A discrete, meaningful unit of language approved by an authority or native speaker (<i>compare non-word</i>)."
+				],
+				"Something like such a unit of language:",
+				[
+					"A sequence of letters, characters, or sounds, considered as a discrete entity, though it does not necessarily belong to a language or have a meaning.",
+					"(<i>telegraphy</i>) A unit of text equivalent to five characters and one space. [from 19th c.]",
+					"(<i>computing</i>) A fixed-size group of bits handled as a unit by a machine and which can be stored in or retrieved from a typical register (so that it has the same size as such a register). [from 20th c.]",
+					"(<i>computing</i>) With regards to Intel or Intel-compatible hardware and/or in the context of Windows programming, a group of exactly 16 bits regardless of the actual processor capabilities; a fossilized unit referring to the small word size of historical CPUs. [from 20th c.]",
+					"(<i>computer science</i>) A finite string that is not a command or operator. [from 20th c.]",
+					"(<i>group theory</i>) A group element, expressed as a product of group elements."
+				],
+				"The fact or act of speaking, as opposed to taking action. [from 9th c].",
+				"(<i>now&#32;rare&#32;outside certain phrases</i>) Something that someone said; a comment, utterance; speech. [from 10th c.]",
+				"(<i>obsolete&#32;outside certain phrases</i>) A watchword or rallying cry, a verbal signal (even when consisting of multiple words).",
+				"(<i>obsolete</i>) A proverb or motto.",
+				"(<i>uncountable</i>) News; tidings. [from 10th c.]",
+				"An order; a request or instruction; an expression of will. [from 10th c.]",
+				"A promise; an oath or guarantee. [from 10th c.]",
+				[
+					"Synonym: promise"
+				],
+				"A brief discussion or conversation. [from 15th c.]",
+				"(<i>meiosis</i>) A minor reprimand.",
+				"(<i>in the plural</i>) <i>See</i> <b>words</b>.",
+				"(theology,&#32;sometimes <b>Word</b>) Communication from God; the message of the Christian gospel; the Bible, Scripture. [from 10th c.]",
+				[
+					"Synonyms: word of God, Bible"
+				],
+				"(theology,&#32;sometimes <b>Word</b>) Logos, Christ. [from 8th c.]",
+				[
+					"Synonyms: God, Logos"
+				]
+			],
+			"Verb": [
+				"(<i>transitive</i>) To say or write (something) using particular words; to phrase (something).",
+				[
+					"Synonyms: express, phrase, put into words, state"
+				],
+				"(transitive,&#32;obsolete) To flatter with words, to cajole.",
+				"(<i>transitive</i>) To ply or overpower with words.",
+				"(transitive,&#32;rare) To conjure with a word.",
+				"(intransitive,&#32;archaic) To speak, to use words; to converse, to discourse.",
+				"Alternative form of <i>worth</i> (“to become”)."
+			],
+			"Interjection": [
+				"(<i>slang</i>) Truth, indeed, that is the truth! The shortened form of the statement \"My word is my bond.\"",
+				"(slang,&#32;emphatic,&#32;stereotypically&#32;African-American Vernacular) An abbreviated form of <i>word up</i>&#59; a statement of the acknowledgment of fact with a hint of nonchalant approval."
+			]
+		},
+		[],
+		[]
+	]
 }

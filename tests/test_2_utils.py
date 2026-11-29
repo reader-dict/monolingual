@@ -11,20 +11,15 @@ def test_formula_to_svg() -> None:
     assert utils.formula_to_svg("C10H14N2O4", cat="chem").startswith("<svg")
 
     formula = r"x_1 + \frac{a}{b}"
-    with patch.dict("wikidict.svg.CACHE", clear=True):
-        svg = utils.formula_to_svg(formula)
-        # Sizes in em, the baseline of the formula on the one of the text
-        assert re.match(r'<svg width="[\d.]+em" height="[\d.]+em" style="vertical-align:-[\d.]+em"', svg)
-        assert 'fill="currentColor"' in svg
-        assert "<symbol" not in svg
-        assert svg.endswith("</svg>")
-        assert formula in utils.svg.CACHE
+    svg = utils.formula_to_svg(formula)
 
-        with patch.dict("os.environ", {"FORCE_FORMULA_RENDERING": "1"}):
-            assert utils.formula_to_svg(formula) == svg
+    # Sizes in em, the baseline of the formula on the one of the text
+    assert re.match(r'<svg width="[\d.]+em" height="[\d.]+em" style="vertical-align:-[\d.]+em"', svg)
+    assert 'fill="currentColor"' in svg
+    assert "<symbol" not in svg
+    assert svg.endswith("</svg>")
 
-        assert utils.formula_to_svg("(CH3)2SO", cat="chem").startswith("<svg")
-        assert "(CH3)2SO" in utils.svg.CACHE
+    assert utils.formula_to_svg("(CH3)2SO", cat="chem").startswith("<svg")
 
 
 def test_convert_chem_error(caplog: pytest.LogCaptureFixture) -> None:

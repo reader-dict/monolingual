@@ -1,11 +1,7 @@
-from logging import getLogger
 from optparse import Values
 
 from scour.scour import scourString
 
-from . import caches
-
-CACHE = caches.load_cache_file("svg")
 SCOUR_OPTIONS = Values(
     defaults={
         "enable_viewboxing": True,
@@ -20,16 +16,6 @@ SCOUR_OPTIONS = Values(
         "strip_xml_prolog": True,
     }
 )
-
-log = getLogger(__name__)
-
-
-def get(formula: str) -> str:
-    return CACHE.get(formula, "")
-
-
-def set(formula: str, svg_raw: str) -> None:
-    CACHE[formula] = svg_raw
 
 
 def optimize(svg_raw: str) -> str:

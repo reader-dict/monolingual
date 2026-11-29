@@ -1090,9 +1090,7 @@ def chem_to_tex(formula: str) -> str:
 
 def formula_to_svg(formula: str, *, cat: str = "tex") -> str:
     """Return an optimized SVG file as a string."""
-    if "FORCE_FORMULA_RENDERING" in os.environ or not (svg_raw := svg.get(formula)):
-        svg_raw = render_formula(chem_to_tex(formula) if cat == "chem" else formula)
-        svg.set(formula, svg_raw)
+    svg_raw = render_formula(chem_to_tex(formula) if cat == "chem" else formula)
     return svg.optimize(svg_raw)
 
 
