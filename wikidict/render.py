@@ -878,7 +878,7 @@ def parse_word(
             seen = set()
             etymology = [e for e in etymology if isinstance(e, list) or not (e in seen or seen.add(e))]  # type: ignore[func-returns-value]
 
-    return Word(prons, [], etymology, definitions, variants, reverse_variants)
+    return Word(prons, etymology, definitions, variants, reverse_variants)
 
 
 def render_word(

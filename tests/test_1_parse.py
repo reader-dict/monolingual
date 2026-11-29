@@ -15,6 +15,7 @@ def setup_lua_ctx(craft_data: Callable[[str], bytes]) -> None:
 
     # Delete an previously created file to cover the save() part
     for file in output_dir.glob("*.sqlite"):
+        print(f"Deleting {file}")
         file.unlink()
 
     # Ensure there is data to process.

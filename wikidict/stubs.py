@@ -14,7 +14,6 @@ Variants = dict[str, set[str]]
 @dataclass(slots=True)
 class Word:
     pronunciations: list[str] = field(default_factory=list)
-    genders: list[str] = field(default_factory=list)
     etymology: list[Definition] = field(default_factory=list)
     definitions: Definitions = field(default_factory=OrderedDict)
     variants: list[str] = field(default_factory=list)

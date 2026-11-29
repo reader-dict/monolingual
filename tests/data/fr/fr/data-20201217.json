@@ -16,9 +16,6 @@
     "pronunciations": [
       "\\(ə).ʁɛs\\"
     ],
-    "genders": [
-      "f"
-    ],
     "etymology": [
       "Ce suffixe est né d’une coupe erronée du suffixe des mots comme <i>enchanteresse</i> et <i>pécheresse</i>. En effet, ces derniers sont en fait le cas sujet de mots en <i>-eur</i> auquel on a ajouté le suffixe féminisant <i>-esse</i> sous le schéma suivant :",
       "<table style=\"border: 1px solid black; border-collapse: collapse; font-size: inherit;\"><tr><th style=\"border: 1px solid black; padding: 0.2em 0.4em;\">cas sujet</th><th style=\"border: 1px solid black; padding: 0.2em 0.4em;\">cas régime</th><th style=\"border: 1px solid black; padding: 0.2em 0.4em;\">cas sujet + <i>-esse</i></th></tr><tr><td style=\"border: 1px solid black; padding: 0.2em 0.4em;\">pechere</td><td style=\"border: 1px solid black; padding: 0.2em 0.4em;\">pecheur</td><td style=\"border: 1px solid black; padding: 0.2em 0.4em;\">pecheresse</td></tr><tr><td style=\"border: 1px solid black; padding: 0.2em 0.4em;\">enchantere</td><td style=\"border: 1px solid black; padding: 0.2em 0.4em;\">enchanteur</td><td style=\"border: 1px solid black; padding: 0.2em 0.4em;\">enchanteresse</td></tr></table>",
@@ -34,10 +31,6 @@
   "42": {
     "pronunciations": [
       "\\ka.ʁɑ̃t.dø\\"
-    ],
-    "genders": [
-      "m",
-      "s"
     ],
     "definitions": {
       "Numéral": [
@@ -65,10 +58,6 @@
     "pronunciations": [
       "\\bɔ.ɡɔ.ta.nɛ\\"
     ],
-    "genders": [
-      "m",
-      "sp"
-    ],
     "etymology": [
       "Du nom Bogota avec le préfixe -ais."
     ],
@@ -79,9 +68,6 @@
     }
   },
   "DES": {
-    "genders": [
-      "m"
-    ],
     "etymology": [
       "<i>(Commerce international)</i> <i>(1936)</i> Terme créé par la Chambre de commerce internationale. Sigle de l’anglais <i>delivered ex ship</i>; « rendu par navire ».",
       "<i>(Nom commun 1)</i> Sigle pour <b>d</b>i<b>é</b>thyl<b>s</b>tilbestrol.",
@@ -108,11 +94,6 @@
     "pronunciations": [
       "\\slɔ.vɛn\\"
     ],
-    "genders": [
-      "mf",
-      "m",
-      "f"
-    ],
     "etymology": [
       "Du slovène <i>Sloven</i> («&nbsp;Slave&nbsp;»)."
     ],
@@ -126,9 +107,6 @@
     "pronunciations": [
       "\\a\\",
       "\\ɑ\\"
-    ],
-    "genders": [
-      "m"
     ],
     "etymology": [
       "<i>(Symbole 2)</i> Abréviation de <i><b>a</b>tto-</i>.",
@@ -158,9 +136,6 @@
     "pronunciations": [
       "\\a.kœj\\"
     ],
-    "genders": [
-      "m"
-    ],
     "etymology": [
       "<i>(<small>XII</small><sup>e</sup> siècle)</i> Déverbal de <i>accueillir</i>."
     ],
@@ -178,9 +153,6 @@
     "pronunciations": [
       "\\a.kʁɔ.lɔ.ʒi\\"
     ],
-    "genders": [
-      "f"
-    ],
     "etymology": [
       "Du grec ancien ἄκρος, <i>akros</i> («&nbsp;extrémité&nbsp;»), voir <i>acro-</i>, avec le suffixe <i>-logie</i>."
     ],
@@ -197,9 +169,6 @@
     "pronunciations": [
       "\\baʁ.b‿a pa.pa\\"
     ],
-    "genders": [
-      "f"
-    ],
     "etymology": [
       "Composé de <i>barbe</i>&#32;et de <i>papa</i>."
     ],
@@ -212,9 +181,6 @@
   "base": {
     "pronunciations": [
       "\\bɑz\\"
-    ],
-    "genders": [
-      "f"
     ],
     "etymology": [
       "Du latin <i>basis</i> («&nbsp;id.&nbsp;»), du grec ancien βάσις, <i>básis</i> («&nbsp;marche&nbsp;»)."
@@ -258,9 +224,6 @@
   "bath": {
     "pronunciations": [
       "\\bat\\"
-    ],
-    "genders": [
-      "m"
     ],
     "etymology": [
       "(<i>Adjectif, nom 1</i>) <i>(1846)</i> Origine discutée :",
@@ -315,9 +278,6 @@
     "pronunciations": [
       "\\kɔʁ pɔʁ.tɑ̃\\"
     ],
-    "genders": [
-      "m"
-    ],
     "etymology": [
       "Locution composée de <i>corps</i>&#32;et de <i>portant</i>."
     ],
@@ -331,9 +291,6 @@
   "djed": {
     "pronunciations": [
       "\\dʒɛd\\"
-    ],
-    "genders": [
-      "m"
     ],
     "definitions": {
       "Nom": [
@@ -358,9 +315,6 @@
   "effluve": {
     "pronunciations": [
       "\\e.flyv\\"
-    ],
-    "genders": [
-      "mf"
     ],
     "etymology": [
       "Du latin <i>effluvium</i>, du préfixe <i>ex-</i> indiquant la séparation et de <i>fluxus</i> (« écoulement »)."
@@ -394,9 +348,6 @@
     "pronunciations": [
       "\\ɑ̃\\",
       "\\ɛn\\"
-    ],
-    "genders": [
-      "m"
     ],
     "etymology": [
       "<i>(Préposition)</i> Du latin <i>in</i> («&nbsp;en, dans, sur&nbsp;»).",
@@ -446,9 +397,6 @@
     "pronunciations": [
       "\\ɑ̃.si.klɔ.pe.di\\"
     ],
-    "genders": [
-      "f"
-    ],
     "etymology": [
       "→ voir <i>encyclopédie</i>"
     ],
@@ -486,9 +434,6 @@
       "\\ɡʁe.fje\\",
       "\\ɡʁɛ.fje\\"
     ],
-    "genders": [
-      "m"
-    ],
     "etymology": [
       "(<i>Nom commun 1</i>) Du latin <i>graphiarius</i> («&nbsp;d’écriture, de style, de poinçon&nbsp;») ou dérivé de <i>greffe</i>, avec le suffixe <i>-ier</i>.",
       "(<i>Nom commun 2</i>) Sans doute par jeu de mot avec <i>griffes</i> → voir <i>chat-fourré</i>."
@@ -519,9 +464,6 @@
     "pronunciations": [
       "\\kɔ.ʁo\\"
     ],
-    "genders": [
-      "m"
-    ],
     "definitions": {
       "Nom": [
         "Langue tibéto-birmane parlée dans l’Arunachal Pradesh (Inde)",
@@ -533,9 +475,6 @@
   "minute": {
     "pronunciations": [
       "\\mi.nyt\\"
-    ],
-    "genders": [
-      "f"
     ],
     "etymology": [
       "Du latin <i>minutus</i> («&nbsp;partie menue résultant de la division [de l’heure ou du degré]&nbsp;»)."
@@ -614,9 +553,6 @@
     "pronunciations": [
       "\\pin.jin\\"
     ],
-    "genders": [
-      "m"
-    ],
     "etymology": [
       "<i>(Nom 1)</i> (Vers 1950) Du chinois 拼音, <i>pīnyīn</i>, composé de 拼, <i>pīn</i> («&nbsp;épeler&nbsp;»)&#32;et de 音, <i>yīn</i> («&nbsp;son&nbsp;»).",
       "<i>(Nom 2)</i> De l’anglais <i>Pinyin</i>."
@@ -631,9 +567,6 @@
   "précepte": {
     "pronunciations": [
       "\\pʁe.sɛpt\\"
-    ],
-    "genders": [
-      "m"
     ],
     "etymology": [
       "Emprunté au latin <i>praeceptum</i> («&nbsp;précepte, leçon, règle&nbsp;»), dérivé de <i>praecipere</i> signifiant « prendre avant, prendre le premier » ou encore « recommander », « conseiller », « prescrire »."
@@ -650,10 +583,6 @@
   "rance": {
     "pronunciations": [
       "\\ʁɑ̃s\\"
-    ],
-    "genders": [
-      "mf",
-      "m"
     ],
     "etymology": [
       "Du latin <i>rancidus</i> par l’intermédiaire de l’ancien occitan."
@@ -686,10 +615,6 @@
     "pronunciations": [
       "\\si.li.kon\\"
     ],
-    "genders": [
-      "f",
-      "m"
-    ],
     "etymology": [
       "<i>(1863)</i> De l’allemand <i>Silikon</i>, mot créé par Friedrich Wöhler et, pour les équivalents français du mot allemand, dérivé de <i>silicium</i>, avec le suffixe <i>-one</i>."
     ],
@@ -715,9 +640,6 @@
   "tests-definitions": {
     "pronunciations": [
       "\\ɡi.mov ɔ.fi.si.nal\\"
-    ],
-    "genders": [
-      "f"
     ],
     "etymology": [
       "De <i>guimauve</i> et <i>officinale</i>."
@@ -748,9 +670,6 @@
     "pronunciations": [
       "\\e.pʁɔ̃\\"
     ],
-    "genders": [
-      "m"
-    ],
     "etymology": [
       "De l’ancien français <i>esperon</i>, du vieux-francique <i>sporo</i> ; apparenté notamment, dans les langues germaniques, à l’allemand <i>Sporn</i>, l’anglais <i>spur</i>, le néerlandais <i>spoor</i> et le suédois <i>sporre</i>."
     ],
@@ -775,9 +694,6 @@
       "\\e.ky.me.nik\\",
       "\\ø.ky.me.nik\\",
       "\\œ.ky.me.nik\\"
-    ],
-    "genders": [
-      "mf"
     ],
     "etymology": [
       "Emprunté au latin <i>oecumenicus</i> («&nbsp;universel&nbsp;») dérivé de <i>oecumene</i> (« terre habitée », « univers »). Ce dernier mot est emprunté au grec ancien οἰκουμένη <i>oikouménê</i>, participe-passé de οἰκέω <i>oikéô</i> (« habiter »), avec γῆ <i>gễ</i> (« terre habitée ») sous-entendu."
