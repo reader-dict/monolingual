@@ -139,7 +139,7 @@ templates_ignored = (
 
 @lru_cache
 def cache_gender_pattern(locale: str) -> re.Pattern[str]:
-    return re.compile(rf"\{{([fmpinvar]++)(?:[ ]\?\|{locale})*+\}}")
+    return re.compile(rf"\{{\{{([fmpinvar]++)(?:[ ]\?\|{locale})*+\}}\}}")
 
 
 def find_genders(code: str, locale: str) -> list[str]:
@@ -154,15 +154,23 @@ def find_genders(code: str, locale: str) -> list[str]:
     []
     >>> find_genders("'''42''' {{pron|ka.ʁɑ̃t.dø|fr}} {{pp}}", LANG)
     []
+    >>> find_genders("'''pinyin''' {{pron|pin.jin|fr}} {{m}} {{invar}}", LANG)
+    ['inv', 'm']
+    >>> find_genders("'''silicone''' {{pron|si.li.kon|fr}} {{f}} (composé de silicium de formule R2SiO) {{m}} (polymère).", LANG)
+    ['f', 'm']
     """
     res: set[str] = set()
-    for gender in cache_gender_pattern(locale).findall(code):
-        if "".join(sgen := sorted(gender)) == "fm":
-            res.update(sgen)
-        elif gender == "invar":
-            res.add("inv")
-        elif gender not in {"i", "pp"}:
-            res.add(gender)
+    patterns = cache_gender_pattern(locale)
+    for line in code.splitlines():
+        if not line.startswith("'''"):
+            continue
+        for gender in patterns.findall(code):
+            if "".join(sgen := sorted(gender)) == "fm":
+                res.update(sgen)
+            elif gender == "invar":
+                res.add("inv")
+            elif gender not in {"i", "pp"}:
+                res.add(gender)
     return utils.unique(sorted(res))
 
 
