@@ -125,6 +125,7 @@ INTERNATIONAL_POS = {
     "en": "intl.",
     "eo": "int.",
     "es": "int.",
+    "eu": "naz.",
     "fi": "kv.",
     "fr": "int.",
     "it": "int.",
@@ -146,6 +147,8 @@ INTERNATIONAL_POS = {
     "uk": "міжн.",
     "zh": "国际",
 }
+assert all(INTERNATIONAL_POS[l_] for l_ in lang._ALL_LOCALES)
+
 POS_SYNONYMS = {
     "bg": "Синоними",
     "ca": "Sinònims",
