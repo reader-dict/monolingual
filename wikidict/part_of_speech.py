@@ -19,6 +19,8 @@ PATTERNS = {
     "de": [
         # `abkürzung/eigenname` → `abkürzung`
         re.compile(r"([^/]++)/.+").sub,
+        # `{{bedeutungen}}` → `bedeutungen`
+        re.compile(r"\{\{([^|}]++).*").sub,
     ],
     "el": [
         # `{{έκφραση|el}}` → `έκφραση`
