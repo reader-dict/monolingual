@@ -1440,7 +1440,8 @@ def reconstruct_tpl(tpl: str, parts: list[str], data: defaultdict[str, str]) -> 
 
 
 _RE_CATEGORY = re.compile(r"\[\[[^\[\]|:]++:[^\[\]]*+\]\]")
-_RE_EMPTY = re.compile(r"[—\-?]?")
+_RE_EMPTY = re.compile(r"[—–\-?]?")
+_RE_EMPTY_ITEMS = re.compile(r"(?m)^#[ ]*+[—–\-?][ ]*+$")
 
 
 def attach_synonyms(code: str, meanings: str, synonyms: str, label: str, *, forms: tuple[str, ...] = ()) -> str:
@@ -1454,6 +1455,7 @@ def attach_synonyms(code: str, meanings: str, synonyms: str, label: str, *, form
     synonyms of an empty meaning, lines that are not list items, or a template spanning several lines.
     A homonym without any meaning (only empty lines, or the `forms` templates of a page that is the form
     of another word) loses its synonyms: they would turn the form into a word of its own.
+    Then the items that only hold a dash or a question mark (the empty lines) are removed from the whole page.
 
     >>> attach_synonyms("==== Значение ====\n# смысл 1\n#: пример\n# смысл 2\n# смысл 3\n\n==== Синонимы ====\n# [[а]], [[б]]\n# -\n# [[в]]\n\n==== Антонимы ====\n# [[г]]", "значение", "синонимы", "син.")
     "==== Значение ====\n# смысл 1\n#: пример\n## ''син.:'' [[а]], [[б]]\n# смысл 2\n# смысл 3\n## ''син.:'' [[в]]\n\n==== Антонимы ====\n# [[г]]"
@@ -1461,6 +1463,8 @@ def attach_synonyms(code: str, meanings: str, synonyms: str, label: str, *, form
     "====значення====\n# сенс\n## ''син.:'' [[а]]"
     >>> attach_synonyms("==== Значение ====\n# смысл 1\n==== Синонимы ====\n# [[а]]\n# [[б]]", "значение", "синонимы", "син.")
     '==== Значение ====\n# смысл 1\n==== Синонимы ====\n# [[а]]\n# [[б]]'
+    >>> attach_synonyms("==== Значение ====\n# смысл 1\n# смысл 2\n==== Синонимы ====\n# \n# ?\n# [[а]]", "значение", "синонимы", "син.")
+    '==== Значение ====\n# смысл 1\n# смысл 2\n==== Синонимы ====\n# \n\n# [[а]]'
     >>> attach_synonyms("==== Значение ====\n# смысл 1\n# \n==== Синонимы ====\n# [[а]]\n# [[б]]", "значение", "синонимы", "син.")
     '==== Значение ====\n# смысл 1\n# \n==== Синонимы ====\n# [[а]]\n# [[б]]'
     >>> attach_synonyms("==== Значение ====\n# смысл 1\n# смысл 2\n==== Синонимы ====\n#{{aslinks|а\n#б|#,}}", "значение", "синонимы", "син.")
@@ -1539,7 +1543,7 @@ def attach_synonyms(code: str, meanings: str, synonyms: str, label: str, *, form
             out.append(line)
         if n in insert:
             out.append(insert[n])
-    return "\n".join(out)
+    return _RE_EMPTY_ITEMS.sub("", "\n".join(out))
 
 
 _RE_NUMBERS = re.compile(r"\s*+(\d++)\s*+(?:[–-]\s*+(\d++)\s*+)?")
