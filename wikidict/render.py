@@ -1083,6 +1083,10 @@ def load_words(lang_src: str, lang_dst: str) -> tuple[str, list[tuple[str, str]]
         def has_interesting_sections(wikicode: str) -> bool:
             wikicode = wikicode.lower()
             return any(hs in wikicode for hs in lang.head_sections[lang_dst])
+    elif lang_src == "la":
+        has_interesting_sections = re.compile(
+            rf"(?im)^={{{lang.section_level[lang_dst]}}}[ ]*+(?:{'|'.join(re.escape(hs) for hs in lang.head_sections[lang_dst])})"
+        ).search  # type: ignore[assignment]
     else:
         has_interesting_sections = re.compile(
             rf"(?im)^={{{lang.section_level[lang_dst]}}}[ ]*+(?:{'|'.join(re.escape(hs) for hs in lang.head_sections[lang_dst])})[ ]*+="
