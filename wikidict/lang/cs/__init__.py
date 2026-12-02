@@ -176,8 +176,7 @@ def adjust_wikicode(
         lines.append(line)
     code = "\n".join(lines)
 
-    # Synonyms go under their meaning: as a list of their own, they were not numbered like the meanings.
-    # Before the empty ones are deleted, as they keep the lines in step with the meanings.
+    # Synonyms go under their meaning: as a list of their own, they were not numbered like the meanings
     code = utils.attach_synonyms(code, "význam", "synonyma", "syn.", forms=variant_templates)
 
     #
