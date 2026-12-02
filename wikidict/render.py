@@ -178,6 +178,9 @@ POS_NOTES = {
     # "ja": "用法",
     "nl": "Opmerkingen",
 }
+POS_UNWANTED = {
+    "da": ["Decl"],
+}
 
 
 def fmt_genders(genders: list[str]) -> str:
@@ -210,6 +213,10 @@ def find_definitions(
                 for pos_def in pos_defs:
                     if pos_def not in target_pos:
                         target_pos.append(pos_def)
+
+    # Remove unwanted POS
+    for unwanted in POS_UNWANTED.get(lang_src, []):
+        definitions.pop(unwanted, None)
 
     # Move synonyms below definitions
     if (pos_syn := POS_SYNONYMS.get(lang_src)) and pos_syn in definitions:
