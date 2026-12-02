@@ -219,7 +219,7 @@ class Context:
     def cleanup_templates(self, pattern: str, repl: str) -> None:
         """Clean-up template names, and redirections."""
         self.ctx.db_conn.execute(f"""
-            UPDATE pages
+            UPDATE OR IGNORE pages
                SET title = REPLACE(title, "{pattern}", "{repl}"),
                    redirect_to = REPLACE(redirect_to, "{pattern}", "{repl}")
              WHERE namespace_id = 10
@@ -360,8 +360,7 @@ def adapt_templates(locale: str) -> None:
         case "jbo":
             from .lang.jbo import template_trans
 
-            this_ctx.cleanup_templates(template_trans, "Template:")
-            this_ctx.cleanup_templates(template_trans.replace("'", "&#039;"), "Template:")
+            this_ctx.cleanup_templates(f"{template_trans}:", "")
         case "ko":
             from .lang.ko import module_trans
 
