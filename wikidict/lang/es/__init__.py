@@ -58,6 +58,7 @@ variant_templates = (
     "{{forma ",
     "{{f.",
     "{{gerundio",
+    "{{grafía",
     "{{infinitivo",
     "{{participio",
 )
