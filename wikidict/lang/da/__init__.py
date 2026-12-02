@@ -189,6 +189,25 @@ RE_CLEANUPS = [
 ]
 
 
+@lru_cache
+def cache_forms_pattern(start: str, forms: str) -> list[re.Pattern[str]]:
+    return [
+        # Pluralis af [[tale#Substantiv|tale]]
+        re.compile(rf"(?i){start}(?:{forms})\s++\[\[([^\]#|]++)(?:[#|].+)?\]\].*"),
+        # {{flertal af}} '''[[tale]]'''
+        re.compile(rf"(?i){start}\{{\{{(?:{forms})\}}\}} '*+\[\[([^\]]++).*"),
+        #''præsens participium af'' '''[[abandonnere]]'''.
+        re.compile(rf"(?i){start}'++(?:{forms})[\s']++\[\[([^\]]++).*"),
+        # {{flertal af}} {{l|da|tale}}
+        re.compile(rf"(?i){start}.*\{{\{{(?:{forms})\}}\}}\s++(\{{\{{[^}}]++\}}\}}).*"),
+    ]
+
+
+@lru_cache
+def cache_rev_var_titles_pattern(interesting_reverse_variant_titles: tuple[str, ...]) -> re.Pattern[str]:
+    return re.compile(rf"(\{{\{{(?:{'|'.join(tpl[2:] for tpl in interesting_reverse_variant_titles)})[^}}]++\}}\}})")
+
+
 def adjust_wikicode(
     code: str,
     locale: str,
@@ -286,21 +305,10 @@ def adjust_wikicode(
     # Variants
     #
 
-    patterns = [
-        # Pluralis af [[tale#Substantiv|tale]]
-        re.compile(rf"(?i){start}(?:{forms})\s++\[\[([^\]#|]++)(?:[#|].+)?\]\].*"),
-        # {{flertal af}} '''[[tale]]'''
-        re.compile(rf"(?i){start}\{{\{{(?:{forms})\}}\}} '*+\[\[([^\]]++).*"),
-        #''præsens participium af'' '''[[abandonnere]]'''.
-        re.compile(rf"(?i){start}'++(?:{forms})[\s']++\[\[([^\]]++).*"),
-        # {{flertal af}} {{l|da|tale}}
-        re.compile(rf"(?i){start}.*\{{\{{(?:{forms})\}}\}}\s++(\{{\{{[^}}]++\}}\}}).*"),
-    ]
-
     lines: list[str] = []
     for line in code.splitlines():
         if re.match(start, line):
-            for pattern in patterns:
+            for pattern in cache_forms_pattern(start, forms):
                 line, count = pattern.subn(r"# {{flexion|\1}}", line, count=1)
                 if count:
                     break
@@ -313,9 +321,6 @@ def adjust_wikicode(
 
     interesting_reverse_variant_titles = lang.reverse_variant_titles[locale]
     if any(tpl in code for tpl in interesting_reverse_variant_titles):
-        pattern = re.compile(
-            rf"(\{{\{{(?:{'|'.join(tpl[2:] for tpl in interesting_reverse_variant_titles)})[^}}]++\}}\}})"
-        )
         cleaned: list[str] = []
 
         for line in code.splitlines():
@@ -323,7 +328,7 @@ def adjust_wikicode(
                 cleaned.append(line)
                 continue
 
-            for tpl in pattern.findall(line):
+            for tpl in cache_rev_var_titles_pattern(interesting_reverse_variant_titles).findall(line):
                 tpl_name = tpl[2 : max(0, tpl.find("|")) or tpl.find("}")].strip(" \u200e")
                 variant_handlers_mod.append_to_reverse_variants(tpl_name)
                 forms = utils.process_templates(word, tpl, locale, templates_status=templates_status, variant_only=True)
