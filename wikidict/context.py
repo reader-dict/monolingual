@@ -59,9 +59,18 @@ class Context:
 
         # Tweak SQLite behavior
         execute = self.ctx.db_conn.execute
-        execute("PRAGMA journal_mode = WAL;")
+        # When the database is built from scratch (`--parse`), all pages are inserted in one big transaction:
+        # in WAL mode, its commit copies the whole database into the WAL, and every read that follows has to
+        # go through it. Crash-safety is useless there, as a failed parse is simply run again, so pages are
+        # written straight into the database file. WAL is restored on close.
+        self._bulk_load = not db_already_setup
+        if self._bulk_load:
+            execute("PRAGMA journal_mode = MEMORY;")
+            execute("PRAGMA synchronous = OFF;")
+        else:
+            execute("PRAGMA journal_mode = WAL;")
+            execute("PRAGMA synchronous = NORMAL;")
         execute("PRAGMA busy_timeout = 5000;")
-        execute("PRAGMA synchronous = NORMAL;")
         execute("PRAGMA cache_size = 1000000000;")
         execute("PRAGMA temp_store = memory;")
 
@@ -77,6 +86,10 @@ class Context:
             add_default_templates(self.ctx)
 
     def close(self) -> None:
+        if self._bulk_load:
+            # Leave the database in WAL mode, as expected by the multiprocess `--render`
+            self.ctx.db_conn.commit()
+            self.ctx.db_conn.execute("PRAGMA journal_mode = WAL;")
         self.ctx.close_db_conn()
 
     def expand(self, wikitext: str, locale: str, *, skip_cache: bool = False) -> str:
@@ -135,6 +148,9 @@ class Context:
                       ON pages(title)
                    WHERE cacheable = 0
         """)
+        # Approximate statistics, from a sample of rows per index, are enough for the query planner,
+        # and much faster than reading the whole table and its indexes
+        conn.execute("PRAGMA analysis_limit = 1000")
         conn.execute("ANALYZE")
         conn.commit()
 
