@@ -33,9 +33,6 @@ if TYPE_CHECKING:
 
 log = logging.getLogger(__name__)
 
-RE_REDIRECT = re.compile(r'<redirect title="([^"]++)" />').search
-RE_TEXT = re.compile(r"(?s)<text[^>]*+>(.*?)</text>").search
-
 # Pages boundaries in the XML dump, and the size of the chunks read at once
 XML_PAGE_START = b"  <page>\n"
 XML_PAGE_END = b"  </page>\n"
@@ -103,6 +100,36 @@ def get_title(element: str) -> str:
     return element[start + len("<title>") : end]
 
 
+def get_redirect(element: str) -> str | None:
+    """Return the raw (still escaped) redirection target of the XML `element`, if any.
+
+    Same as searching `<redirect title="([^"]++)" />` before `<revision`, with plain string searches.
+    """
+    if (end := element.find("<revision")) == -1:
+        return None
+    pos = 0
+    while (start := element.find('<redirect title="', pos, end)) != -1:
+        target_start = start + len('<redirect title="')
+        if (quote := element.find('"', target_start, end)) == -1:
+            return None
+        if quote > target_start and quote + len('" />') <= end and element.startswith('" />', quote):
+            return element[target_start:quote]
+        pos = start + 1
+    return None
+
+
+def get_text(element: str) -> str | None:
+    """Return the raw (still escaped) text of the XML `element`, possibly empty, or `None` if there is none.
+
+    Same as searching `<text[^>]*+>(.*?)</text>`, with plain string searches.
+    """
+    if (start := element.find("<text")) == -1 or (tag_end := element.find(">", start)) == -1:
+        return None
+    if (end := element.find("</text>", tag_end + 1)) == -1:
+        return None
+    return element[tag_end + 1 : end]
+
+
 def handle_matcher(title: str, prefix: str, element: str, namespace_id: int) -> None:
     """Store the page if its raw `title` is in the namespace named `prefix` (e.g. `"Module:"`)."""
     if (
@@ -111,10 +138,10 @@ def handle_matcher(title: str, prefix: str, element: str, namespace_id: int) -> 
         and not title.lower().endswith(constants.MODULES_TO_IGNORE)
     ):
         body, redirect_to = None, None
-        if redirect := RE_REDIRECT(element, endpos=element.find("<revision")):
-            redirect_to = unescape(redirect[1], entities=constants.HTML_REPL_TITLE)
-        elif text := RE_TEXT(element, pos=element.find("<text")):
-            body = unescape(text[1], entities=constants.HTML_REPL_BODY)
+        if redirect := get_redirect(element):
+            redirect_to = unescape(redirect, entities=constants.HTML_REPL_TITLE)
+        elif (text := get_text(element)) is not None:
+            body = unescape(text, entities=constants.HTML_REPL_BODY)
         if body or redirect_to:
             page = unescape(title, entities=constants.HTML_REPL_TITLE)
             context.new_page(page, namespace_id, body, redirect_to)
@@ -152,15 +179,15 @@ def xml_parse_element(
 
     # Word
     # Redirection
-    if redirect := RE_REDIRECT(element, endpos=element.find("<revision")):
+    if redirect := get_redirect(element):
         page = unescape(raw_title, entities=constants.HTML_REPL_TITLE)
-        redirect_to = unescape(redirect[1], entities=constants.HTML_REPL_TITLE)
+        redirect_to = unescape(redirect, entities=constants.HTML_REPL_TITLE)
         context.new_page(page, 0, None, redirect_to)
         return empty
 
     # Actual word
-    if text := RE_TEXT(element, pos=element.find("<text")):
-        return raw_title, text[1]
+    if (text := get_text(element)) is not None:
+        return raw_title, text
 
     # No Wikicode; unfinished page; no interesting head section; a foreign word, or a module/template.
     return empty

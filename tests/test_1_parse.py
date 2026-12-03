@@ -1,4 +1,5 @@
 import os
+import re
 from collections.abc import Callable
 from pathlib import Path
 from unittest.mock import Mock, patch
@@ -617,3 +618,42 @@ def test_cache_exclusions(tmp_path: Path) -> None:
     assert not ctx._uses_current_word("{{#invoke:static|show}}")
     assert not ctx._uses_current_word("{{static}}")
     ctx.close()
+
+
+# The regexes `get_redirect()` and `get_text()` replace, to check they give the same results
+OLD_RE_REDIRECT = re.compile(r'<redirect title="([^"]++)" />').search
+OLD_RE_TEXT = re.compile(r"(?s)<text[^>]*+>(.*?)</text>").search
+ELEMENTS = [
+    # Usual page
+    '<title>a</title>\n<revision>\n<text bytes="4" xml:space="preserve">body\nmore</text>\n</revision>',
+    # Redirection
+    '<title>a</title>\n<redirect title="b &amp; c" />\n<revision>\n<text bytes="1">#R</text>',
+    # Redirection after `<revision`: ignored
+    '<title>a</title>\n<revision>\n<redirect title="b" />\n<text>x</text>',
+    # No `<revision`
+    '<title>a</title>\n<redirect title="b" />',
+    # Empty redirection target, or not properly closed
+    '<title>a</title>\n<redirect title="" />\n<revision>',
+    '<title>a</title>\n<redirect title="b">\n<revision>',
+    # A first broken tag, then a valid one
+    '<title>a</title>\n<redirect title="b"/>\n<redirect title="c" />\n<revision>',
+    # Empty text, self-closing text, no text, unclosed text
+    '<title>a</title>\n<revision>\n<text bytes="0" xml:space="preserve"></text>',
+    '<title>a</title>\n<revision>\n<text bytes="0" />\n</revision>',
+    "<title>a</title>\n<revision>\n</revision>",
+    '<title>a</title>\n<revision>\n<text xml:space="preserve">body',
+    # No attribute on the text tag
+    "<title>a</title>\n<revision>\n<text>body</text>",
+]
+
+
+@pytest.mark.parametrize("element", ELEMENTS)
+def test_get_redirect_same_as_regex(element: str) -> None:
+    old = OLD_RE_REDIRECT(element, endpos=element.find("<revision"))
+    assert parse.get_redirect(element) == (old[1] if old else None)
+
+
+@pytest.mark.parametrize("element", ELEMENTS)
+def test_get_text_same_as_regex(element: str) -> None:
+    old = OLD_RE_TEXT(element, pos=element.find("<text"))
+    assert parse.get_text(element) == (old[1] if old else None)
