@@ -37,6 +37,11 @@ RE_REDIRECT = re.compile(r'<redirect title="([^"]++)" />').search
 RE_TEXT = re.compile(r"(?s)<text[^>]*+>(.*?)</text>").search
 RE_TITLE_WORD = re.compile(r"<title>([^:<]++)</title>").search
 
+# Pages boundaries in the XML dump, and the size of the chunks read at once
+XML_PAGE_START = b"  <page>\n"
+XML_PAGE_END = b"  </page>\n"
+XML_CHUNK_SIZE = 16 * 1024**2
+
 # To list all words not taken into account with current head sections:
 #    DEBUG_PARSE=1 python -m wikidict LOCALE --parse >out.log
 DEBUG_PARSE = "DEBUG_PARSE" in os.environ
@@ -65,28 +70,21 @@ def xml_iter_parse(file: Path, locale: str) -> Generator[str]:
     ) as progress:
         task = progress.add_task(f"[cyan][{lang_src.upper()}-{lang_dst.upper()}] Parsing {file.name}", total=file_size)
 
-        with file.open(encoding="utf-8") as fh:
-            current_size = fh.buffer.tell  # type: ignore[attr-defined]
-            current_page: list[str] = []
-            in_page = False
-            start_tag = "  <page>\n"
-            end_tag = "  </page>\n"
-            lines = 0
-
-            for line in fh:
-                if in_page:
-                    if line == end_tag:
-                        yield "".join(current_page)
-                        current_page.clear()
-                        in_page = False
-                    else:
-                        current_page.append(line)
-                elif line == start_tag:
-                    in_page = True
-
-                if (lines := lines + 1) == 100:
-                    lines = 0
-                    progress.update(task, completed=current_size())
+        # Read big binary chunks and look for page boundaries with `bytes.find()`, which is much faster
+        # than iterating over text lines. Only the content of each page is decoded.
+        # A page cut at the end of a chunk is kept in the buffer and completed with the next chunk.
+        with file.open(mode="rb") as fh:
+            buffer = b""
+            while chunk := fh.read(XML_CHUNK_SIZE):
+                buffer += chunk
+                pos = 0
+                while (start := buffer.find(XML_PAGE_START, pos)) != -1 and (
+                    end := buffer.find(XML_PAGE_END, start)
+                ) != -1:
+                    yield buffer[start + len(XML_PAGE_START) : end].decode("utf-8")
+                    pos = end + len(XML_PAGE_END)
+                buffer = buffer[pos:]
+                progress.update(task, completed=fh.tell())
 
         # Final update to ensure we show 100%
         progress.update(
