@@ -35,7 +35,6 @@ log = logging.getLogger(__name__)
 
 RE_REDIRECT = re.compile(r'<redirect title="([^"]++)" />').search
 RE_TEXT = re.compile(r"(?s)<text[^>]*+>(.*?)</text>").search
-RE_TITLE_WORD = re.compile(r"<title>([^:<]++)</title>").search
 
 # Pages boundaries in the XML dump, and the size of the chunks read at once
 XML_PAGE_START = b"  <page>\n"
@@ -136,28 +135,32 @@ def xml_parse_element(
     """
     empty = "", ""
 
-    if is_monolingual:
-        # Extract the title once and compare prefixes, instead of searching the whole page for each namespace
-        raw_title = get_title(element)
-        try:
-            handle_matcher(raw_title, module_prefix, element, 828)
-            handle_matcher(raw_title, template_prefix, element, 10)
-            handle_matcher(raw_title, appendix_prefix, element, 100)
-        except MatcherHasMatched:
-            return empty
+    # Extract the title once, instead of searching the whole page with a regex for each case below
+    if not (raw_title := get_title(element)):
+        return empty
+
+    # A module, a template, or an appendix: all prefixes end with a colon, so a title without one is a word
+    if ":" in raw_title:
+        if is_monolingual:
+            try:
+                handle_matcher(raw_title, module_prefix, element, 828)
+                handle_matcher(raw_title, template_prefix, element, 10)
+                handle_matcher(raw_title, appendix_prefix, element, 100)
+            except MatcherHasMatched:
+                pass
+        return empty
 
     # Word
-    if title := RE_TITLE_WORD(element):
-        # Redirection
-        if redirect := RE_REDIRECT(element, endpos=element.find("<revision")):
-            page = unescape(title[1], entities=constants.HTML_REPL_TITLE)
-            redirect_to = unescape(redirect[1], entities=constants.HTML_REPL_TITLE)
-            context.new_page(page, 0, None, redirect_to)
-            return empty
+    # Redirection
+    if redirect := RE_REDIRECT(element, endpos=element.find("<revision")):
+        page = unescape(raw_title, entities=constants.HTML_REPL_TITLE)
+        redirect_to = unescape(redirect[1], entities=constants.HTML_REPL_TITLE)
+        context.new_page(page, 0, None, redirect_to)
+        return empty
 
-        # Actual word
-        if text := RE_TEXT(element, pos=element.find("<text", title.endpos)):
-            return title[1], text[1]
+    # Actual word
+    if text := RE_TEXT(element, pos=element.find("<text")):
+        return raw_title, text[1]
 
     # No Wikicode; unfinished page; no interesting head section; a foreign word, or a module/template.
     return empty
