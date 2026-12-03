@@ -147,7 +147,7 @@ def check_dicthtml(file: Path) -> None:
     ]
 
     with ZipFile(file) as fh:
-        assert fh.comment.decode(encoding="utf-8") == "© reader.dict 2026"
+        assert fh.comment.decode(encoding="utf-8") == "© reader.dict 2020–2026"
 
         assert sorted(fh.namelist()) == expected_files
 
@@ -203,7 +203,7 @@ def check_stardict(file: Path, tmp_dir: Path) -> None:
         "idxfilesize=619",
         "author=reader.dict",
         "website=https://www.reader-dict.com",
-        f"description=Clean, optimized dictionary generated from Wiktionary data.<br>Contains 44 entries with etymologies.<br><br>© reader.dict {datetime.now(tz=UTC).year}",
+        f"description=Clean, optimized dictionary generated from Wiktionary data.<br>Contains 44 entries with etymologies.<br><br>© reader.dict 2020–{datetime.now(tz=UTC).year}",
         "date=2020-12-17",
         "sametypesequence=h",
         "synwordcount=5",
@@ -282,7 +282,7 @@ def check_stardict_nosyn(file: Path, stardict_file: Path, tmp_dir: Path) -> None
         "idxfilesize=670",
         "author=reader.dict",
         "website=https://www.reader-dict.com",
-        f"description=Clean, optimized dictionary generated from Wiktionary data.<br>Contains 42 entries with etymologies.<br><br>© reader.dict {datetime.now(tz=UTC).year}",
+        f"description=Clean, optimized dictionary generated from Wiktionary data.<br>Contains 42 entries with etymologies.<br><br>© reader.dict 2020–{datetime.now(tz=UTC).year}",
         "date=2020-12-17",
         "sametypesequence=h",
     ]

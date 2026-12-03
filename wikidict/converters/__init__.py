@@ -73,7 +73,7 @@ class BaseFormat:
 
     @property
     def description(self) -> str:
-        return f"© {constants.PROJECT} {datetime.now(tz=UTC).year}"
+        return f"© {constants.PROJECT} 2020–{datetime.now(tz=UTC).year}"
 
     def id(self) -> str:
         return f"{type(self).__name__} {self.effective_lang_src().upper()}-{self.effective_lang_dst().upper()} {'' if self.include_etymology else 'no'}etym"
