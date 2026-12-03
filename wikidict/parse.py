@@ -28,7 +28,7 @@ from . import constants, context, lang, utils
 from .lang.da.langs import langs as langs_da
 
 if TYPE_CHECKING:
-    from collections.abc import Callable, Generator, Iterator
+    from collections.abc import Callable, Generator
 
 
 log = logging.getLogger(__name__)
@@ -97,35 +97,52 @@ def xml_iter_parse(file: Path, locale: str) -> Generator[str]:
 class MatcherHasMatched(Exception): ...
 
 
-def handle_matcher(matcher: Callable[[str], Iterator[re.Match[str]]], element: str, namespace_id: int) -> None:
-    if (title := next(matcher(element), None)) and not title[1].lower().endswith(constants.MODULES_TO_IGNORE):
+def get_title(element: str) -> str:
+    """Return the raw (still escaped) title of the XML `element`, or an empty string."""
+    if (start := element.find("<title>")) == -1 or (end := element.find("</title>", start)) == -1:
+        return ""
+    return element[start + len("<title>") : end]
+
+
+def handle_matcher(title: str, prefix: str, element: str, namespace_id: int) -> None:
+    """Store the page if its raw `title` is in the namespace named `prefix` (e.g. `"Module:"`)."""
+    if (
+        len(title) > len(prefix)
+        and title.startswith(prefix)
+        and not title.lower().endswith(constants.MODULES_TO_IGNORE)
+    ):
         body, redirect_to = None, None
         if redirect := RE_REDIRECT(element, endpos=element.find("<revision")):
             redirect_to = unescape(redirect[1], entities=constants.HTML_REPL_TITLE)
         elif text := RE_TEXT(element, pos=element.find("<text")):
             body = unescape(text[1], entities=constants.HTML_REPL_BODY)
         if body or redirect_to:
-            page = unescape(title[1], entities=constants.HTML_REPL_TITLE)
+            page = unescape(title, entities=constants.HTML_REPL_TITLE)
             context.new_page(page, namespace_id, body, redirect_to)
             raise MatcherHasMatched()
 
 
 def xml_parse_element(
     element: str,
-    module_matcher: Callable[[str], Iterator[re.Match[str]]],
-    template_matcher: Callable[[str], Iterator[re.Match[str]]],
-    appendix_matcher: Callable[[str], Iterator[re.Match[str]]],
+    module_prefix: str,
+    template_prefix: str,
+    appendix_prefix: str,
     *,
     is_monolingual: bool = False,
 ) -> tuple[str, str]:
-    """Parse the XML `element` to retrieve interesting Wiktionary raw data."""
+    """Parse the XML `element` to retrieve interesting Wiktionary raw data.
+
+    Prefixes are namespace names followed by a colon, e.g. `"Module:"`, as they appear in titles.
+    """
     empty = "", ""
 
     if is_monolingual:
+        # Extract the title once and compare prefixes, instead of searching the whole page for each namespace
+        raw_title = get_title(element)
         try:
-            handle_matcher(module_matcher, element, 828)
-            handle_matcher(template_matcher, element, 10)
-            handle_matcher(appendix_matcher, element, 100)
+            handle_matcher(raw_title, module_prefix, element, 828)
+            handle_matcher(raw_title, template_prefix, element, 10)
+            handle_matcher(raw_title, appendix_prefix, element, 100)
         except MatcherHasMatched:
             return empty
 
@@ -335,9 +352,9 @@ def process(file: Path, locale: str) -> bool:
 
     log.info("Processing %s for destination lang %r ...", file, lang_dst)
 
-    module_matcher = re.compile(rf"<title>({lang.module_trans[lang_dst]}:[^<]++)</title>").finditer
-    template_matcher = re.compile(rf"<title>({lang.template_trans[lang_dst]}:[^<]++)</title>").finditer
-    appendix_matcher = re.compile(rf"<title>({lang.appendix_trans[lang_dst]}:[^<]++)</title>").finditer
+    module_prefix = f"{lang.module_trans[lang_dst]}:"
+    template_prefix = f"{lang.template_trans[lang_dst]}:"
+    appendix_prefix = f"{lang.appendix_trans[lang_dst]}:"
 
     if is_monolingual := lang_src == lang_dst:
         context.setup_modules_db(locale, db_already_setup=False)
@@ -345,9 +362,9 @@ def process(file: Path, locale: str) -> bool:
     for element in xml_iter_parse(file, locale):
         title, code = xml_parse_element(
             element,
-            module_matcher,
-            template_matcher,
-            appendix_matcher,
+            module_prefix,
+            template_prefix,
+            appendix_prefix,
             is_monolingual=is_monolingual,
         )
         if (

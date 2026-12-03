@@ -1,5 +1,4 @@
 import os
-import re
 from collections.abc import Callable
 from pathlib import Path
 from unittest.mock import Mock, patch
@@ -559,10 +558,28 @@ def test_preprocess(locale: str, body: str, expected: str) -> None:
     ],
 )
 def test_handle_matcher_unescapes_titles(element: str, expected: tuple[str, int, str | None, str | None]) -> None:
-    matcher = re.compile(r"<title>(Modèle:[^<]++)</title>").finditer
     with patch.object(context, "new_page") as new_page, pytest.raises(parse.MatcherHasMatched):
-        parse.handle_matcher(matcher, element, 10)
+        parse.handle_matcher(parse.get_title(element), "Modèle:", element, 10)
     new_page.assert_called_once_with(*expected)
+
+
+@pytest.mark.parametrize(
+    "element",
+    [
+        # Another namespace
+        '<title>Module:ex</title>\n<revision>\n<text xml:space="preserve">body</text>',
+        # Only the namespace, no name
+        '<title>Modèle:</title>\n<revision>\n<text xml:space="preserve">body</text>',
+        # The namespace is not at the start of the title
+        '<title>ex Modèle:1</title>\n<revision>\n<text xml:space="preserve">body</text>',
+        # No title
+        '<revision>\n<text xml:space="preserve">body</text>',
+    ],
+)
+def test_handle_matcher_no_match(element: str) -> None:
+    with patch.object(context, "new_page") as new_page:
+        parse.handle_matcher(parse.get_title(element), "Modèle:", element, 10)
+    new_page.assert_not_called()
 
 
 def test_cache_exclusions(tmp_path: Path) -> None:
