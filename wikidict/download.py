@@ -2,15 +2,14 @@
 
 from __future__ import annotations
 
-import bz2
 import logging
 import os
 import re
-import shutil
 from datetime import timedelta
 from pathlib import Path
 from time import monotonic
 
+import indexed_bzip2
 from requests.exceptions import HTTPError
 from rich.progress import (
     BarColumn,
@@ -27,6 +26,8 @@ from . import constants, utils
 
 log = logging.getLogger(__name__)
 
+DECOMPRESS_CHUNK_SIZE = 16 * 1024**2
+
 
 def decompress(locale: str, file_in: Path, file_out: Path) -> None:
     """Decompress a BZ2 file."""
@@ -36,22 +37,43 @@ def decompress(locale: str, file_in: Path, file_out: Path) -> None:
     if file_out.is_file():
         return
 
+    # The progress is based on the compressed data consumed, as the uncompressed size is unknown
+    total_size = file_in.stat().st_size
+
+    # Decompress into a temporary file first, so that an interrupted run does not leave
+    # a truncated XML file that would be considered complete on the next run
+    file_tmp = file_out.with_name(f"{file_out.name}.part")
+
     with Progress(
         SpinnerColumn(),
         TextColumn("[bold blue]{task.description}"),
         BarColumn(complete_style="green", finished_style="bold green"),
+        DownloadColumn(),
+        TransferSpeedColumn(),
+        TextColumn("•"),
+        TimeRemainingColumn(),
+        TextColumn("•"),
         TimeElapsedColumn(),
     ) as progress:
-        task = progress.add_task(f"[cyan][{locale.upper()}] Decompressing dump", total=None)
+        task = progress.add_task(f"[cyan][{locale.upper()}] Decompressing dump", total=total_size)
 
-        with bz2.BZ2File(file_in, mode="rb") as fr, file_out.open(mode="wb") as fw:
-            shutil.copyfileobj(fr, fw)
+        # Parallel decompression, much faster than the `bz2` module on multi-stream dumps
+        with (
+            indexed_bzip2.open(file_in, parallelization=os.cpu_count() or 1) as fr,
+            file_tmp.open(mode="wb") as fw,
+        ):
+            reader = fr.raw.bz2reader
+            while chunk := fr.read(DECOMPRESS_CHUNK_SIZE):
+                fw.write(chunk)
+                # `tell_compressed()` is a position in bits
+                progress.update(task, completed=reader.tell_compressed() // 8)
+
+        file_tmp.replace(file_out)
 
         # Final update to ensure we show 100%
         progress.update(
             task,
-            total=100,
-            completed=100,
+            completed=total_size,
             description=f"[magenta][{locale.upper()}] Decompressed dump [green]✓[/green]",
         )
 
