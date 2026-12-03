@@ -1263,6 +1263,7 @@ def process_templates(
         bool(context.get_then_clear_errors())
         or f":{lang.module_trans[locale]}:" in text
         or f":{lang.template_trans[locale]}:" in text
+        or ":Template:" in text
         or "{{" in text
         or "}}" in text
         or "<h1>" in text
