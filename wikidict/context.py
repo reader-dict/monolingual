@@ -33,6 +33,9 @@ wikitextprocessor.Wtp.warning = lambda *_, **__: None  # type: ignore[method-ass
 
 log = logging.getLogger(__name__)
 
+# Number of words inserted at once while building the database
+WORDS_BATCH_SIZE = 10_000
+
 # A template or a module: (namespace ID, name without the namespace)
 type Page = tuple[int, str]
 
@@ -59,9 +62,19 @@ class Context:
 
         # Tweak SQLite behavior
         execute = self.ctx.db_conn.execute
-        execute("PRAGMA journal_mode = WAL;")
+        # When the database is built from scratch (`--parse`), all pages are inserted in one big transaction:
+        # in WAL mode, its commit copies the whole database into the WAL, and every read that follows has to
+        # go through it. Crash-safety is useless there, as a failed parse is simply run again, so pages are
+        # written straight into the database file. WAL is restored on close.
+        self._bulk_load = not db_already_setup
+        self._pending_words: list[tuple[str, str | None, str | None]] = []
+        if self._bulk_load:
+            execute("PRAGMA journal_mode = MEMORY;")
+            execute("PRAGMA synchronous = OFF;")
+        else:
+            execute("PRAGMA journal_mode = WAL;")
+            execute("PRAGMA synchronous = NORMAL;")
         execute("PRAGMA busy_timeout = 5000;")
-        execute("PRAGMA synchronous = NORMAL;")
         execute("PRAGMA cache_size = 1000000000;")
         execute("PRAGMA temp_store = memory;")
 
@@ -77,6 +90,11 @@ class Context:
             add_default_templates(self.ctx)
 
     def close(self) -> None:
+        if self._bulk_load:
+            self.flush_words()
+            # Leave the database in WAL mode, as expected by the multiprocess `--render`
+            self.ctx.db_conn.commit()
+            self.ctx.db_conn.execute("PRAGMA journal_mode = WAL;")
         self.ctx.close_db_conn()
 
     def expand(self, wikitext: str, locale: str, *, skip_cache: bool = False) -> str:
@@ -135,6 +153,9 @@ class Context:
                       ON pages(title)
                    WHERE cacheable = 0
         """)
+        # Approximate statistics, from a sample of rows per index, are enough for the query planner,
+        # and much faster than reading the whole table and its indexes
+        conn.execute("PRAGMA analysis_limit = 1000")
         conn.execute("ANALYZE")
         conn.commit()
 
@@ -227,10 +248,12 @@ class Context:
         self.ctx.db_conn.commit()
 
     def fetch_words(self) -> Generator[tuple[str, str]]:
+        self.flush_words()
         query = "SELECT title, body FROM pages WHERE namespace_id = 0 AND redirect_to IS NULL"
         yield from self.ctx.db_conn.execute(query)
 
     def fetch_redirections(self) -> Generator[tuple[str, str]]:
+        self.flush_words()
         query = "SELECT title, redirect_to FROM pages WHERE namespace_id = 0 AND redirect_to IS NOT NULL"
         yield from self.ctx.db_conn.execute(query)
 
@@ -243,16 +266,40 @@ class Context:
         return errors
 
     def get_word(self, title: str) -> str:
+        self.flush_words()
         query = "SELECT body FROM pages WHERE namespace_id = 0 AND title = ?"
         return str(self.ctx.db_conn.execute(query, (title,)).fetchone()[0])
 
     def get_word_count(self) -> int:
+        self.flush_words()
         query = "SELECT count(*) FROM pages WHERE namespace_id = 0"
         return int(self.ctx.db_conn.execute(query).fetchone()[0])
 
     def new_page(self, title: str, namespace_id: int, body: str | None, redirect_to: str | None) -> None:
+        if self._bulk_load and namespace_id == 0:
+            # Words are most of the pages: insert them in batches, the same way `Wtp.add_page()` would
+            title = title.removeprefix("Main:")
+            self._pending_words.append((title, body, redirect_to))
+            if len(self._pending_words) >= WORDS_BATCH_SIZE:
+                self.flush_words()
+            return
+
         model = "Scribunto" if namespace_id == 828 else "wikitext"
         self.ctx.add_page(title, namespace_id, body=body, model=model, redirect_to=redirect_to)
+
+    def flush_words(self) -> None:
+        """Insert the words pending from `new_page()`, to call before reading the database."""
+        if not self._pending_words:
+            return
+        self.ctx.db_conn.executemany(
+            """INSERT INTO pages (title, namespace_id, body, redirect_to, need_pre_expand, model)
+            VALUES (?, 0, ?, ?, 0, 'wikitext')
+            ON CONFLICT(title, namespace_id) DO UPDATE SET
+            body=excluded.body, redirect_to=excluded.redirect_to,
+            need_pre_expand=excluded.need_pre_expand, model=excluded.model""",
+            self._pending_words,
+        )
+        self._pending_words.clear()
 
     def new_word(self, word: str) -> None:
         self.ctx.start_page(word)
@@ -329,6 +376,7 @@ def expand(wikitext: str, locale: str, *, skip_cache: bool = False) -> str:
 
 def adapt_templates(locale: str) -> None:
     this_ctx = get_ctx()
+    this_ctx.flush_words()
 
     ctx = this_ctx.ctx
 

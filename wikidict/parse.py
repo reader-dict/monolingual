@@ -28,14 +28,15 @@ from . import constants, context, lang, utils
 from .lang.da.langs import langs as langs_da
 
 if TYPE_CHECKING:
-    from collections.abc import Callable, Generator, Iterator
+    from collections.abc import Callable, Generator
 
 
 log = logging.getLogger(__name__)
 
-RE_REDIRECT = re.compile(r'<redirect title="([^"]++)" />').search
-RE_TEXT = re.compile(r"(?s)<text[^>]*+>(.*?)</text>").search
-RE_TITLE_WORD = re.compile(r"<title>([^:<]++)</title>").search
+# Pages boundaries in the XML dump, and the size of the chunks read at once
+XML_PAGE_START = b"  <page>\n"
+XML_PAGE_END = b"  </page>\n"
+XML_CHUNK_SIZE = 16 * 1024**2
 
 # To list all words not taken into account with current head sections:
 #    DEBUG_PARSE=1 python -m wikidict LOCALE --parse >out.log
@@ -65,28 +66,21 @@ def xml_iter_parse(file: Path, locale: str) -> Generator[str]:
     ) as progress:
         task = progress.add_task(f"[cyan][{lang_src.upper()}-{lang_dst.upper()}] Parsing {file.name}", total=file_size)
 
-        with file.open(encoding="utf-8") as fh:
-            current_size = fh.buffer.tell  # type: ignore[attr-defined]
-            current_page: list[str] = []
-            in_page = False
-            start_tag = "  <page>\n"
-            end_tag = "  </page>\n"
-            lines = 0
-
-            for line in fh:
-                if in_page:
-                    if line == end_tag:
-                        yield "".join(current_page)
-                        current_page.clear()
-                        in_page = False
-                    else:
-                        current_page.append(line)
-                elif line == start_tag:
-                    in_page = True
-
-                if (lines := lines + 1) == 100:
-                    lines = 0
-                    progress.update(task, completed=current_size())
+        # Read big binary chunks and look for page boundaries with `bytes.find()`, which is much faster
+        # than iterating over text lines. Only the content of each page is decoded.
+        # A page cut at the end of a chunk is kept in the buffer and completed with the next chunk.
+        with file.open(mode="rb") as fh:
+            buffer = b""
+            while chunk := fh.read(XML_CHUNK_SIZE):
+                buffer += chunk
+                pos = 0
+                while (start := buffer.find(XML_PAGE_START, pos)) != -1 and (
+                    end := buffer.find(XML_PAGE_END, start)
+                ) != -1:
+                    yield buffer[start + len(XML_PAGE_START) : end].decode("utf-8")
+                    pos = end + len(XML_PAGE_END)
+                buffer = buffer[pos:]
+                progress.update(task, completed=fh.tell())
 
         # Final update to ensure we show 100%
         progress.update(
@@ -99,50 +93,101 @@ def xml_iter_parse(file: Path, locale: str) -> Generator[str]:
 class MatcherHasMatched(Exception): ...
 
 
-def handle_matcher(matcher: Callable[[str], Iterator[re.Match[str]]], element: str, namespace_id: int) -> None:
-    if (title := next(matcher(element), None)) and not title[1].lower().endswith(constants.MODULES_TO_IGNORE):
+def get_title(element: str) -> str:
+    """Return the raw (still escaped) title of the XML `element`, or an empty string."""
+    if (start := element.find("<title>")) == -1 or (end := element.find("</title>", start)) == -1:
+        return ""
+    return element[start + len("<title>") : end]
+
+
+def get_redirect(element: str) -> str | None:
+    """Return the raw (still escaped) redirection target of the XML `element`, if any.
+
+    Same as searching `<redirect title="([^"]++)" />` before `<revision`, with plain string searches.
+    """
+    if (end := element.find("<revision")) == -1:
+        return None
+    pos = 0
+    while (start := element.find('<redirect title="', pos, end)) != -1:
+        target_start = start + len('<redirect title="')
+        if (quote := element.find('"', target_start, end)) == -1:
+            return None
+        if quote > target_start and quote + len('" />') <= end and element.startswith('" />', quote):
+            return element[target_start:quote]
+        pos = start + 1
+    return None
+
+
+def get_text(element: str) -> str | None:
+    """Return the raw (still escaped) text of the XML `element`, possibly empty, or `None` if there is none.
+
+    Same as searching `<text[^>]*+>(.*?)</text>`, with plain string searches.
+    """
+    if (start := element.find("<text")) == -1 or (tag_end := element.find(">", start)) == -1:
+        return None
+    if (end := element.find("</text>", tag_end + 1)) == -1:
+        return None
+    return element[tag_end + 1 : end]
+
+
+def handle_matcher(title: str, prefix: str, element: str, namespace_id: int) -> None:
+    """Store the page if its raw `title` is in the namespace named `prefix` (e.g. `"Module:"`)."""
+    if (
+        len(title) > len(prefix)
+        and title.startswith(prefix)
+        and not title.lower().endswith(constants.MODULES_TO_IGNORE)
+    ):
         body, redirect_to = None, None
-        if redirect := RE_REDIRECT(element, endpos=element.find("<revision")):
-            redirect_to = unescape(redirect[1], entities=constants.HTML_REPL_TITLE)
-        elif text := RE_TEXT(element, pos=element.find("<text")):
-            body = unescape(text[1], entities=constants.HTML_REPL_BODY)
+        if redirect := get_redirect(element):
+            redirect_to = unescape(redirect, entities=constants.HTML_REPL_TITLE)
+        elif (text := get_text(element)) is not None:
+            body = unescape(text, entities=constants.HTML_REPL_BODY)
         if body or redirect_to:
-            page = unescape(title[1], entities=constants.HTML_REPL_TITLE)
+            page = unescape(title, entities=constants.HTML_REPL_TITLE)
             context.new_page(page, namespace_id, body, redirect_to)
             raise MatcherHasMatched()
 
 
 def xml_parse_element(
     element: str,
-    module_matcher: Callable[[str], Iterator[re.Match[str]]],
-    template_matcher: Callable[[str], Iterator[re.Match[str]]],
-    appendix_matcher: Callable[[str], Iterator[re.Match[str]]],
+    module_prefix: str,
+    template_prefix: str,
+    appendix_prefix: str,
     *,
     is_monolingual: bool = False,
 ) -> tuple[str, str]:
-    """Parse the XML `element` to retrieve interesting Wiktionary raw data."""
+    """Parse the XML `element` to retrieve interesting Wiktionary raw data.
+
+    Prefixes are namespace names followed by a colon, e.g. `"Module:"`, as they appear in titles.
+    """
     empty = "", ""
 
-    if is_monolingual:
-        try:
-            handle_matcher(module_matcher, element, 828)
-            handle_matcher(template_matcher, element, 10)
-            handle_matcher(appendix_matcher, element, 100)
-        except MatcherHasMatched:
-            return empty
+    # Extract the title once, instead of searching the whole page with a regex for each case below
+    if not (raw_title := get_title(element)):
+        return empty
+
+    # A module, a template, or an appendix: all prefixes end with a colon, so a title without one is a word
+    if ":" in raw_title:
+        if is_monolingual:
+            try:
+                handle_matcher(raw_title, module_prefix, element, 828)
+                handle_matcher(raw_title, template_prefix, element, 10)
+                handle_matcher(raw_title, appendix_prefix, element, 100)
+            except MatcherHasMatched:
+                pass
+        return empty
 
     # Word
-    if title := RE_TITLE_WORD(element):
-        # Redirection
-        if redirect := RE_REDIRECT(element, endpos=element.find("<revision")):
-            page = unescape(title[1], entities=constants.HTML_REPL_TITLE)
-            redirect_to = unescape(redirect[1], entities=constants.HTML_REPL_TITLE)
-            context.new_page(page, 0, None, redirect_to)
-            return empty
+    # Redirection
+    if redirect := get_redirect(element):
+        page = unescape(raw_title, entities=constants.HTML_REPL_TITLE)
+        redirect_to = unescape(redirect, entities=constants.HTML_REPL_TITLE)
+        context.new_page(page, 0, None, redirect_to)
+        return empty
 
-        # Actual word
-        if text := RE_TEXT(element, pos=element.find("<text", title.endpos)):
-            return title[1], text[1]
+    # Actual word
+    if (text := get_text(element)) is not None:
+        return raw_title, text
 
     # No Wikicode; unfinished page; no interesting head section; a foreign word, or a module/template.
     return empty
@@ -337,9 +382,9 @@ def process(file: Path, locale: str) -> bool:
 
     log.info("Processing %s for destination lang %r ...", file, lang_dst)
 
-    module_matcher = re.compile(rf"<title>({lang.module_trans[lang_dst]}:[^<]++)</title>").finditer
-    template_matcher = re.compile(rf"<title>({lang.template_trans[lang_dst]}:[^<]++)</title>").finditer
-    appendix_matcher = re.compile(rf"<title>({lang.appendix_trans[lang_dst]}:[^<]++)</title>").finditer
+    module_prefix = f"{lang.module_trans[lang_dst]}:"
+    template_prefix = f"{lang.template_trans[lang_dst]}:"
+    appendix_prefix = f"{lang.appendix_trans[lang_dst]}:"
 
     if is_monolingual := lang_src == lang_dst:
         context.setup_modules_db(locale, db_already_setup=False)
@@ -347,9 +392,9 @@ def process(file: Path, locale: str) -> bool:
     for element in xml_iter_parse(file, locale):
         title, code = xml_parse_element(
             element,
-            module_matcher,
-            template_matcher,
-            appendix_matcher,
+            module_prefix,
+            template_prefix,
+            appendix_prefix,
             is_monolingual=is_monolingual,
         )
         if (
