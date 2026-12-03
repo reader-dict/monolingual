@@ -32,10 +32,20 @@ ziamath.config.svg2 = False
 # Parts of the chemical formulas in the mhchem syntax that `chem_to_tex()` handles
 CHEM_TOKEN = re.compile(
     r"(?P<arrow> ?-> ?)|(?P<plus> \+ )|(?P<dot> ?[*·] ?|\.)|(?P<letters>[A-Za-z]+)|(?P<digits>\d+)"
-    r"|(?P<charge>\^(?:\d*[+-]|\{\d*[+-]\})|[+-](?= |$))|(?P<bond>[-=])|(?P<bracket>[()\[\]])"
+    r"|(?P<charge>\^(?:\d*[+-]|\{\d*[+-]\})|[+-](?= |$))|(?P<bond>[-=#]|(?<![-=<])>|<(?![-=>]))"
+    r"|(?P<bracket>[()\[\]|])"
+    r"|(?P<comma>,)"
+    r"|(?P<subscript>_(?:\{[^{}]*\}|[A-Za-z0-9]))"
+    r"|(?P<prime>'+)"
+    r"|(?P<escaped>\{[^{}]*\})"
+    r"|(?P<styled>\\(?:math[a-z]+|text[a-z]*) *(?:\{[^{}]*\}|[A-Za-z0-9]+))"
+    r"|(?P<command>\\[A-Za-z]+)"
+    r"|(?P<space> +)"
 )
 # Parts after which digits are a coefficient, not a subscript
-CHEM_COEFFICIENT_AFTER = {"", "arrow", "plus", "dot"}
+CHEM_COEFFICIENT_AFTER = {"", "arrow", "plus", "dot", "space"}
+# Bonds, as mhchem draws them: no spacing around, # is a triple bond
+CHEM_BONDS = {"-": "{-}", "=": "{=}", "#": r"{\equiv}", ">": "{>}", "<": "{<}"}
 
 log = logging.getLogger(__name__)
 
@@ -1052,10 +1062,30 @@ def chem_to_tex(formula: str) -> str:
     '\\mathrm{Na}_{2}\\mathrm{CO}_{3} \\cdot 10\\,\\mathrm{H}_{2}\\mathrm{O}'
     >>> chem_to_tex("2H2 + O2 -> 2H2O")
     '2\\,\\mathrm{H}_{2} + \\mathrm{O}_{2} \\longrightarrow 2\\,\\mathrm{H}_{2}\\mathrm{O}'
+    >>> chem_to_tex("(Na,Ca)(Al,Fe,Li)(Al,Mg,Mn)6(BO3)3(Si6O18)(OH,F)4")
+    '(\\mathrm{Na}{,}\\,\\mathrm{Ca})(\\mathrm{Al}{,}\\,\\mathrm{Fe}{,}\\,\\mathrm{Li})(\\mathrm{Al}{,}\\,\\mathrm{Mg}{,}\\,\\mathrm{Mn})_{6}(\\mathrm{BO}_{3})_{3}(\\mathrm{Si}_{6}\\mathrm{O}_{18})(\\mathrm{OH}{,}\\,\\mathrm{F})_{4}'
+    >>> chem_to_tex("C_nH_{2n+2}")
+    '\\mathrm{C}_{n}\\mathrm{H}_{2n+2}'
+    >>> chem_to_tex("R-O-R'")
+    '\\mathrm{R}{-}\\mathrm{O}{-}\\mathrm{R}^{\\prime}'
+    >>> chem_to_tex("-N=N{-}")
+    '{-}\\mathrm{N}{=}\\mathrm{N}\\text{-}'
+    >>> chem_to_tex("-N#N{-}")
+    '{-}\\mathrm{N}{\\equiv}\\mathrm{N}\\text{-}'
+    >>> chem_to_tex(">C=O")
+    '{>}\\mathrm{C}{=}\\mathrm{O}'
+    >>> chem_to_tex("Ca2Al3[O|OHSiO4|Si2O7]")
+    '\\mathrm{Ca}_{2}\\mathrm{Al}_{3}[\\mathrm{O}|\\mathrm{OHSiO}_{4}|\\mathrm{Si}_{2}\\mathrm{O}_{7}]'
+    >>> chem_to_tex(r"SiO_2 \cdot \mathit n H_2O")
+    '\\mathrm{SiO}_{2} \\cdot \\mathit n\\,\\mathrm{H}_{2}\\mathrm{O}'
     >>> chem_to_tex("CO2 <=> CO")
     Traceback (most recent call last):
     ...
     ValueError: Unsupported chemical formula 'CO2 <=> CO'
+    >>> chem_to_tex("R-N+#NX-")
+    Traceback (most recent call last):
+    ...
+    ValueError: Unsupported chemical formula 'R-N+#NX-'
     """
     tex = ""
     prev = ""
@@ -1079,8 +1109,19 @@ def chem_to_tex(formula: str) -> str:
         elif kind == "charge":
             tex += f"^{{{text.strip('^{}')}}}"
         elif kind == "bond":
-            tex += f"{{{text}}}"
-        else:
+            tex += CHEM_BONDS[text]
+        elif kind == "comma":
+            tex += r"{,}\,"
+        elif kind == "subscript":
+            tex += f"_{{{text[1:].strip('{}')}}}"
+        elif kind == "prime":
+            tex += "^{" + r"\prime" * len(text) + "}"
+        elif kind == "escaped":
+            tex += rf"\text{{{text[1:-1]}}}"
+        elif kind == "space":
+            # A styled coefficient (\mathit n) is followed by a thin space, as in mhchem
+            tex += r"\," if prev == "styled" else " "
+        else:  # bracket, styled, command
             tex += text
         prev = kind
     if pos != len(formula):
