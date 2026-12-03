@@ -348,6 +348,19 @@
                     const decompressedStream = response.body.pipeThrough(decompressionStream);
                     const volume = await new Response(decompressedStream).json();
 
+                    // Volumes store `words` as a sorted list of [word, data] pairs (a word may
+                    // appear several times, e.g. as a headword and as a variant of another word).
+                    // Index them by word, preferring a real entry over a redirect.
+                    if (Array.isArray(volume.words)) {
+                        const words = {};
+                        for (const [word, data] of volume.words) {
+                            if (!(word in words) || (words[word].r && !data.r)) {
+                                words[word] = data;
+                            }
+                        }
+                        volume.words = words;
+                    }
+
                     this.volumeCache.set(cacheKey, volume);
                     console.log(`Loaded volume ${volumeName}`);
                     return volume;
