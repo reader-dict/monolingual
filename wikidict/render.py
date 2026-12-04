@@ -921,7 +921,9 @@ def render_word(
         log.info("Job done.")
 
 
-def render_word_job(w: tuple[str, str], locale: str) -> tuple[str, Word | None, list[tuple[str, str]]]:
+def render_word_job(
+    w: tuple[str, str], locale: str
+) -> tuple[str, Word | None, list[tuple[str, str]], context.TemplatesPerf]:
     """Render a word in a worker, and send the result back to the parent process.
 
     Returning the result is much cheaper than writing it into a `multiprocessing.Manager()` proxy,
@@ -930,7 +932,7 @@ def render_word_job(w: tuple[str, str], locale: str) -> tuple[str, Word | None, 
     results: Words = {}
     templates_status: list[tuple[str, str]] = []
     render_word(w, results, locale, templates_status=templates_status)
-    return w[0], results.get(w[0]), templates_status
+    return w[0], results.get(w[0]), templates_status, context.pop_templates_perf()
 
 
 def add_redirection(words: Words, word: str, redirect_to: str, lang_src: str) -> bool:
@@ -995,7 +997,7 @@ def render(
             total=len(in_words),
         )
         with multiprocessing.Pool(processes=workers, initializer=init_worker, initargs=(locale,)) as pool:
-            for word, details, word_templates_status in pool.imap_unordered(
+            for word, details, word_templates_status, templates_perf in pool.imap_unordered(
                 partial(render_word_job, locale=locale),
                 in_words,
                 chunksize=1000,
@@ -1003,6 +1005,8 @@ def render(
                 if details is not None:
                     results_final[word] = details
                 templates_status.extend(word_templates_status)
+                if templates_perf:
+                    context.merge_templates_perf(templates_perf)
                 progress.advance(main_task)
 
         # Final update to ensure we show 100%

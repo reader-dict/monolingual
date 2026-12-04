@@ -9,8 +9,10 @@ from collections.abc import Generator
 from functools import cached_property, lru_cache
 from pathlib import Path
 from threading import Lock
+from time import perf_counter
 
 import wikitextprocessor
+from rich.cells import cell_len
 from wikitextprocessor.dumpparser import add_default_templates
 from wikitextprocessor.interwiki import init_interwiki_map
 from wikitextprocessor.luaexec import initialize_lua
@@ -25,6 +27,16 @@ _lock = Lock()
 # To print all Lua warnings & errors:
 #    DEBUG_LUA=2 python -m wikidict LOCALE --render
 DEBUG_LUA = int(os.getenv("DEBUG_LUA", "0")) > 1
+
+# To time every template expansion, and print a table sorted by the total time spent when the run ends:
+#    DEBUG_TEMPLATES_PERF=1 python -m wikidict LOCALE --render >perf.log
+#    DEBUG_TEMPLATES_PERF=1 python -m wikidict LOCALE --get-word=WORD
+#    DEBUG_TEMPLATES_PERF=1 python -m pytest tests/test_ja.py
+DEBUG_TEMPLATES_PERF = "DEBUG_TEMPLATES_PERF" in os.environ
+
+# Template name → [calls, cached calls, total time in seconds]
+type TemplatesPerf = dict[str, list[float]]
+_templates_perf: TemplatesPerf = {}
 
 # Remove greedy methods we do not need
 wikitextprocessor.Wtp.debug = lambda *_, **__: None  # type: ignore[method-assign]
@@ -98,6 +110,23 @@ class Context:
         self.ctx.close_db_conn()
 
     def expand(self, wikitext: str, locale: str, *, skip_cache: bool = False) -> str:
+        if DEBUG_TEMPLATES_PERF:
+            return self._timed_expand(wikitext, locale, skip_cache=skip_cache)
+        return self._expand(wikitext, locale, skip_cache=skip_cache)
+
+    def _timed_expand(self, wikitext: str, locale: str, *, skip_cache: bool = False) -> str:
+        cached = not skip_cache and bool(self._cache.get(wikitext))
+        start = perf_counter()
+        try:
+            return self._expand(wikitext, locale, skip_cache=skip_cache)
+        finally:
+            elapsed = perf_counter() - start
+            stats = _templates_perf.setdefault(template_name(wikitext), [0, 0, 0.0])
+            stats[0] += 1
+            stats[1] += cached
+            stats[2] += elapsed
+
+    def _expand(self, wikitext: str, locale: str, *, skip_cache: bool = False) -> str:
         if wikitext.startswith("{{rev-flexion"):
             return ""
         elif skip_cache or self._uses_current_word(wikitext):
@@ -372,6 +401,80 @@ def new_word(word: str) -> None:
 def expand(wikitext: str, locale: str, *, skip_cache: bool = False) -> str:
     ctx = get_ctx()
     return ctx.expand(wikitext, locale, skip_cache=skip_cache)
+
+
+def template_name(wikitext: str) -> str:
+    """The name of the template (or of the module & function) called by a wikitext, for the performance report.
+
+    >>> template_name("{{fr-rég|pron=a|s=b}}")
+    'fr-rég'
+    >>> template_name("{{ lien }}")
+    'lien'
+    >>> template_name("{{#invoke:str|gsub|a|b|c}}")
+    '#invoke:str|gsub'
+    >>> template_name("plain text")
+    '(not a template)'
+    """
+    if not wikitext.startswith("{{"):
+        return "(not a template)"
+    parts = wikitext[2:].removesuffix("}}").split("|", 2)
+    if parts[0].strip().startswith("#invoke:") and len(parts) > 1:
+        return f"{parts[0].strip()}|{parts[1].strip()}"
+    return parts[0].strip()
+
+
+def pop_templates_perf() -> TemplatesPerf:
+    """Return then clear the timings of this process (used by `--render` workers to send them to the parent)."""
+    if not _templates_perf:
+        return {}
+    perf = _templates_perf.copy()
+    _templates_perf.clear()
+    return perf
+
+
+def merge_templates_perf(perf: TemplatesPerf) -> None:
+    for name, (calls, cached, elapsed) in perf.items():
+        stats = _templates_perf.setdefault(name, [0, 0, 0.0])
+        stats[0] += calls
+        stats[1] += cached
+        stats[2] += elapsed
+
+
+def format_templates_perf(perf: TemplatesPerf) -> str:
+    """
+    >>> print(format_templates_perf({"a": [2, 1, 0.5], "b": [1, 0, 1.5]}))
+    Template   Calls   Cached   Total (s)   Avg (ms)   Share
+    b              1        0       1.500   1500.000   75.0%
+    a              2        1       0.500    250.000   25.0%
+    TOTAL          3        1       2.000    666.667  100.0%
+    """
+    total_calls = sum(int(calls) for calls, _, _ in perf.values())
+    total_cached = sum(int(cached) for _, cached, _ in perf.values())
+    total_time = sum(elapsed for _, _, elapsed in perf.values()) or 1.0
+    rows = [
+        (name, int(calls), int(cached), elapsed)
+        for name, (calls, cached, elapsed) in sorted(perf.items(), key=lambda kv: kv[1][2], reverse=True)
+    ]
+    rows.append(("TOTAL", total_calls, total_cached, sum(elapsed for _, _, elapsed in perf.values())))
+    # Pad on the display width, as CJK characters take 2 columns in a terminal
+    width = max(cell_len("Template"), *(cell_len(name) for name, *_ in rows))
+    lines = [f"Template{' ' * (width - cell_len('Template'))}   Calls   Cached   Total (s)   Avg (ms)   Share"]
+    lines.extend(
+        f"{name}{' ' * (width - cell_len(name))} {calls:>7,} {cached:>8,} {elapsed:>11.3f} {elapsed / calls * 1000:>10.3f} {elapsed / total_time:>7.1%}"
+        for name, calls, cached, elapsed in rows
+    )
+    return "\n".join(lines)
+
+
+def _print_templates_perf() -> None:
+    if _templates_perf:
+        print(
+            f"\nTemplates expansion timings (DEBUG_TEMPLATES_PERF), sorted by total time:\n{format_templates_perf(_templates_perf)}"
+        )
+
+
+if DEBUG_TEMPLATES_PERF:
+    atexit.register(_print_templates_perf)
 
 
 def adapt_templates(locale: str) -> None:
