@@ -45,6 +45,11 @@ def test_parse_word(
     details = parse_word(word, code, locale, force=True)
     assert details
 
+    errors = context.get_then_clear_errors()
+    for error in errors:
+        print("ERROR:", error)
+    assert not errors
+
     # To know what to put in test-cases.json, you can use this helper:
     # assert 0, details.tojson()
 
@@ -53,5 +58,3 @@ def test_parse_word(
     assert OrderedDict(definitions) == details.definitions
     assert variants == details.variants
     assert reverse_variants == details.reverse_variants
-
-    assert not context.get_then_clear_errors()

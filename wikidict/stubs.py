@@ -1,12 +1,12 @@
 """Type annotations."""
 
 import json
-from collections import OrderedDict
 from dataclasses import dataclass, field
+from typing import Any
 
 SubDefinition = str | list[str]
-Definition = str | list[str] | list[SubDefinition]
-Definitions = OrderedDict[str, list[Definition]]
+Definition = str | list[Any]
+Definitions = dict[str, list[Definition]]
 Parts = tuple[str, ...]
 Variants = dict[str, set[str]]
 
@@ -15,7 +15,7 @@ Variants = dict[str, set[str]]
 class Word:
     pronunciations: list[str] = field(default_factory=list)
     etymology: list[Definition] = field(default_factory=list)
-    definitions: Definitions = field(default_factory=OrderedDict)
+    definitions: Definitions = field(default_factory=dict)
     variants: list[str] = field(default_factory=list)
     reverse_variants: list[str] = field(default_factory=list)
     is_variant: bool = False
