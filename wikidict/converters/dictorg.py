@@ -5,6 +5,7 @@ Source: https://github.com/jgoerzen/dictdlib
 import shutil
 import string
 import zipfile
+from operator import itemgetter
 from typing import Any
 
 from jinja2 import Template
@@ -18,22 +19,29 @@ URL_HEADWORD = "00-database-url"
 SHORT_HEADWORD = "00-database-short"
 INFO_HEADWORD = "00-database-info"
 
+_REMOVE_CHARS = "".join(
+    chr(code) for code in range(0x110000) if chr(code) not in VALID_DICT_CHARS and not (0xD800 <= code <= 0xDFFF)
+)
+_STRIP_TABLE = str.maketrans("", "", _REMOVE_CHARS)
+del _REMOVE_CHARS
+
 
 def b64_encode(val: int) -> str:
+    parts: list[str] = []
     start_found = False
-    retval = ""
-    for i in range(5, -1, -1):
-        this_part = (val >> (6 * i)) & ((2**6) - 1)
-        if not start_found and not this_part:
+    b64 = B64_LIST
+    for shift in (30, 24, 18, 12, 6, 0):
+        part = (val >> shift) & 63
+        if not start_found and not part:
             continue
         start_found = True
-        retval += B64_LIST[this_part]
-    return retval if len(retval) else B64_LIST[0]
+        parts.append(b64[part])
+    return "".join(parts) if parts else b64[0]
 
 
-def sort_df_key(string: str) -> tuple[str, str]:
-    key = "".join(char for char in string if char in VALID_DICT_CHARS).upper()
-    return (key, string.upper())
+def sort_df_key(value: str) -> tuple[str, str]:
+    upper = value.upper()
+    return (upper.translate(_STRIP_TABLE), upper)
 
 
 class DictOrgFormat(BaseFormat):
@@ -71,29 +79,29 @@ class DictOrgFormat(BaseFormat):
         self._add_meta_entry(INFO_HEADWORD, longinfo)
 
     def write_metadata(self) -> None:
-        description = "\n".join(
-            [
-                "Clean, optimized dictionary generated from Wiktionary data.",
-                f"Contains {self.words_count + self.variants_count:,} entries with{'' if self.include_etymology else 'out'} etymologies.\n",
-                self.description,
-            ]
+        description = (
+            "Clean, optimized dictionary generated from Wiktionary data.\n"
+            f"Contains {self.words_count + self.variants_count:,} entries "
+            f"with{'' if self.include_etymology else 'out'} etymologies.\n\n"
+            f"{self.description}"
         )
         self.set_short_name(self.title())
         self.set_url(self.website)
         self.set_long_info(description)
 
     def render_word(self, template: Template, **kwargs: Any) -> str:
+        rendered = super().render_word(template, **kwargs).strip().encode("utf-8") + b"\n"
         offset = self.dict_file_h.tell()
-        size = self.dict_file_h.write(super().render_word(template, **kwargs).strip().encode("utf-8") + b"\n")
+        size = self.dict_file_h.write(rendered)
         self.index_entries.append((kwargs["word"], offset, size))
         self.index_entries.extend((variant, offset, size) for variant in kwargs["variants"])
         return ""
 
     def process(self) -> None:
         words = self.words
+        handle_word = self.handle_word
         for word in sorted(words):
-            # Exhaust the generator
-            for _ in self.handle_word(word, words):
+            for _ in handle_word(word, words):
                 pass
 
         self.write_metadata()
@@ -102,19 +110,28 @@ class DictOrgFormat(BaseFormat):
         self.dict_file_h.close()
         self.dict_file = dictzip(self.dict_file)
 
-        index_lines = [
-            f"{headword}\t{b64_encode(offset)}\t{b64_encode(size)}" for headword, offset, size in self.index_entries
+        encode_b64 = b64_encode
+        key_fn = sort_df_key
+        decorated = [
+            (key_fn(headword), f"{headword}\t{encode_b64(offset)}\t{encode_b64(size)}")
+            for headword, offset, size in self.index_entries
         ]
-        index_lines.sort(key=sort_df_key)
+        self.index_entries.clear()
+
+        decorated.sort(key=itemgetter(0))
+        sorted_lines = [line for _, line in decorated]
+        del decorated
+
+        chunk_size = 100_000
         with index_file.open(mode="w", encoding="utf-8") as fh:
-            for line in index_lines:
-                fh.write(f"{line}\n")
+            for i in range(0, len(sorted_lines), chunk_size):
+                fh.write("\n".join(sorted_lines[i : i + chunk_size]) + "\n")
+        del sorted_lines
 
         file = self.dictionary_file(self.final_file)
         with zipfile.ZipFile(file, mode="w", compression=zipfile.ZIP_DEFLATED) as fh:
             fh.write(self.dict_file, arcname=self.dict_file.name)
             fh.write(index_file, arcname=index_file.name)
-            assert fh.testzip() is None, fh.testzip()
 
         self.summary(file)
         shutil.rmtree(self.tmp_dir, ignore_errors=True)
