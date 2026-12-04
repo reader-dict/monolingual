@@ -15,7 +15,7 @@ from datetime import timedelta
 from functools import partial
 from pathlib import Path
 from time import monotonic
-from typing import TYPE_CHECKING, Any, cast
+from typing import TYPE_CHECKING, Any
 
 import wikitextparser as wtp
 import wikitextparser._spans
@@ -921,6 +921,20 @@ def render_word(
         log.info("Job done.")
 
 
+def render_word_job(
+    w: tuple[str, str], locale: str
+) -> tuple[str, Word | None, list[tuple[str, str]], context.TemplatesPerf]:
+    """Render a word in a worker, and send the result back to the parent process.
+
+    Returning the result is much cheaper than writing it into a `multiprocessing.Manager()` proxy,
+    as every proxy access is a round-trip to the single manager process.
+    """
+    results: Words = {}
+    templates_status: list[tuple[str, str]] = []
+    render_word(w, results, locale, templates_status=templates_status)
+    return w[0], results.get(w[0]), templates_status, context.pop_templates_perf()
+
+
 def add_redirection(words: Words, word: str, redirect_to: str, lang_src: str) -> bool:
     """
     Make a redirection page a variant of the word it redirects to. Return False when that word is unknown.
@@ -964,11 +978,8 @@ def render(
     if multiprocessing.get_start_method() != parallelism_start_method:
         multiprocessing.set_start_method(parallelism_start_method, force=True)
 
-    manager = multiprocessing.Manager()
-    managed_results = manager.dict()
-    results: Words = cast(Words, managed_results)
-    managed_template_status = manager.list()
-    templates_status: list[tuple[str, str]] = cast(list[tuple[str, str]], managed_template_status)
+    results_final: Words = {}
+    templates_status: list[tuple[str, str]] = []
 
     with Progress(
         SpinnerColumn(),
@@ -986,11 +997,16 @@ def render(
             total=len(in_words),
         )
         with multiprocessing.Pool(processes=workers, initializer=init_worker, initargs=(locale,)) as pool:
-            for _ in pool.imap_unordered(
-                partial(render_word, results=results, locale=locale, templates_status=templates_status),
+            for word, details, word_templates_status, templates_perf in pool.imap_unordered(
+                partial(render_word_job, locale=locale),
                 in_words,
                 chunksize=1000,
             ):
+                if details is not None:
+                    results_final[word] = details
+                templates_status.extend(word_templates_status)
+                if templates_perf:
+                    context.merge_templates_perf(templates_perf)
                 progress.advance(main_task)
 
         # Final update to ensure we show 100%
@@ -1000,9 +1016,15 @@ def render(
             description=f"[magenta][{lang_src.upper()}-{lang_dst.upper()}] Rendered words [green]✓[/green]",
         )
 
-        utils.check_for_templates_status(managed_template_status._getvalue())
+        utils.check_for_templates_status(templates_status)
 
-        results_final: Words = managed_results._getvalue()
+        # Reverse variants are handled as rendered, before redirections are added to `reverse_variants`
+        rendered_reverse_variants = [
+            (word, details.reverse_variants.copy())
+            for word, details in results_final.items()
+            if details.reverse_variants
+        ]
+        rendered_count = len(results_final)
 
         redirection_task = progress.add_task(
             f"[magenta][{lang_src.upper()}-{lang_dst.upper()}] Adding redirections",
@@ -1022,15 +1044,13 @@ def render(
         if lang.reverse_variant_templates[lang_dst]:
             reverse_task = progress.add_task(
                 f"[magenta][{lang_src.upper()}-{lang_dst.upper()}] Handling reverse variants",
-                total=len(results),
+                total=rendered_count,
             )
+            # Words without reverse variants need no work
+            progress.advance(reverse_task, rendered_count - len(rendered_reverse_variants))
 
-            for word, details in results.items():
-                if not details.reverse_variants:
-                    progress.advance(reverse_task)
-                    continue
-
-                for form in details.reverse_variants:
+            for word, reverse_variants in rendered_reverse_variants:
+                for form in reverse_variants:
                     if form.startswith("trad:"):
                         continue
                     try:

@@ -5,15 +5,22 @@ import logging
 import os
 import re
 from collections import defaultdict
-from collections.abc import Generator
-from functools import cached_property, lru_cache
+from collections.abc import Callable, Generator
+from functools import cached_property, lru_cache, wraps
 from pathlib import Path
 from threading import Lock
+from time import perf_counter
+from typing import Any, cast
 
 import wikitextprocessor
+import wikitextprocessor.luaexec
+import wikitextprocessor.wikidata
+from rich.cells import cell_len
+from wikitextprocessor.common import MAGIC_RE_PATTERN
 from wikitextprocessor.dumpparser import add_default_templates
 from wikitextprocessor.interwiki import init_interwiki_map
 from wikitextprocessor.luaexec import initialize_lua
+from wikitextprocessor.parserfns import PARSER_FUNCTIONS
 
 from . import constants, lang, parse, utils
 from .namespaces import namespaces
@@ -25,6 +32,16 @@ _lock = Lock()
 # To print all Lua warnings & errors:
 #    DEBUG_LUA=2 python -m wikidict LOCALE --render
 DEBUG_LUA = int(os.getenv("DEBUG_LUA", "0")) > 1
+
+# To time every template expansion, and print a table sorted by the total time spent when the run ends:
+#    DEBUG_TEMPLATES_PERF=1 python -m wikidict LOCALE --render >perf.log
+#    DEBUG_TEMPLATES_PERF=1 python -m wikidict LOCALE --get-word=WORD
+#    DEBUG_TEMPLATES_PERF=1 python -m pytest tests/test_ja.py
+DEBUG_TEMPLATES_PERF = "DEBUG_TEMPLATES_PERF" in os.environ
+
+# Template name → [calls, cached calls, total time in seconds]
+type TemplatesPerf = dict[str, list[float]]
+_templates_perf: TemplatesPerf = {}
 
 # Remove greedy methods we do not need
 wikitextprocessor.Wtp.debug = lambda *_, **__: None  # type: ignore[method-assign]
@@ -38,6 +55,86 @@ WORDS_BATCH_SIZE = 10_000
 
 # A template or a module: (namespace ID, name without the namespace)
 type Page = tuple[int, str]
+
+# Nested templates expansions are cached by (name, arguments), up to that many entries per process
+NESTED_CACHE_MAX_ENTRIES = 200_000
+
+# Parser functions & magic words reading the current page title, with their max number of arguments to do so.
+# The NAMESPACE family is not tracked: rendered words are all in the main namespace, so it is constant.
+TITLE_PARSER_FUNCTIONS = {
+    "BASEPAGENAME": 0,
+    "FULLPAGENAME": 0,
+    "FULLPAGENAMEE": 0,
+    "PAGENAME": 0,
+    "PAGENAMEE": 0,
+    "ROOTPAGENAME": 0,
+    "ROOTPAGENAMEE": 0,
+    "SUBPAGENAME": 0,
+    "TALKPAGENAME": 0,
+    "localurl": 0,
+    "#rel2abs": 1,
+}
+
+# Incremented every time wikitextprocessor reads the current page title, see `_track_title_reads()`
+_title_reads = 0
+
+
+def _title_read() -> None:
+    global _title_reads
+    _title_reads += 1
+
+
+def _track_title_reads() -> None:
+    """Count every read of the current page title by wikitextprocessor, at any depth.
+
+    An expansion that did not read it cannot depend on the current word, whatever the templates & modules
+    it went through, even the ones called dynamically (`{{ {{{1}}} }}`, `frame:expandTemplate{title = name}`,
+    `require(name)`), that the static analysis of `set_cache_exclusions()` cannot follow.
+
+    It must run before the Lua runtime is initialized, as it binds those Python functions once.
+    """
+    if getattr(_track_title_reads, "done", False):
+        return
+
+    def parser_function(name: str, max_args: int) -> Callable[..., str]:
+        func = cast(Callable[..., str], PARSER_FUNCTIONS[name])
+
+        @wraps(func)
+        def wrapper(ctx: wikitextprocessor.Wtp, fn_name: str, args: list[str], expander: Callable[[str], str]) -> str:
+            if len(args) <= max_args:
+                _title_read()
+            return func(ctx, fn_name, args, expander)
+
+        return wrapper
+
+    for name, max_args in TITLE_PARSER_FUNCTIONS.items():
+        PARSER_FUNCTIONS[name] = parser_function(name, max_args)
+
+    # Lua: `mw.title.getCurrentTitle()`, and Wikibase functions about the current page
+    get_current_title = wikitextprocessor.luaexec.get_current_title
+    get_entity_id = wikitextprocessor.luaexec.mw_wikibase_getEntityIdForCurrentPage
+    get_entity = wikitextprocessor.wikidata.mw_wikibase_getEntity
+
+    def lua_get_current_title(wtp: wikitextprocessor.Wtp) -> str:
+        _title_read()
+        return get_current_title(wtp)
+
+    def lua_get_entity_id(wtp: wikitextprocessor.Wtp) -> str | None:
+        _title_read()
+        return get_entity_id(wtp)
+
+    def lua_get_entity(wtp: wikitextprocessor.Wtp, item_id: str | None) -> Any:
+        if item_id is None:
+            _title_read()
+        return get_entity(wtp, item_id)
+
+    wikitextprocessor.luaexec.get_current_title = lua_get_current_title
+    wikitextprocessor.luaexec.mw_wikibase_getEntityIdForCurrentPage = lua_get_entity_id
+    wikitextprocessor.wikidata.mw_wikibase_getEntity = lua_get_entity
+    _track_title_reads.done = True  # type: ignore[attr-defined]
+
+
+_track_title_reads()
 
 
 class Context:
@@ -85,6 +182,10 @@ class Context:
         if db_already_setup:
             self._cache: dict[str, str] = {}
             self._cache_exclusions = self._get_cache_exclusions()
+            self._nested_cache: dict[tuple[str, tuple[tuple[str | int, str], ...]], str] = {}
+            # Template call → (title reads, errors) when its expansion started
+            self._nested_starts: dict[tuple[str, tuple[tuple[str | int, str], ...]], tuple[int, int]] = {}
+            self.nested_cache_hits = 0
         else:
             init_interwiki_map(self.ctx)
             add_default_templates(self.ctx)
@@ -98,14 +199,76 @@ class Context:
         self.ctx.close_db_conn()
 
     def expand(self, wikitext: str, locale: str, *, skip_cache: bool = False) -> str:
+        if DEBUG_TEMPLATES_PERF:
+            return self._timed_expand(wikitext, locale, skip_cache=skip_cache)
+        return self._expand(wikitext, locale, skip_cache=skip_cache)
+
+    def _timed_expand(self, wikitext: str, locale: str, *, skip_cache: bool = False) -> str:
+        cached = not skip_cache and wikitext in self._cache
+        start = perf_counter()
+        try:
+            return self._expand(wikitext, locale, skip_cache=skip_cache)
+        finally:
+            elapsed = perf_counter() - start
+            stats = _templates_perf.setdefault(template_name(wikitext), [0, 0, 0.0])
+            stats[0] += 1
+            stats[1] += cached
+            stats[2] += elapsed
+
+    def _expand(self, wikitext: str, locale: str, *, skip_cache: bool = False) -> str:
         if wikitext.startswith("{{rev-flexion"):
             return ""
-        elif skip_cache or self._uses_current_word(wikitext):
-            expanded = clean_html_output(self.ctx.expand(wikitext, quiet=True), locale)
-        elif not (expanded := self._cache.get(wikitext, "")):
-            expanded = clean_html_output(self.ctx.expand(wikitext, quiet=True), locale)
+        if skip_cache:
+            return clean_html_output(self.ctx.expand(wikitext, quiet=True), locale)
+        if self._uses_current_word(wikitext):
+            return clean_html_output(self._expand_with_nested_cache(wikitext), locale)
+        # Empty expansions are cached too
+        if (cached := self._cache.get(wikitext)) is not None:
+            return cached
+        title_reads = _title_reads
+        expanded = clean_html_output(self._expand_with_nested_cache(wikitext), locale)
+        # Even when templates & modules are not excluded, never cache an expansion that read the current word
+        if _title_reads == title_reads:
             self._cache[wikitext] = expanded
         return expanded
+
+    def _expand_with_nested_cache(self, wikitext: str) -> str:
+        """Expand, reusing the expansions of nested templates already called with the same arguments.
+
+        A nested expansion is cached only when it did not read the current page title (see `_track_title_reads()`),
+        did not raise errors, and does not contain magic cookies (they are only valid for the current page).
+        """
+        return self.ctx.expand(
+            wikitext,
+            quiet=True,
+            template_fn=self._nested_cache_get,
+            post_template_fn=self._nested_cache_set,
+        )
+
+    def _errors_count(self) -> int:
+        return len(self.ctx.errors) + len(self.ctx.wiki_notices)
+
+    def _nested_cache_get(self, name: str, args: dict[str | int, str]) -> str | None:
+        key = (name, tuple(sorted(args.items(), key=lambda kv: str(kv[0]))))
+        if (cached := self._nested_cache.get(key)) is not None:
+            self.nested_cache_hits += 1
+            return cached
+        # Empty expansions do not call `_nested_cache_set()`, so their entries are never removed
+        if len(self._nested_starts) >= NESTED_CACHE_MAX_ENTRIES:
+            self._nested_starts.clear()
+        self._nested_starts[key] = (_title_reads, self._errors_count())
+        return None
+
+    def _nested_cache_set(self, name: str, args: dict[str | int, str], expanded: str) -> None:
+        key = (name, tuple(sorted(args.items(), key=lambda kv: str(kv[0]))))
+        if (
+            self._nested_starts.pop(key, None) == (_title_reads, self._errors_count())
+            and not MAGIC_RE_PATTERN.search(expanded)
+            and 'class="error"' not in expanded
+        ):
+            if len(self._nested_cache) >= NESTED_CACHE_MAX_ENTRIES:
+                self._nested_cache.clear()
+            self._nested_cache[key] = expanded
 
     def set_cache_exclusions(self) -> None:
         """Update the database to set the cacheable state of templates & modules.
@@ -372,6 +535,80 @@ def new_word(word: str) -> None:
 def expand(wikitext: str, locale: str, *, skip_cache: bool = False) -> str:
     ctx = get_ctx()
     return ctx.expand(wikitext, locale, skip_cache=skip_cache)
+
+
+def template_name(wikitext: str) -> str:
+    """The name of the template (or of the module & function) called by a wikitext, for the performance report.
+
+    >>> template_name("{{fr-rég|pron=a|s=b}}")
+    'fr-rég'
+    >>> template_name("{{ lien }}")
+    'lien'
+    >>> template_name("{{#invoke:str|gsub|a|b|c}}")
+    '#invoke:str|gsub'
+    >>> template_name("plain text")
+    '(not a template)'
+    """
+    if not wikitext.startswith("{{"):
+        return "(not a template)"
+    parts = wikitext[2:].removesuffix("}}").split("|", 2)
+    if parts[0].strip().startswith("#invoke:") and len(parts) > 1:
+        return f"{parts[0].strip()}|{parts[1].strip()}"
+    return parts[0].strip()
+
+
+def pop_templates_perf() -> TemplatesPerf:
+    """Return then clear the timings of this process (used by `--render` workers to send them to the parent)."""
+    if not _templates_perf:
+        return {}
+    perf = _templates_perf.copy()
+    _templates_perf.clear()
+    return perf
+
+
+def merge_templates_perf(perf: TemplatesPerf) -> None:
+    for name, (calls, cached, elapsed) in perf.items():
+        stats = _templates_perf.setdefault(name, [0, 0, 0.0])
+        stats[0] += calls
+        stats[1] += cached
+        stats[2] += elapsed
+
+
+def format_templates_perf(perf: TemplatesPerf) -> str:
+    """
+    >>> print(format_templates_perf({"a": [2, 1, 0.5], "b": [1, 0, 1.5]}))
+    Template   Calls   Cached   Total (s)   Avg (ms)   Share
+    b              1        0       1.500   1500.000   75.0%
+    a              2        1       0.500    250.000   25.0%
+    TOTAL          3        1       2.000    666.667  100.0%
+    """
+    total_calls = sum(int(calls) for calls, _, _ in perf.values())
+    total_cached = sum(int(cached) for _, cached, _ in perf.values())
+    total_time = sum(elapsed for _, _, elapsed in perf.values()) or 1.0
+    rows = [
+        (name, int(calls), int(cached), elapsed)
+        for name, (calls, cached, elapsed) in sorted(perf.items(), key=lambda kv: kv[1][2], reverse=True)
+    ]
+    rows.append(("TOTAL", total_calls, total_cached, sum(elapsed for _, _, elapsed in perf.values())))
+    # Pad on the display width, as CJK characters take 2 columns in a terminal
+    width = max(cell_len("Template"), *(cell_len(name) for name, *_ in rows))
+    lines = [f"Template{' ' * (width - cell_len('Template'))}   Calls   Cached   Total (s)   Avg (ms)   Share"]
+    lines.extend(
+        f"{name}{' ' * (width - cell_len(name))} {calls:>7,} {cached:>8,} {elapsed:>11.3f} {elapsed / calls * 1000:>10.3f} {elapsed / total_time:>7.1%}"
+        for name, calls, cached, elapsed in rows
+    )
+    return "\n".join(lines)
+
+
+def _print_templates_perf() -> None:
+    if _templates_perf:
+        print(
+            f"\nTemplates expansion timings (DEBUG_TEMPLATES_PERF), sorted by total time:\n{format_templates_perf(_templates_perf)}"
+        )
+
+
+if DEBUG_TEMPLATES_PERF:
+    atexit.register(_print_templates_perf)
 
 
 def adapt_templates(locale: str) -> None:
