@@ -109,7 +109,7 @@ def find_pronunciations(code: str, locale: str) -> list[str]:
         if not (templates := cache_pron_pattern(locale).findall(code)):
             templates = [f"{{{{{locale}-äänt}}}}"]
 
-        expanded = context.expand(templates[0], LANG, skip_cache=True)
+        expanded = context.expand(templates[0], LANG)
         if line := next((l_ for l_ in expanded.splitlines() if "|IPA" in l_), ""):
             res.extend(RE_FIND_PRONS2.findall(line))
 
