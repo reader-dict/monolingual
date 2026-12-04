@@ -926,7 +926,12 @@ def test_sublang(locale: str, lang_src: str, lang_dst: str, tmp_path: Path) -> N
 
         args = (source_dir / "output", snapshot, locale, words, variants)
         for include_etymology in [False, True]:
-            mocked_dw.assert_any_call(set(convert.FORMATTERS.values()), *args, include_etymology=include_etymology)
+            mocked_dw.assert_any_call(
+                set(convert.FORMATTERS.values()),
+                *args,
+                include_etymology=include_etymology,
+                sequential=False,
+            )
         assert mocked_dw.call_count == 2
 
 

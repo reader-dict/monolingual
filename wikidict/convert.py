@@ -144,14 +144,15 @@ def convert(
     variants: Variants,
     *,
     with_etym_only: bool = False,
+    sequential: bool = False,
 ) -> None:
     args = (output_dir, snapshot, locale, words, variants)
     include_etymologies = [True] if with_etym_only else [False, True]
     for include_etymology in include_etymologies:
-        distribute_workload(formatters, *args, include_etymology=include_etymology)
+        distribute_workload(formatters, *args, include_etymology=include_etymology, sequential=sequential)
 
 
-def main(locale: str, format: str = "all", with_etym_only: bool = False) -> int:
+def main(locale: str, format: str = "all", with_etym_only: bool = False, sequential: bool = False) -> int:
     """Entry point."""
 
     lang_src, lang_dst = utils.guess_locales(locale)
@@ -179,6 +180,7 @@ def main(locale: str, format: str = "all", with_etym_only: bool = False) -> int:
         words,
         variants,
         with_etym_only=with_etym_only,
+        sequential=sequential,
     )
     log.info("Convert done in %s!", timedelta(seconds=monotonic() - start))
     return 0

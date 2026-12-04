@@ -7,7 +7,7 @@ Usage:
     wikidict LOCALE --download
     wikidict LOCALE --parse
     wikidict LOCALE --render [--workers=N]
-    wikidict LOCALE --convert [--format=FORMAT] [--with-etym-only]
+    wikidict LOCALE --convert [--format=FORMAT] [--with-etym-only] [--sequential]
     wikidict LOCALE --get-word=WORD [--raw] [--local]
     wikidict LOCALE --gen-dict=WORDS --output=FILENAME [--format=FORMAT]
     wikidict LOCALE --show-pos
@@ -65,7 +65,10 @@ def main() -> int:
         from . import convert
 
         return convert.main(
-            args["LOCALE"], format=args.get("--format", "all"), with_etym_only=args.get("--with-etym-only", False)
+            args["LOCALE"],
+            format=args.get("--format", "all"),
+            with_etym_only=args.get("--with-etym-only", False),
+            sequential=args.get("--sequential", False),
         )
 
     if args["--get-word"] is not None:
