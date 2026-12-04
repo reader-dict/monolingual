@@ -17,6 +17,7 @@ from pathlib import Path
 from time import monotonic
 from typing import TYPE_CHECKING, Any
 
+import msgspec
 import wikitextparser as wtp
 import wikitextparser._spans
 from rich.progress import (
@@ -1069,24 +1070,51 @@ def render(
     return results_final
 
 
-def save(output: Path, words: Words) -> None:
-    """Persist data."""
+_encoder = msgspec.json.Encoder()
 
+
+def _word_to_payload(entry: Word) -> dict[str, object]:
+    payload: dict[str, object] = {}
+    if entry.pronunciations:
+        payload["pronunciations"] = entry.pronunciations
+    if entry.etymology:
+        payload["etymology"] = entry.etymology
+    if entry.definitions:
+        payload["definitions"] = entry.definitions
+    if entry.variants:
+        payload["variants"] = entry.variants
+    if entry.reverse_variants:
+        payload["reverse_variants"] = entry.reverse_variants
+    return payload
+
+
+def save(output: Path, words: Words) -> None:
+    """Persist data as a JSON object with one entry per line."""
     if not words:
         log.warning("No words to save.")
         return
 
-    class EnhancedJSONEncoder(json.JSONEncoder):
-        def default(self, o: object) -> Any:
-            if dataclasses.is_dataclass(o):
-                # Skip falsy values (empty list, `is_variant` being only defined/updated in/for --convert)
-                return dataclasses.asdict(o, dict_factory=lambda x: {k: v for (k, v) in x if v})  # type: ignore[arg-type]
-            return super().default(o)
-
     output.parent.mkdir(exist_ok=True, parents=True)
-    with output.open(mode="w", encoding="utf-8") as fh:
-        json.dump(words, fh, cls=EnhancedJSONEncoder, ensure_ascii=False, indent=2)
-    log.info("Saved %s words into %s", f"{len(words):,}", output)
+    encode = _encoder.encode
+    start = monotonic()
+
+    with output.open("wb") as fh:
+        fh.write(b"{\n")
+        items = iter(words.items())
+        first_word, first_entry = next(items)
+        fh.write(encode(first_word))
+        fh.write(b":")
+        fh.write(encode(_word_to_payload(first_entry)))
+
+        for word, entry in items:
+            fh.write(b",\n")
+            fh.write(encode(word))
+            fh.write(b":")
+            fh.write(encode(_word_to_payload(entry)))
+
+        fh.write(b"\n}\n")
+
+    log.info("Saved %s words into %s in %s", f"{len(words):,}", output, timedelta(seconds=monotonic() - start))
 
 
 def get_source_dir(lang_src: str, lang_dst: str) -> Path:
