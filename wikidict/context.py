@@ -4,9 +4,8 @@ import atexit
 import logging
 import os
 import re
-from collections import defaultdict
 from collections.abc import Callable, Generator
-from functools import cached_property, lru_cache, wraps
+from functools import lru_cache, wraps
 from pathlib import Path
 from threading import Lock
 from time import perf_counter
@@ -53,9 +52,6 @@ log = logging.getLogger(__name__)
 # Number of words inserted at once while building the database
 WORDS_BATCH_SIZE = 10_000
 
-# A template or a module: (namespace ID, name without the namespace)
-type Page = tuple[int, str]
-
 # Nested templates expansions are cached by (name, arguments), up to that many entries per process
 NESTED_CACHE_MAX_ENTRIES = 200_000
 
@@ -89,7 +85,7 @@ def _track_title_reads() -> None:
 
     An expansion that did not read it cannot depend on the current word, whatever the templates & modules
     it went through, even the ones called dynamically (`{{ {{{1}}} }}`, `frame:expandTemplate{title = name}`,
-    `require(name)`), that the static analysis of `set_cache_exclusions()` cannot follow.
+    `require(name)`).
 
     It must run before the Lua runtime is initialized, as it binds those Python functions once.
     """
@@ -175,13 +171,8 @@ class Context:
         execute("PRAGMA cache_size = 1000000000;")
         execute("PRAGMA temp_store = memory;")
 
-        self._namespace_prefixes = {
-            namespace_id: self.ctx.namespace_prefixes(namespace_id) for namespace_id in (10, 828)
-        }
-
         if db_already_setup:
             self._cache: dict[str, str] = {}
-            self._cache_exclusions = self._get_cache_exclusions()
             self._nested_cache: dict[tuple[str, tuple[tuple[str | int, str], ...]], str] = {}
             # Template call → (title reads, errors) when its expansion started
             self._nested_starts: dict[tuple[str, tuple[tuple[str | int, str], ...]], tuple[int, int]] = {}
@@ -220,15 +211,14 @@ class Context:
             return ""
         if skip_cache:
             return clean_html_output(self.ctx.expand(wikitext, quiet=True), locale)
-        if self._uses_current_word(wikitext):
-            return clean_html_output(self._expand_with_nested_cache(wikitext), locale)
         # Empty expansions are cached too
         if (cached := self._cache.get(wikitext)) is not None:
             return cached
-        title_reads = _title_reads
+        start = (_title_reads, self._errors_count())
         expanded = clean_html_output(self._expand_with_nested_cache(wikitext), locale)
-        # Even when templates & modules are not excluded, never cache an expansion that read the current word
-        if _title_reads == title_reads:
+        # Never cache an expansion that read the current word, nor one that raised errors: a cache hit would not
+        # raise them again, and the faulty text would be kept instead of being skipped (see `utils.process_templates()`)
+        if (_title_reads, self._errors_count()) == start:
             self._cache[wikitext] = expanded
         return expanded
 
@@ -269,111 +259,6 @@ class Context:
             if len(self._nested_cache) >= NESTED_CACHE_MAX_ENTRIES:
                 self._nested_cache.clear()
             self._nested_cache[key] = expanded
-
-    def set_cache_exclusions(self) -> None:
-        """Update the database to set the cacheable state of templates & modules.
-
-        Ones using the current word should not be cached, and neither the ones using them, at any depth,
-        as the upper call will not know it.
-
-        [EN] The "ms-pron" module uses the current word, and the "ms-IPA" template only contains
-        `{{#invoke:ms-pron|show}}`, so both must be excluded.
-
-        [RU] "синонимы:Украина" only contains `{{синонимы|...}}` calls, and "синонимы" redirects to
-        "ссылки с пометой" that drops the current word from the list, so all of them must be excluded.
-        """
-        conn = self.ctx.db_conn
-
-        # Add a new column: cacheable (defaults to 1)
-        conn.executescript("""
-            BEGIN;
-            ALTER TABLE pages
-                    ADD COLUMN cacheable INTEGER NOT NULL DEFAULT 1;
-            COMMIT;
-        """)
-
-        callers: defaultdict[Page, set[Page]] = defaultdict(set)
-        todo: list[Page] = []
-        for namespace_id, title, body, redirect_to in conn.execute(
-            "SELECT namespace_id, title, body, redirect_to FROM pages WHERE namespace_id IN (10, 828)"
-        ):
-            body = self._rendered_part(namespace_id, body or "")
-            if "PAGENAME" in body or (namespace_id == 828 and "getCurrentTitle" in body):
-                todo.append((namespace_id, title))
-            for callee in self._callees(namespace_id, body, redirect_to):
-                callers[callee].add((namespace_id, title))
-
-        uncacheable = set(todo)
-        while todo:
-            new = callers.pop(self._page(*todo.pop()), set()) - uncacheable
-            uncacheable |= new
-            todo.extend(new)
-        conn.executemany("UPDATE pages SET cacheable = 0 WHERE namespace_id = ? AND title = ?", uncacheable)
-
-        # Finally, create the partial covering index to speed-up read queries
-        conn.execute("""
-            CREATE INDEX idx_pages_cacheable0_title
-                      ON pages(title)
-                   WHERE cacheable = 0
-        """)
-        # Approximate statistics, from a sample of rows per index, are enough for the query planner,
-        # and much faster than reading the whole table and its indexes
-        conn.execute("PRAGMA analysis_limit = 1000")
-        conn.execute("ANALYZE")
-        conn.commit()
-
-    def _rendered_part(self, namespace_id: int, body: str) -> str:
-        """The part of a template or a module that can change what we keep from an article.
-
-        The docs of a template are not transcluded, category links are dropped from the output,
-        and the current page is always in the main namespace.
-        """
-        if namespace_id == 828:
-            return RE_CURRENT_NAMESPACE.sub("", body)
-        body = RE_COMMENTS.sub("", body)
-        parts = RE_ONLYINCLUDE.findall(body)
-        body = "".join(parts) if parts else RE_NOINCLUDE.sub("", body)
-        return self._category_link.sub("", body)
-
-    @cached_property
-    def _category_link(self) -> re.Pattern[str]:
-        """A link to a category, even with templates & parameters in it: `[[Category:foo|{{PAGENAME}}]]`."""
-        prefixes = "|".join(map(re.escape, self.ctx.namespace_prefixes(14)))
-        braces = r"\{\{\{?(?:[^{}]|\{\{\{?[^{}]*\}\}\}?)*+\}\}\}?"
-        return re.compile(
-            rf"(?i)\[\[\s*(?:{prefixes})(?:[^\[\]{{}}\n]|{braces})*+\]\]",
-        )
-
-    def _callees(self, namespace_id: int, body: str, redirect_to: str | None) -> Generator[Page]:
-        """The templates & modules used by a template or a module."""
-        if redirect_to:
-            yield self._page(namespace_id, redirect_to)
-        if namespace_id == 10:
-            templates, modules = RE_TEMPLATE_CALL.findall(body), RE_INVOKE.findall(body)
-        else:
-            templates, modules = RE_EXPAND_TEMPLATE.findall(body), RE_REQUIRE.findall(body)
-        yield from (self._page(10, template) for template in templates)
-        yield from (self._page(828, module) for module in modules)
-
-    def _get_cache_exclusions(self) -> set[Page]:
-        """Templates & modules using the current word should not be cached."""
-        query = "SELECT namespace_id, title FROM pages WHERE namespace_id IN (10, 828) AND cacheable = 0"
-        return {self._page(namespace_id, title) for namespace_id, title in self.ctx.db_conn.execute(query)}
-
-    def _page(self, namespace_id: int, title: str) -> Page:
-        """A template or a module, named without the namespace: `Template:foo`, `template:foo` and `foo` are `foo`."""
-        title = title.replace("_", " ").strip()
-        if title.lower().startswith(self._namespace_prefixes[namespace_id]):
-            title = title.split(":", 1)[1].strip()
-        return namespace_id, title
-
-    def _uses_current_word(self, wikitext: str) -> bool:
-        if wikitext.startswith(("{{FULLPAGENAME", "{{PAGENAME")):
-            return True
-        if call := RE_INVOKE.match(wikitext):
-            return self._page(828, call[1]) in self._cache_exclusions
-        call = RE_TEMPLATE_CALL.match(wikitext)
-        return call is not None and self._page(10, call[1]) in self._cache_exclusions
 
     def translate_requires(self, current_value: str, new_value: str) -> None:
         """Translate Lua inline module imports.
@@ -657,8 +542,6 @@ def adapt_templates(locale: str) -> None:
         case "mg":
             this_ctx.cleanup_templates("Modèle:", "")
 
-    this_ctx.set_cache_exclusions()
-
 
 def all_namespaces(locale: str) -> str:
     all_namespaces_ = set()
@@ -695,18 +578,6 @@ def _get_file_namespace_re(locale: str) -> re.Pattern[str]:
 
 
 RE_COMMENTS = re.compile(r"<!--[\s\S]*?-->")
-RE_NOINCLUDE = re.compile(r"(?i)<noinclude>[\s\S]*?(?:</noinclude>|$)")
-RE_ONLYINCLUDE = re.compile(r"(?i)<onlyinclude>([\s\S]*?)</onlyinclude>")
-# In a module, what only reads the namespace of the current page: `mw.title.getCurrentTitle().nsText`
-RE_CURRENT_NAMESPACE = re.compile(r"mw\.title\.getCurrentTitle\(\)\.(?:nsText|namespace)\b")
-# The name of a called template: `{{foo|...}}` or `{{foo}}`, but not `{{{foo}}}` nor `{{#if:...}}`
-RE_TEMPLATE_CALL = re.compile(r"(?<!\{)\{\{(?!\{)([^{}|#]+)[|}]")
-# The name of an invoked module: `{{#invoke:foo|...}}`
-RE_INVOKE = re.compile(r"(?i)\{\{\s*#invoke:([^{}|]+)[|}]")
-# In a module, the name of a loaded module: `require("Module:foo")`, `mw.loadData("Module:foo")`
-RE_REQUIRE = re.compile(r"""\b(?:require|loadData|loadJsonData)\s*\(?\s*["']([^"'\n]+)["']""")
-# In a module, the name of an expanded template: `frame:expandTemplate{title = "foo", ...}`
-RE_EXPAND_TEMPLATE = re.compile(r"""\bexpandTemplate\s*\(?\s*\{\s*title\s*=\s*["']([^"'\n]+)["']""")
 RE_REFERENCES = re.compile(r"<references[^>]++>[\s\S]*?</references>")
 RE_REF_COLON = re.compile(r"<ref:[^>]++>++")
 RE_REF_SELF_CLOSE = re.compile(r"<ref[^/>]++/>")

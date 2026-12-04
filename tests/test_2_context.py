@@ -17,6 +17,9 @@ end
 function p.const(frame)
     return "const"
 end
+function p.error(frame)
+    error("boom")
+end
 function p.expand(frame)
     return frame:expandTemplate{ title = frame.args[1] }
 end
@@ -27,14 +30,15 @@ PAGES = [
     # Pure templates
     ("Modèle:Static", 10, "s-{{{1}}}"),
     ("Modèle:Outer", 10, "[{{Static|a}}]"),
-    # Uses the current word: excluded by the static analysis
+    # Uses the current word
     ("Modèle:Page", 10, "{{PAGENAME}}"),
-    # Dynamic calls the static analysis cannot follow
+    # Dynamic calls
     ("Modèle:Dynamic", 10, "{{ {{{1}}} }}"),
     ("Modèle:Invoke", 10, "{{#invoke:{{{1}}}|{{{2}}}|{{{3|}}}}}"),
     ("Modèle:Wrapper", 10, "<{{Dynamic|Page}}>"),
     ("Modèle:LuaTitle", 10, "({{Invoke|M|title}})"),
     ("Modèle:LuaConst", 10, "({{Invoke|M|const}})"),
+    ("Modèle:LuaError", 10, "({{Invoke|M|error}})"),
     ("Modèle:LuaExpand", 10, "({{Invoke|M|expand|Page}})"),
     ("Module:M", 828, LUA_MODULE),
 ]
@@ -46,7 +50,6 @@ def ctx(tmp_path: Path) -> Generator[context.Context]:
     builder = context.Context(db, "fr", db_already_setup=False)
     for title, namespace_id, body in PAGES:
         builder.new_page(title, namespace_id, body, None)
-    builder.set_cache_exclusions()
     builder.close()
 
     ctx = context.Context(db, "fr")
@@ -57,14 +60,6 @@ def ctx(tmp_path: Path) -> Generator[context.Context]:
 def expand(ctx: context.Context, word: str, wikitext: str) -> str:
     ctx.new_word(word)
     return ctx.expand(wikitext, "fr")
-
-
-def test_static_analysis(ctx: context.Context) -> None:
-    """The dynamic calls are invisible to the static analysis: only the runtime tracking catches them."""
-    assert ctx._uses_current_word("{{Page}}")
-    assert ctx._uses_current_word("{{#invoke:M|const}}")
-    for template in ("Wrapper", "LuaTitle", "LuaExpand"):
-        assert not ctx._uses_current_word(f"{{{{{template}}}}}")
 
 
 @pytest.mark.parametrize(
@@ -91,11 +86,19 @@ def test_nested_cache(ctx: context.Context) -> None:
     assert ctx.nested_cache_hits == 1
 
 
-def test_nested_cache_excluded_module_not_reading_the_title(ctx: context.Context) -> None:
-    """`Module:M` is excluded by the static analysis, but `p.const()` does not read the current word."""
+def test_module_function_not_reading_the_title(ctx: context.Context) -> None:
+    """`Module:M` has a function reading the current word, but `p.const()` does not."""
     assert expand(ctx, "chat", "{{LuaConst}}") == "(const)"
     assert expand(ctx, "chien", "{{LuaConst}}") == "(const)"
     assert "{{LuaConst}}" in ctx._cache
+
+
+def test_errors_are_never_cached(ctx: context.Context) -> None:
+    """A cache hit would not raise the errors again, and the faulty text would not be skipped."""
+    for word in ("chat", "chien"):
+        assert "Lua execution error" in expand(ctx, word, "{{LuaError}}")
+        assert ctx.get_and_clean_errors()
+    assert "{{LuaError}}" not in ctx._cache
 
 
 def test_title_parser_functions_are_tracked() -> None:
