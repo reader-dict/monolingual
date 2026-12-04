@@ -2,6 +2,16 @@
 
 Globally, setting `DEBUG=1` will set the logging level to DEBUG.
 
+### DEBUG_TEMPLATES_PERF
+
+To time every template expansion, and print a table sorted by the total time spent when the run ends:
+
+```shell
+DEBUG_TEMPLATES_PERF=1 python -m wikidict LOCALE --render >perf.log
+DEBUG_TEMPLATES_PERF=1 python -m wikidict LOCALE --get-word=WORD
+DEBUG_TEMPLATES_PERF=1 python -m pytest tests/test_ja.py
+```
+
 ## `--download`
 
 ### FORCE_SNAPSHOT
