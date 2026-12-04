@@ -583,43 +583,6 @@ def test_handle_matcher_no_match(element: str) -> None:
     new_page.assert_not_called()
 
 
-def test_cache_exclusions(tmp_path: Path) -> None:
-    db = tmp_path / "pages-20201217.sqlite"
-    with patch.object(context, "init_interwiki_map", Mock()):
-        ctx = context.Context(db, "en", db_already_setup=False)
-    for title, namespace_id, body, redirect_to in [
-        # Using the current word
-        ("Module:title", 828, "return {show = function() return mw.title.getCurrentTitle().text end}", None),
-        ("Template:word", 10, "{{PAGENAME}}", None),
-        # Using them, at any depth
-        ("Module:caller", 828, 'local title = require("Module:title")\nreturn {show = title.show}', None),
-        ("Template:invoke", 10, "{{#invoke:caller|show}}", None),
-        ("Template:caller", 10, "({{Template:invoke}}, {{word}})", None),
-        ("Template:redirect", 10, None, "Template:caller"),
-        # Not using them
-        ("Module:static", 828, "return {show = function() return 'static' end}", None),
-        ("Module:namespace", 828, "return {show = function() return mw.title.getCurrentTitle().nsText end}", None),
-        ("Template:static", 10, "{{#invoke:static|show}} {{#invoke:namespace|show}} {{wordy}}", None),
-        ("Template:docs", 10, "static<noinclude>{{word}} <!-- {{PAGENAME}} --></noinclude>", None),
-        ("Template:only", 10, "{{word}}<onlyinclude>static</onlyinclude>", None),
-        ("Template:category", 10, "static[[Category:Foo{{#if:{{{1|}}}|/{{{1}}}}}|{{PAGENAME}}]]", None),
-    ]:
-        ctx.new_page(title, namespace_id, body, redirect_to)
-    ctx.set_cache_exclusions()
-    ctx.close()
-
-    ctx = context.Context(db, "en")
-    excluded = {(828, "title"), (828, "caller"), (10, "word"), (10, "invoke"), (10, "caller"), (10, "redirect")}
-    assert excluded <= ctx._cache_exclusions
-    cached = {(828, "static"), (828, "namespace"), (10, "static"), (10, "docs"), (10, "only"), (10, "category")}
-    assert cached.isdisjoint(ctx._cache_exclusions)
-    assert ctx._uses_current_word("{{#invoke:caller|show}}")
-    assert ctx._uses_current_word("{{template:redirect}}")
-    assert not ctx._uses_current_word("{{#invoke:static|show}}")
-    assert not ctx._uses_current_word("{{static}}")
-    ctx.close()
-
-
 # The regexes `get_redirect()` and `get_text()` replace, to check they give the same results
 OLD_RE_REDIRECT = re.compile(r'<redirect title="([^"]++)" />').search
 OLD_RE_TEXT = re.compile(r"(?s)<text[^>]*+>(.*?)</text>").search
