@@ -217,6 +217,7 @@ def check_dictorg(file: Path) -> None:
 def check_mobi(file: Path, tmp_dir: Path) -> None:
     mobi_file = "reader.dict-fr.mobi"
     with ZipFile(file) as fh:
+        assert fh.testzip() is None
         fh.extract(mobi_file, tmp_dir)
     tempdir, _ = mobi.extract(str(tmp_dir / mobi_file))
     files = sorted(path.relative_to(tempdir).as_posix() for path in Path(tempdir).glob("**/*"))

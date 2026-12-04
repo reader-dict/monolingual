@@ -104,9 +104,9 @@ class MobiFormat(BaseFormat):
         self.images: set[str] = set()
 
         self.max_file_size = 2**18
-        self.uuid = str(uuid.uuid4()).replace("-", "")
+        self.uuid = uuid.uuid4().hex
         self.current_size = 0
-        self.group_contents: list[str] = []
+        self.group_chunks: list[bytes] = []
         self.manifest_items: list[str] = []
         self.spine_items: list[str] = []
         self.file_index = 0
@@ -114,26 +114,37 @@ class MobiFormat(BaseFormat):
     def render_word(self, template: Template, **kwargs: Any) -> str:
         rendered = self.save_images(super().render_word(template, **kwargs))
         formatted = self.format_entry(kwargs["word"], rendered, kwargs["variants"])
-        size = len(formatted.encode("utf-8"))
+        encoded = formatted.encode("utf-8")
+        size = len(encoded)
 
-        if self.current_size + size > self.max_file_size and self.group_contents:
+        if self.current_size + size > self.max_file_size and self.group_chunks:
             self.save_xhtml_group()
 
-        self.group_contents.append(formatted)
-        self.current_size += size
+        if self.group_chunks:
+            self.group_chunks.append(b"\n" + encoded)
+            self.current_size += size + 1
+        else:
+            self.group_chunks.append(encoded)
+            self.current_size += size
+
         return formatted
 
     def save_images(self, html: str) -> str:
         """Kindle does not support data: URLs: the images have to be files of the book, listed in its manifest."""
+        images = self.images
+        images_dir = self.images_dir
+        manifest_items = self.manifest_items
 
         def save(match: re.Match[str]) -> str:
-            kind, data = match[1], base64.b64decode(match[2])
-            name = f"{hashlib.sha256(data).hexdigest()[:16]}.{'jpg' if kind == 'jpeg' else kind}"
-            if name not in self.images:
-                self.images.add(name)
-                (self.images_dir / name).write_bytes(data)
-                item_id = f"image_{name.split('.', 1)[0]}"
-                self.manifest_items.append(f'<item id="{item_id}" href="images/{name}" media-type="image/{kind}"/>')
+            kind = match[1]
+            data = base64.b64decode(match[2])
+            digest = hashlib.sha256(data).hexdigest()[:16]
+            ext = "jpg" if kind == "jpeg" else kind
+            name = f"{digest}.{ext}"
+            if name not in images:
+                images.add(name)
+                (images_dir / name).write_bytes(data)
+                manifest_items.append(f'<item id="image_{digest}" href="images/{name}" media-type="image/{kind}"/>')
             return f'src="images/{name}"'
 
         return DATA_URI.sub(save, html)
@@ -141,21 +152,21 @@ class MobiFormat(BaseFormat):
     def save_xhtml_group(self) -> None:
         name = f"group_{self.file_index}.xhtml"
         file = self.oebps_dir / name
-        html_body = "\n".join(self.group_contents)
-        file.write_text(GROUP_XHTML_TEMPLATE.format(group_contents=html_body), encoding="utf-8")
+        body = b"".join(self.group_chunks).decode("utf-8")
+        file.write_text(GROUP_XHTML_TEMPLATE.format(group_contents=body), encoding="utf-8")
+
         item_id = f"item_{self.file_index}"
         self.manifest_items.append(f'<item id="{item_id}" href="{name}" media-type="application/xhtml+xml"/>')
         self.spine_items.append(f'<itemref idref="{item_id}"/>')
 
         self.file_index += 1
-        self.group_contents.clear()
+        self.group_chunks.clear()
         self.current_size = 0
 
     def format_entry(self, word: str, definition: str, variants_list: list[str]) -> str:
         if variants_list:
-            variants = "\n" + INFL_TEMPLATE.format(
-                variants="\n".join(IFORM_TEMPLATE.format(variant=var) for var in variants_list)
-            )
+            iforms = "\n".join(IFORM_TEMPLATE.format(variant=var) for var in variants_list)
+            variants = "\n" + INFL_TEMPLATE.format(variants=iforms)
         else:
             variants = ""
 
@@ -163,12 +174,12 @@ class MobiFormat(BaseFormat):
 
     def process(self) -> None:
         words = self.words
+        handle_word = self.handle_word
         for word in sorted(words):
-            # Exhaust the generator
-            for _ in self.handle_word(word, words):
+            for _ in handle_word(word, words):
                 pass
 
-        if self.group_contents:
+        if self.group_chunks:
             self.save_xhtml_group()
 
         shutil.copyfile(constants.COVER_FILE, self.oebps_dir / constants.COVER_FILE.name)
@@ -187,6 +198,8 @@ class MobiFormat(BaseFormat):
             creator=constants.PROJECT,
             copyright=self.description,
         )
+        self.manifest_items.clear()
+        self.spine_items.clear()
 
         stem = self.title().lower().replace(" ", "-")
         if not self.include_etymology:
@@ -221,7 +234,6 @@ class MobiFormat(BaseFormat):
         file = self.dictionary_file(self.final_file)
         with zipfile.ZipFile(file, mode="w", compression=zipfile.ZIP_DEFLATED) as fh:
             fh.write(mobi_file, arcname=mobi_file.name)
-            assert fh.testzip() is None, fh.testzip()
 
         self.summary(file)
         shutil.rmtree(self.tmp_dir, ignore_errors=True)
