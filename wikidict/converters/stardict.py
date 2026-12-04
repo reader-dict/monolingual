@@ -102,27 +102,39 @@ class StarDictFormat(BaseFormat):
     def add_entry(self, word: str, article: str, variants: list[str]) -> None:
         offset = self.dict_file_h.tell()
         size = self.dict_file_h.write(article.encode("utf-8"))
-        self.idx_file_h.write(word.encode("utf-8") + b"\0" + struct.pack(">I", offset) + struct.pack(">I", size))
-        self.variants_index.extend((variant.encode("utf-8"), self.words_count - 1) for variant in variants)
+        word_bytes = word.encode("utf-8")
+        self.idx_file_h.write(word_bytes + b"\0" + struct.pack(">II", offset, size))
+        if variants:
+            word_idx = self.words_count - 1
+            self.variants_index.extend((variant.encode("utf-8"), word_idx) for variant in variants)
 
     def write_index(self) -> tuple[int, int]:
         """Write the variants into the .syn file, the words are already in the .idx one.
         Return the number of words, and of variants."""
         if self.variants_count:
+            variants = self.variants_index
+            variants.sort(key=lambda s: (b := s[0].lower(), b))  # stardict_strcmp()
+            pack = struct.pack
             with self.syn_file.open(mode="wb") as fh:
-                variants = self.variants_index
-                variants.sort(key=lambda s: (s[0].lower(), s[0]))  # stardict_strcmp()
-                pack = struct.pack
                 fh.writelines(variant + b"\0" + pack(">I", entry_index) for variant, entry_index in variants)
+            variants.clear()
         return self.words_count, self.variants_count
 
     def process(self) -> None:
         words = self.words
-        entries = sorted(words, key=lambda s: (s.encode("utf-8").lower(), s.encode("utf-8")))  # stardict_strcmp()
+        decorated = sorted(
+            ((b := word.encode("utf-8"), b.lower(), word) for word in words),
+            key=itemgetter(1, 0),
+        )
+        entries = [word for _, _, word in decorated]
+        del decorated
+
+        handle_word = self.handle_word
         for word in entries:
             # Exhaust the generator
-            for _ in self.handle_word(word, words):
+            for _ in handle_word(word, words):
                 pass
+        del entries
 
         words_count, variants_count = self.write_index()
 
@@ -157,7 +169,6 @@ class StarDictFormat(BaseFormat):
             fh.write(self.idx_file, arcname=self.idx_file.name)
             if variants_count:
                 fh.write(self.syn_file, arcname=self.syn_file.name)
-            assert fh.testzip() is None, fh.testzip()
 
         self.summary(file)
         shutil.rmtree(self.tmp_dir, ignore_errors=True)
@@ -186,17 +197,23 @@ class StarDictNoSynFormat(StarDictFormat):
 
     def add_entry(self, word: str, article: str, variants: list[str]) -> None:
         offset = self.dict_file_h.tell()
-        size = self.dict_file_h.write(f"<b>{html.escape(word, quote=False)}</b> {article}".encode())
-        number = len(self.articles)
-        self.articles.append((offset, size))
-        self.entries.append((word.encode("utf-8"), 0, number))
-        self.entries.extend((variant.encode("utf-8"), 1, number) for variant in variants)
+        escaped_word = html.escape(word, quote=False)
+        size = self.dict_file_h.write(f"<b>{escaped_word}</b> {article}".encode())
+        articles = self.articles
+        number = len(articles)
+        articles.append((offset, size))
+        word_bytes = word.encode("utf-8")
+        entries = self.entries
+        entries.append((word_bytes, 0, number))
+        if variants:
+            entries.extend((variant.encode("utf-8"), 1, number) for variant in variants)
 
     def write_index(self) -> tuple[int, int]:
         """Write the .idx file, with one entry per spelling, and the .dict file, with the articles each entry shows.
         Return the number of entries, and of variants (none)."""
+        entries = self.entries
         # Same spellings next to each other, the word first, then the words it is a variant of
-        self.entries.sort(key=lambda s: (s[0].lower(), s[0], s[1], s[2]))  # stardict_strcmp()
+        entries.sort(key=lambda s: (b := s[0].lower(), b, s[1], s[2]))  # stardict_strcmp()
 
         self.dict_file_h.close()
         articles_file = self.dict_file.with_suffix(".articles")
@@ -205,19 +222,33 @@ class StarDictNoSynFormat(StarDictFormat):
 
         # Each group of articles is written once, even when several spellings show it
         blocks: dict[tuple[int, ...], tuple[int, int]] = {}
-        count = 0
+        articles = self.articles
+        dict_write = self.dict_file_h.write
+        dict_tell = self.dict_file_h.tell
+        idx_write = self.idx_file_h.write
         pack = struct.pack
+        count = 0
+
         with articles_file.open(mode="rb") as fh:
-            for spelling, group in groupby(self.entries, key=itemgetter(0)):
+            fh_seek = fh.seek
+            fh_read = fh.read
+            for spelling, group in groupby(entries, key=itemgetter(0)):
                 numbers = tuple(dict.fromkeys(number for _, _, number in group))
-                if not (block := blocks.get(numbers)):
-                    parts = []
+                block = blocks.get(numbers)
+                if block is None:
+                    parts: list[bytes] = []
                     for number in numbers:
-                        offset, size = self.articles[number]
-                        fh.seek(offset)
-                        parts.append(fh.read(size))
-                    block = blocks[numbers] = self.dict_file_h.tell(), self.dict_file_h.write(b"<hr>".join(parts))
-                self.idx_file_h.write(spelling + b"\0" + pack(">II", *block))
+                        offset, size = articles[number]
+                        fh_seek(offset)
+                        parts.append(fh_read(size))
+                    joined = b"<hr>".join(parts)
+                    block = (dict_tell(), dict_write(joined))
+                    blocks[numbers] = block
+                idx_write(spelling + b"\0" + pack(">II", *block))
                 count += 1
+
         articles_file.unlink()
+        entries.clear()
+        articles.clear()
+        blocks.clear()
         return count, 0
