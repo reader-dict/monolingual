@@ -115,7 +115,7 @@ class Context:
         return self._expand(wikitext, locale, skip_cache=skip_cache)
 
     def _timed_expand(self, wikitext: str, locale: str, *, skip_cache: bool = False) -> str:
-        cached = not skip_cache and bool(self._cache.get(wikitext))
+        cached = not skip_cache and wikitext in self._cache
         start = perf_counter()
         try:
             return self._expand(wikitext, locale, skip_cache=skip_cache)
@@ -129,11 +129,13 @@ class Context:
     def _expand(self, wikitext: str, locale: str, *, skip_cache: bool = False) -> str:
         if wikitext.startswith("{{rev-flexion"):
             return ""
-        elif skip_cache or self._uses_current_word(wikitext):
-            expanded = clean_html_output(self.ctx.expand(wikitext, quiet=True), locale)
-        elif not (expanded := self._cache.get(wikitext, "")):
-            expanded = clean_html_output(self.ctx.expand(wikitext, quiet=True), locale)
-            self._cache[wikitext] = expanded
+        if skip_cache or self._uses_current_word(wikitext):
+            return clean_html_output(self.ctx.expand(wikitext, quiet=True), locale)
+        # Empty expansions are cached too
+        if (cached := self._cache.get(wikitext)) is not None:
+            return cached
+        expanded = clean_html_output(self.ctx.expand(wikitext, quiet=True), locale)
+        self._cache[wikitext] = expanded
         return expanded
 
     def set_cache_exclusions(self) -> None:
