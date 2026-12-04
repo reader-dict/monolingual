@@ -133,13 +133,6 @@ class StarDictFormat(BaseFormat):
         self.dict_file = dictzip(self.dict_file)
 
         # https://github.com/huzheng001/stardict-3/blob/master/dict/doc/StarDictFileFormat
-        description = "<br>".join(
-            [
-                "Clean, optimized dictionary generated from Wiktionary data.",
-                f"Contains {words_count + variants_count:,} entries with{'' if self.include_etymology else 'out'} etymologies.<br>",
-                self.description,
-            ]
-        )
         ifo_data = {
             "version": "3.0.0",
             "bookname": self.title(),
@@ -147,7 +140,7 @@ class StarDictFormat(BaseFormat):
             "idxfilesize": str(idx_file_size),
             "author": constants.PROJECT,
             "website": self.website,
-            "description": description,
+            "description": self.description_full("<br>", count=words_count + variants_count),
             "date": f"{self.snapshot[:4]}-{self.snapshot[4:6]}-{self.snapshot[6:8]}",
             "sametypesequence": "h",
         }

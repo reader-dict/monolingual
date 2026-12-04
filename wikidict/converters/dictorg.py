@@ -79,15 +79,9 @@ class DictOrgFormat(BaseFormat):
         self._add_meta_entry(INFO_HEADWORD, longinfo)
 
     def write_metadata(self) -> None:
-        description = (
-            "Clean, optimized dictionary generated from Wiktionary data.\n"
-            f"Contains {self.words_count + self.variants_count:,} entries "
-            f"with{'' if self.include_etymology else 'out'} etymologies.\n\n"
-            f"{self.description}"
-        )
         self.set_short_name(self.title())
         self.set_url(self.website)
-        self.set_long_info(description)
+        self.set_long_info(self.description_full("\n"))
 
     def render_word(self, template: Template, **kwargs: Any) -> str:
         rendered = super().render_word(template, **kwargs).strip().encode("utf-8") + b"\n"
