@@ -2,13 +2,14 @@
 
 from __future__ import annotations
 
-import json
 import logging
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from datetime import timedelta
 from pathlib import Path
 from time import monotonic
+
+import msgspec
 
 from wikidict import render, utils
 from wikidict.converters import BaseFormat
@@ -54,12 +55,15 @@ def run_formatter(
     formatter.process()
 
 
+_decoder = msgspec.json.Decoder(dict[str, Word])
+
+
 def load(file: Path) -> Words:
     """Load the big JSON file containing all words and their details."""
     log.info("Loading %s ...", file)
-    with file.open(encoding="utf-8") as fh:
-        words: Words = {key: Word(**values) for key, values in json.load(fh).items()}
-    log.info("Loaded %s words from %s", f"{len(words):,}", file)
+    start = monotonic()
+    words: Words = _decoder.decode(file.read_bytes())
+    log.info("Loaded %s words from %s in %s", f"{len(words):,}", file, timedelta(seconds=monotonic() - start))
     return words
 
 
