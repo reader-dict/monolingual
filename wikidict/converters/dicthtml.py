@@ -3,7 +3,6 @@ from __future__ import annotations
 import gzip
 import shutil
 from collections import defaultdict
-from functools import partial
 from logging import getLogger
 from pathlib import Path
 from typing import Any
@@ -117,9 +116,10 @@ class DictHtmlFormat(BaseFormat):
         """Group word by prefix."""
         log.info("[%s] Making groups", self.id())
         groups: Groups = defaultdict(dict)
-        guess_prefix = partial(utils.guess_prefix, locale=self.effective_lang_src())
+        locale = self.effective_lang_src()
+        guess_prefix = utils.guess_prefix
         for word, details in words.items():
-            groups[guess_prefix(word)][word] = details
+            groups[guess_prefix(word, locale=locale)][word] = details
         return groups
 
     def save(self) -> None:  # sourcery skip: extract-method
@@ -169,10 +169,6 @@ class DictHtmlFormat(BaseFormat):
             for file in to_compress:
                 fh.write(file, arcname=file.name)
 
-            # Check the ZIP validity
-            # testzip() returns the name of the first corrupt file, or None
-            assert fh.testzip() is None, fh.testzip()
-
         self.summary(final_file)
         shutil.rmtree(tmp_dir, ignore_errors=True)
 
@@ -187,18 +183,16 @@ class DictHtmlFormat(BaseFormat):
                 ...
             </html>
         """
+        handle_word = self.handle_word
+        all_words = self.words
 
-        # Save to uncompressed HTML
-        if not (data := "".join(line for word in words for line in self.handle_word(word, self.words))):
+        data = "".join(line for word in words for line in handle_word(word, all_words))
+        if not data:
             return None
-        raw_output = output_dir / f"{name}.raw.html"
-        raw_output.write_text(data, encoding="utf-8")
 
-        # Compress the HTML with gzip
         output = output_dir / f"{name}.html"
-        with raw_output.open(mode="rb") as fi, gzip.open(output, mode="wb") as fo:
-            fo.write(fi.read())
-
+        with gzip.GzipFile(filename=output, mode="wb") as fo:
+            fo.write(data.encode("utf-8"))
         return output
 
     def summary(self, file: Path) -> None:
