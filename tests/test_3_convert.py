@@ -17,6 +17,7 @@ from marisa_trie import Trie
 
 from wikidict import constants, convert, utils
 from wikidict.constants import ASSET_CHECKSUM_ALGO
+from wikidict.converters import dictorg
 from wikidict.stubs import Variants, Word, Words
 
 WORDS = {
@@ -168,6 +169,49 @@ def check_dicthtml(file: Path) -> None:
                 continue
             content = gzip.decompress(fh.read(fname))
             assert content.decode("utf-8")
+
+
+def check_dictorg(file: Path) -> None:
+
+    def b64_decode(encoded: str) -> int:
+        value = 0
+        for char in encoded:
+            value = (value << 6) + dictorg.B64_LIST.index(char)
+        return value
+
+    with ZipFile(file) as fh:
+        assert sorted(fh.namelist()) == [
+            "reader.dict-fr.dict.dz",
+            "reader.dict-fr.index",
+        ]
+
+        # testfile returns the name of the first corrupt file, or None
+        errors = fh.testzip()
+        assert errors is None
+
+        data = gzip.decompress(fh.read("reader.dict-fr.dict.dz"))
+        index = fh.read("reader.dict-fr.index").decode(encoding="utf-8").splitlines()
+
+    headwords = []
+    for line in index:
+        parts = line.split("\t")
+        assert len(parts) == 3
+        headword, b64_offset, b64_size = parts
+        offset = b64_decode(b64_offset)
+        size = b64_decode(b64_size)
+
+        assert offset >= 0
+        assert size > 0
+        assert offset + size <= len(data)
+
+        chunk = data[offset : offset + size].decode("utf-8")
+        assert chunk.endswith("\n")
+        headwords.append(headword)
+
+    assert headwords == sorted(headwords, key=dictorg.sort_df_key)
+    assert "00-database-short" in headwords
+    assert "00-database-url" in headwords
+    assert "00-database-info" in headwords
 
 
 def check_mobi(file: Path, tmp_dir: Path) -> None:
@@ -361,6 +405,7 @@ def test_simple(tmp_path: Path) -> None:
     assert count == 24
 
     check_dicthtml(output_dir / "dicthtml-fr-fr.zip")
+    check_dictorg(output_dir / "dictorg-fr-fr.zip")
     check_stardict(output_dir / "dict-fr-fr.zip", tmp_path)
     check_stardict_nosyn(output_dir / "dict-fr-fr-nosyn.zip", output_dir / "dict-fr-fr.zip", tmp_path)
     check_mobi(output_dir / "dict-fr-fr.mobi.zip", tmp_path)
