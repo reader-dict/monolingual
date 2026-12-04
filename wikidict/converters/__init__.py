@@ -75,6 +75,18 @@ class BaseFormat:
     def description(self) -> str:
         return f"© {constants.PROJECT} 2020–{datetime.now(tz=UTC).year}"
 
+    def description_full(self, line_break: str, *, count: int = 0) -> str:
+        if count == 0:
+            count = self.words_count + self.variants_count
+
+        return line_break.join(
+            [
+                "Clean, optimized dictionary generated from Wiktionary data.",
+                f"Contains {count:,} entries with{'' if self.include_etymology else 'out'} etymologies.{line_break}",
+                self.description,
+            ]
+        )
+
     def id(self) -> str:
         return f"{type(self).__name__} {self.effective_lang_src().upper()}-{self.effective_lang_dst().upper()} {'' if self.include_etymology else 'no'}etym"
 

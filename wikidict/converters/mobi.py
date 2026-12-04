@@ -176,13 +176,6 @@ class MobiFormat(BaseFormat):
             f'<item id="cover-image" href="{constants.COVER_FILE.name}" media-type="image/png" properties="cover-image"/>'
         )
 
-        description = "\n".join(
-            [
-                "Clean, optimized dictionary generated from Wiktionary data.",
-                f"Contains {self.words_count + self.variants_count:,} entries with{'' if self.include_etymology else 'out'} etymologies.\n",
-                self.description,
-            ]
-        )
         opf_content = OPF_TEMPLATE.format(
             title=self.title(),
             source_lang=self.effective_lang_src(),
@@ -190,7 +183,7 @@ class MobiFormat(BaseFormat):
             identifier=self.uuid,
             manifest="\n".join(self.manifest_items),
             spine="\n".join(self.spine_items),
-            description=description,
+            description=self.description_full("\n"),
             creator=constants.PROJECT,
             copyright=self.description,
         )
