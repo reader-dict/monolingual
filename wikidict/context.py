@@ -189,16 +189,16 @@ class Context:
             self.ctx.db_conn.execute("PRAGMA journal_mode = WAL;")
         self.ctx.close_db_conn()
 
-    def expand(self, wikitext: str, locale: str, *, skip_cache: bool = False) -> str:
+    def expand(self, wikitext: str, locale: str) -> str:
         if DEBUG_TEMPLATES_PERF:
-            return self._timed_expand(wikitext, locale, skip_cache=skip_cache)
-        return self._expand(wikitext, locale, skip_cache=skip_cache)
+            return self._timed_expand(wikitext, locale)
+        return self._expand(wikitext, locale)
 
-    def _timed_expand(self, wikitext: str, locale: str, *, skip_cache: bool = False) -> str:
-        cached = not skip_cache and wikitext in self._cache
+    def _timed_expand(self, wikitext: str, locale: str) -> str:
+        cached = wikitext in self._cache
         start = perf_counter()
         try:
-            return self._expand(wikitext, locale, skip_cache=skip_cache)
+            return self._expand(wikitext, locale)
         finally:
             elapsed = perf_counter() - start
             stats = _templates_perf.setdefault(template_name(wikitext), [0, 0, 0.0])
@@ -206,11 +206,9 @@ class Context:
             stats[1] += cached
             stats[2] += elapsed
 
-    def _expand(self, wikitext: str, locale: str, *, skip_cache: bool = False) -> str:
+    def _expand(self, wikitext: str, locale: str) -> str:
         if wikitext.startswith("{{rev-flexion"):
             return ""
-        if skip_cache:
-            return clean_html_output(self.ctx.expand(wikitext, quiet=True), locale)
         # Empty expansions are cached too
         if (cached := self._cache.get(wikitext)) is not None:
             return cached
@@ -417,9 +415,9 @@ def new_word(word: str) -> None:
     get_ctx().new_word(word)
 
 
-def expand(wikitext: str, locale: str, *, skip_cache: bool = False) -> str:
+def expand(wikitext: str, locale: str) -> str:
     ctx = get_ctx()
-    return ctx.expand(wikitext, locale, skip_cache=skip_cache)
+    return ctx.expand(wikitext, locale)
 
 
 def template_name(wikitext: str) -> str:
