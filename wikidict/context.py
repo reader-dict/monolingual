@@ -5,17 +5,22 @@ import logging
 import os
 import re
 from collections import defaultdict
-from collections.abc import Generator
-from functools import cached_property, lru_cache
+from collections.abc import Callable, Generator
+from functools import cached_property, lru_cache, wraps
 from pathlib import Path
 from threading import Lock
 from time import perf_counter
+from typing import Any, cast
 
 import wikitextprocessor
+import wikitextprocessor.luaexec
+import wikitextprocessor.wikidata
 from rich.cells import cell_len
+from wikitextprocessor.common import MAGIC_RE_PATTERN
 from wikitextprocessor.dumpparser import add_default_templates
 from wikitextprocessor.interwiki import init_interwiki_map
 from wikitextprocessor.luaexec import initialize_lua
+from wikitextprocessor.parserfns import PARSER_FUNCTIONS
 
 from . import constants, lang, parse, utils
 from .namespaces import namespaces
@@ -50,6 +55,86 @@ WORDS_BATCH_SIZE = 10_000
 
 # A template or a module: (namespace ID, name without the namespace)
 type Page = tuple[int, str]
+
+# Nested templates expansions are cached by (name, arguments), up to that many entries per process
+NESTED_CACHE_MAX_ENTRIES = 200_000
+
+# Parser functions & magic words reading the current page title, with their max number of arguments to do so.
+# The NAMESPACE family is not tracked: rendered words are all in the main namespace, so it is constant.
+TITLE_PARSER_FUNCTIONS = {
+    "BASEPAGENAME": 0,
+    "FULLPAGENAME": 0,
+    "FULLPAGENAMEE": 0,
+    "PAGENAME": 0,
+    "PAGENAMEE": 0,
+    "ROOTPAGENAME": 0,
+    "ROOTPAGENAMEE": 0,
+    "SUBPAGENAME": 0,
+    "TALKPAGENAME": 0,
+    "localurl": 0,
+    "#rel2abs": 1,
+}
+
+# Incremented every time wikitextprocessor reads the current page title, see `_track_title_reads()`
+_title_reads = 0
+
+
+def _title_read() -> None:
+    global _title_reads
+    _title_reads += 1
+
+
+def _track_title_reads() -> None:
+    """Count every read of the current page title by wikitextprocessor, at any depth.
+
+    An expansion that did not read it cannot depend on the current word, whatever the templates & modules
+    it went through, even the ones called dynamically (`{{ {{{1}}} }}`, `frame:expandTemplate{title = name}`,
+    `require(name)`), that the static analysis of `set_cache_exclusions()` cannot follow.
+
+    It must run before the Lua runtime is initialized, as it binds those Python functions once.
+    """
+    if getattr(_track_title_reads, "done", False):
+        return
+
+    def parser_function(name: str, max_args: int) -> Callable[..., str]:
+        func = cast(Callable[..., str], PARSER_FUNCTIONS[name])
+
+        @wraps(func)
+        def wrapper(ctx: wikitextprocessor.Wtp, fn_name: str, args: list[str], expander: Callable[[str], str]) -> str:
+            if len(args) <= max_args:
+                _title_read()
+            return func(ctx, fn_name, args, expander)
+
+        return wrapper
+
+    for name, max_args in TITLE_PARSER_FUNCTIONS.items():
+        PARSER_FUNCTIONS[name] = parser_function(name, max_args)
+
+    # Lua: `mw.title.getCurrentTitle()`, and Wikibase functions about the current page
+    get_current_title = wikitextprocessor.luaexec.get_current_title
+    get_entity_id = wikitextprocessor.luaexec.mw_wikibase_getEntityIdForCurrentPage
+    get_entity = wikitextprocessor.wikidata.mw_wikibase_getEntity
+
+    def lua_get_current_title(wtp: wikitextprocessor.Wtp) -> str:
+        _title_read()
+        return get_current_title(wtp)
+
+    def lua_get_entity_id(wtp: wikitextprocessor.Wtp) -> str | None:
+        _title_read()
+        return get_entity_id(wtp)
+
+    def lua_get_entity(wtp: wikitextprocessor.Wtp, item_id: str | None) -> Any:
+        if item_id is None:
+            _title_read()
+        return get_entity(wtp, item_id)
+
+    wikitextprocessor.luaexec.get_current_title = lua_get_current_title
+    wikitextprocessor.luaexec.mw_wikibase_getEntityIdForCurrentPage = lua_get_entity_id
+    wikitextprocessor.wikidata.mw_wikibase_getEntity = lua_get_entity
+    _track_title_reads.done = True  # type: ignore[attr-defined]
+
+
+_track_title_reads()
 
 
 class Context:
@@ -97,6 +182,10 @@ class Context:
         if db_already_setup:
             self._cache: dict[str, str] = {}
             self._cache_exclusions = self._get_cache_exclusions()
+            self._nested_cache: dict[tuple[str, tuple[tuple[str | int, str], ...]], str] = {}
+            # Template call → (title reads, errors) when its expansion started
+            self._nested_starts: dict[tuple[str, tuple[tuple[str | int, str], ...]], tuple[int, int]] = {}
+            self.nested_cache_hits = 0
         else:
             init_interwiki_map(self.ctx)
             add_default_templates(self.ctx)
@@ -129,14 +218,57 @@ class Context:
     def _expand(self, wikitext: str, locale: str, *, skip_cache: bool = False) -> str:
         if wikitext.startswith("{{rev-flexion"):
             return ""
-        if skip_cache or self._uses_current_word(wikitext):
+        if skip_cache:
             return clean_html_output(self.ctx.expand(wikitext, quiet=True), locale)
+        if self._uses_current_word(wikitext):
+            return clean_html_output(self._expand_with_nested_cache(wikitext), locale)
         # Empty expansions are cached too
         if (cached := self._cache.get(wikitext)) is not None:
             return cached
-        expanded = clean_html_output(self.ctx.expand(wikitext, quiet=True), locale)
-        self._cache[wikitext] = expanded
+        title_reads = _title_reads
+        expanded = clean_html_output(self._expand_with_nested_cache(wikitext), locale)
+        # Even when templates & modules are not excluded, never cache an expansion that read the current word
+        if _title_reads == title_reads:
+            self._cache[wikitext] = expanded
         return expanded
+
+    def _expand_with_nested_cache(self, wikitext: str) -> str:
+        """Expand, reusing the expansions of nested templates already called with the same arguments.
+
+        A nested expansion is cached only when it did not read the current page title (see `_track_title_reads()`),
+        did not raise errors, and does not contain magic cookies (they are only valid for the current page).
+        """
+        return self.ctx.expand(
+            wikitext,
+            quiet=True,
+            template_fn=self._nested_cache_get,
+            post_template_fn=self._nested_cache_set,
+        )
+
+    def _errors_count(self) -> int:
+        return len(self.ctx.errors) + len(self.ctx.wiki_notices)
+
+    def _nested_cache_get(self, name: str, args: dict[str | int, str]) -> str | None:
+        key = (name, tuple(sorted(args.items(), key=lambda kv: str(kv[0]))))
+        if (cached := self._nested_cache.get(key)) is not None:
+            self.nested_cache_hits += 1
+            return cached
+        # Empty expansions do not call `_nested_cache_set()`, so their entries are never removed
+        if len(self._nested_starts) >= NESTED_CACHE_MAX_ENTRIES:
+            self._nested_starts.clear()
+        self._nested_starts[key] = (_title_reads, self._errors_count())
+        return None
+
+    def _nested_cache_set(self, name: str, args: dict[str | int, str], expanded: str) -> None:
+        key = (name, tuple(sorted(args.items(), key=lambda kv: str(kv[0]))))
+        if (
+            self._nested_starts.pop(key, None) == (_title_reads, self._errors_count())
+            and not MAGIC_RE_PATTERN.search(expanded)
+            and 'class="error"' not in expanded
+        ):
+            if len(self._nested_cache) >= NESTED_CACHE_MAX_ENTRIES:
+                self._nested_cache.clear()
+            self._nested_cache[key] = expanded
 
     def set_cache_exclusions(self) -> None:
         """Update the database to set the cacheable state of templates & modules.
