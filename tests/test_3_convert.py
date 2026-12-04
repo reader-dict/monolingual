@@ -162,6 +162,13 @@ def check_dicthtml(file: Path) -> None:
         trie.map(fh.read("prefix_exceptions"))
         assert sorted(trie.keys()) == expected_prefix_exceptions
 
+        # Check gzip-compressed files
+        for fname in fh.namelist():
+            if not fname.endswith(".html"):
+                continue
+            content = gzip.decompress(fh.read(fname))
+            assert content.decode("utf-8")
+
 
 def check_mobi(file: Path, tmp_dir: Path) -> None:
     mobi_file = "reader.dict-fr.mobi"
