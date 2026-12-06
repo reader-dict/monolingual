@@ -52,7 +52,9 @@ log = logging.getLogger(__name__)
 # Number of words inserted at once while building the database
 WORDS_BATCH_SIZE = 10_000
 
-# Nested templates expansions are cached by (name, arguments), up to that many entries per process
+# Nested templates expansions are cached by (name, arguments), up to that many characters per process
+NESTED_CACHE_MAX_CHARS = 20_000_000
+# Nested template calls being expanded are tracked, up to that many entries per process
 NESTED_CACHE_MAX_ENTRIES = 200_000
 
 # Parser functions & magic words reading the current page title, with their max number of arguments to do so.
@@ -174,6 +176,7 @@ class Context:
         if db_already_setup:
             self._cache: dict[str, str] = {}
             self._nested_cache: dict[tuple[str, tuple[tuple[str | int, str], ...]], str] = {}
+            self._nested_cache_chars = 0
             # Template call → (title reads, errors) when its expansion started
             self._nested_starts: dict[tuple[str, tuple[tuple[str | int, str], ...]], tuple[int, int]] = {}
             self.nested_cache_hits = 0
@@ -254,9 +257,12 @@ class Context:
             and not MAGIC_RE_PATTERN.search(expanded)
             and 'class="error"' not in expanded
         ):
-            if len(self._nested_cache) >= NESTED_CACHE_MAX_ENTRIES:
+            size = len(name) + sum(len(value) for value in args.values()) + len(expanded)
+            if self._nested_cache_chars + size > NESTED_CACHE_MAX_CHARS:
                 self._nested_cache.clear()
+                self._nested_cache_chars = 0
             self._nested_cache[key] = expanded
+            self._nested_cache_chars += size
 
     def translate_requires(self, current_value: str, new_value: str) -> None:
         """Translate Lua inline module imports.
@@ -294,14 +300,26 @@ class Context:
         self.ctx.db_conn.commit()
 
     def fetch_words(self) -> Generator[tuple[str, str]]:
-        self.flush_words()
-        query = "SELECT title, body FROM pages WHERE namespace_id = 0 AND redirect_to IS NULL"
-        yield from self.ctx.db_conn.execute(query)
+        yield from self._scan("SELECT title, body FROM pages WHERE namespace_id = 0 AND redirect_to IS NULL")
 
     def fetch_redirections(self) -> Generator[tuple[str, str]]:
+        yield from self._scan("SELECT title, redirect_to FROM pages WHERE namespace_id = 0 AND redirect_to IS NOT NULL")
+
+    def _scan(self, query: str) -> Generator[tuple[str, str]]:
+        """Yield the rows of a query reading the whole words table.
+
+        Every page is read once, so the page cache is shrunk to SQLite's default meanwhile: with the big one set
+        for template lookups, the whole table would stay in memory (gigabytes), and closing the connection does
+        not give that memory back to the system.
+        """
         self.flush_words()
-        query = "SELECT title, redirect_to FROM pages WHERE namespace_id = 0 AND redirect_to IS NOT NULL"
-        yield from self.ctx.db_conn.execute(query)
+        execute = self.ctx.db_conn.execute
+        cache_size = execute("PRAGMA cache_size;").fetchone()[0]
+        execute("PRAGMA cache_size = -2000;")
+        try:
+            yield from execute(query)
+        finally:
+            execute(f"PRAGMA cache_size = {cache_size};")
 
     def get_and_clean_errors(self) -> list[str]:
         everything = self.ctx.to_return()
