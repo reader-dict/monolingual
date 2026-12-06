@@ -52,7 +52,9 @@ log = logging.getLogger(__name__)
 # Number of words inserted at once while building the database
 WORDS_BATCH_SIZE = 10_000
 
-# Nested templates expansions are cached by (name, arguments), up to that many entries per process
+# Nested templates expansions are cached by (name, arguments), up to that many characters per process
+NESTED_CACHE_MAX_CHARS = 20_000_000
+# Nested template calls being expanded are tracked, up to that many entries per process
 NESTED_CACHE_MAX_ENTRIES = 200_000
 
 # Parser functions & magic words reading the current page title, with their max number of arguments to do so.
@@ -174,6 +176,7 @@ class Context:
         if db_already_setup:
             self._cache: dict[str, str] = {}
             self._nested_cache: dict[tuple[str, tuple[tuple[str | int, str], ...]], str] = {}
+            self._nested_cache_chars = 0
             # Template call → (title reads, errors) when its expansion started
             self._nested_starts: dict[tuple[str, tuple[tuple[str | int, str], ...]], tuple[int, int]] = {}
             self.nested_cache_hits = 0
@@ -254,9 +257,12 @@ class Context:
             and not MAGIC_RE_PATTERN.search(expanded)
             and 'class="error"' not in expanded
         ):
-            if len(self._nested_cache) >= NESTED_CACHE_MAX_ENTRIES:
+            size = len(name) + sum(len(value) for value in args.values()) + len(expanded)
+            if self._nested_cache_chars + size > NESTED_CACHE_MAX_CHARS:
                 self._nested_cache.clear()
+                self._nested_cache_chars = 0
             self._nested_cache[key] = expanded
+            self._nested_cache_chars += size
 
     def translate_requires(self, current_value: str, new_value: str) -> None:
         """Translate Lua inline module imports.
