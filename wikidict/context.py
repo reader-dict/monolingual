@@ -294,14 +294,26 @@ class Context:
         self.ctx.db_conn.commit()
 
     def fetch_words(self) -> Generator[tuple[str, str]]:
-        self.flush_words()
-        query = "SELECT title, body FROM pages WHERE namespace_id = 0 AND redirect_to IS NULL"
-        yield from self.ctx.db_conn.execute(query)
+        yield from self._scan("SELECT title, body FROM pages WHERE namespace_id = 0 AND redirect_to IS NULL")
 
     def fetch_redirections(self) -> Generator[tuple[str, str]]:
+        yield from self._scan("SELECT title, redirect_to FROM pages WHERE namespace_id = 0 AND redirect_to IS NOT NULL")
+
+    def _scan(self, query: str) -> Generator[tuple[str, str]]:
+        """Yield the rows of a query reading the whole words table.
+
+        Every page is read once, so the page cache is shrunk to SQLite's default meanwhile: with the big one set
+        for template lookups, the whole table would stay in memory (gigabytes), and closing the connection does
+        not give that memory back to the system.
+        """
         self.flush_words()
-        query = "SELECT title, redirect_to FROM pages WHERE namespace_id = 0 AND redirect_to IS NOT NULL"
-        yield from self.ctx.db_conn.execute(query)
+        execute = self.ctx.db_conn.execute
+        cache_size = execute("PRAGMA cache_size;").fetchone()[0]
+        execute("PRAGMA cache_size = -2000;")
+        try:
+            yield from execute(query)
+        finally:
+            execute(f"PRAGMA cache_size = {cache_size};")
 
     def get_and_clean_errors(self) -> list[str]:
         everything = self.ctx.to_return()
