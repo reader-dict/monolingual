@@ -1015,6 +1015,9 @@ def render(
             description=f"[magenta][{lang_src.upper()}-{lang_dst.upper()}] Rendered words [green]✓[/green]",
         )
 
+        # Reset the file logger (workaround for logs being erased at this point for whatever reason)
+        utils.setup_logging(lang_src, lang_dst)
+
         utils.check_for_templates_status(templates_status)
 
         # Reverse variants are handled as rendered, before redirections are added to `reverse_variants`
