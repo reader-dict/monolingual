@@ -23,8 +23,9 @@ def test_formula_to_svg() -> None:
 
 
 def test_convert_chem_error(caplog: pytest.LogCaptureFixture) -> None:
-    assert utils.convert_chem("bad formula", "word") == "bad formula"
-    assert caplog.records[0].getMessage() == "<chem> ERROR with 'bad formula' in [word]"
+    # Words separated by spaces are a valid formula (`\mathrm{bad} \mathrm{formula}`), but `@` is not supported
+    assert utils.convert_chem("bad @ formula", "word") == "bad @ formula"
+    assert caplog.records[0].getMessage() == "<chem> ERROR with 'bad @ formula' in [word]"
 
 
 def test_convert_math_error(caplog: pytest.LogCaptureFixture) -> None:

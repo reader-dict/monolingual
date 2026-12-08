@@ -16,7 +16,7 @@
 |caption2=Mars's planetary symbol {{angbr|[[♂]]}}
 }}
 
-From {{inh-lite|en|enm|Mars}}, from {{der-lite|en|la|Mars|Mārs|god of war}}, from older Latin (older than 75 {{BC}}) {{m-lite|la|Mavors|Māvors}}.
+From {{inh|en|enm|Mars}}, from {{der|en|la|Mārs||god of war}}, from {{der|en|itc-ola|Mavors|Māvors}}.
 
 ====Proper noun====
 {{en-proper noun|+|plqual=rare}}
