@@ -1,50 +1,100 @@
 import re
 from collections import defaultdict
+from collections.abc import Iterator
+from logging import getLogger
 
 from ... import context, utils
 
-RE_CLEANUP = re.compile(r"""(?m)^\| style=["'][^"']++["']\s*+""")
-RE_LOOP = re.compile(r"(?m)\|.+Template loop detected:.+\]\](.*)")
-RE_FIND_FORMS1 = re.compile(r"\[\[([^#\]]++)\]\]")  # `[[foo]]` or `[[föo|foo]]`
-RE_FIND_FORMS2 = re.compile(r"(?m)^\|[ ]*+([^\n]++)")
-RE_FIND_FORMS3 = re.compile(r"\[\[[^#]++[^|]++\|([^\]]++)\]\]")  # `[[foö#Türkçe|foo]]``
+log = getLogger(__name__)
+
+# The tables, as a wikitable (`{| … |}`) or as HTML (`<table> … </table>`)
+RE_TABLES = re.compile(r"(?ms)<table\b.*?</table>|^\{\|.*?^\|\}")
+RE_LINK = re.compile(r"\[\[([^\[\]]++)\]\]")
+# What separates the cells of a line, whatever the markup: HTML tags, and the `|` of the wikitables.
+# The separators are kept, to know when an HTML header starts and ends.
+RE_SPLIT_CELLS = re.compile(r"(<[^<>]*+>|\|)")
+RE_TAG_NAME = re.compile(r"<(/?[a-zA-Z]++)")
+RE_PLACEHOLDER = re.compile(r"\x00(\d++)\x00")
+# `<strong class="error">Template loop detected: [[:Template:SAYFAADI]]</strong>es` → `[[WORDes]]`
+RE_LOOP = re.compile(
+    r"""(?:<strong class="error">)?Template loop detected: \[\[[^\[\]]*+\]\](?:</strong>)?([^<>|\n]*+)"""
+)
+
+
+def link_to_forms(link: str) -> list[str]:
+    """
+    >>> link_to_forms("giydim")
+    ['giydim']
+    >>> link_to_forms("föo|foo")
+    ['föo', 'foo']
+    >>> link_to_forms("foö#Türkçe|foo")
+    ['foo']
+    >>> link_to_forms("foö#Türkçe")
+    []
+    """
+    if "#" in link:
+        return [utils.cleanup_rev_variant(link.split("|", 1)[1])] if "|" in link else []
+    return [utils.cleanup_rev_variant(part) for part in link.split("|")]
+
+
+def data_cells(table: str) -> Iterator[str]:
+    """
+    Yield the content of the data cells of a table, whatever its markup.
+    The headers (`<th>` cells, and wikitable lines starting with `!`) and the wikitable markup are skipped.
+    The cell attributes are yielded too: they are never a link.
+
+    >>> list(data_cells('<table><tr><th>Yalın</th><td style="x">a</td><td>b<br>c</td></tr></table>'))
+    ['a', 'b', 'c']
+    >>> list(data_cells('{| class="x"\\n|+ Başlık\\n|-\\n! style="x" | Yalın\\n| style="x" | a || b\\n|}'))
+    ['style="x"', 'a', 'b']
+    """
+    in_html_header = False
+    for line in table.splitlines():
+        if line.lstrip().startswith(("{|", "|-", "|}", "|+", "!")):
+            continue
+        for part in RE_SPLIT_CELLS.split(line):
+            if tag := RE_TAG_NAME.match(part):
+                if (name := tag[1].lower()) == "th":
+                    in_html_header = True
+                elif name in {"/th", "td"}:
+                    in_html_header = False
+            elif part != "|" and (cell := part.strip()) and not in_html_header:
+                yield cell
 
 
 def table_to_forms(word: str, wikitext: str) -> list[str]:
-    lines = RE_CLEANUP.sub("", wikitext)
+    """
+    Find the forms in the inflection tables: the links alone in their cell.
 
-    if "Template loop detected" in lines:
-        # `| (...) Template loop detected: [[&#x3a;Template&#x3a;SAYFAADI#Türkçe|:Template:SAYFAADI]]es` → `| [[WORDes]]`
-        lines = RE_LOOP.sub(rf"| [[{word}\1]]", lines)
+    The layout of the tables changes often, so this does not depend on it: wikitable or HTML, styles, headers.
+    The links in a text (like notes and explanations) are not forms.
 
-    lines = "\n".join(
-        line
-        for raw_line in lines.splitlines()
-        if (line := raw_line.strip())
-        and (
-            line[0] == "|"
-            and not line.startswith(("|-", "|+", "| —", "| '''", "|}"))
-            and "rowspan" not in line
-            and "colspan" not in line
-        )
-    )
-    lines = lines.replace("]]<br>[[", "]]\n| [[")
-
+    >>> table_to_forms("giymek", '<table><tr><th>1. kişi<br />ben / biz</th><td style="x">[[giydim]]</td><td>[[giydik]]<br>[[giydiğimiz]]</td></tr></table>\\n[[ek|Eklerin]] gösteriminde, [[yardımcı ünsüz]]dür.')
+    ['giydik', 'giydim', 'giydiğimiz']
+    >>> table_to_forms("sarman", '{| class="wikitable"\\n|-\\n! Yalın\\n| sarman\\n| [[sarmanlar]]\\n|-\\n! Belirtme\\n| style="x" | [[sarmanı]] || [[sarmanları]]\\n|}')
+    ['sarmanlar', 'sarmanları', 'sarmanı']
+    >>> table_to_forms("ad", '{|\\n| <strong class="error">Template loop detected: [[:Template:SAYFAADI]]</strong>lar\\n|}')
+    ['adlar']
+    >>> table_to_forms("hamsi", "hamsi (''belirtme hâli'' <b>[[hamsiyi#Türkçe|hamsiyi]]</b>)")
+    []
+    """
     forms: set[str] = set()
-    for form in RE_FIND_FORMS1.findall(lines):
-        if "|" in form:
-            forms.update(utils.cleanup_rev_variant(f_) for f_ in form.split("|"))
-        else:
-            forms.add(utils.cleanup_rev_variant(form))
 
-    if not forms:
-        forms.update(utils.cleanup_rev_variant(form) for form in RE_FIND_FORMS2.findall(lines))
+    for table in RE_TABLES.findall(wikitext):
+        if "Template loop detected" in table:
+            table = RE_LOOP.sub(rf"[[{word}\1]]", table)
 
-    if "#" in lines:
-        for form in RE_FIND_FORMS3.findall(lines):
-            forms.add(utils.cleanup_rev_variant(form))
+        # Replace the links by placeholders, so that their `|` is not taken for a cell separator
+        parts = RE_LINK.split(table)
+        links = parts[1::2]
+        protected = "".join(part if idx % 2 == 0 else f"\x00{idx // 2}\x00" for idx, part in enumerate(parts))
+
+        for cell in data_cells(protected):
+            if placeholder := RE_PLACEHOLDER.fullmatch(cell):
+                forms.update(link_to_forms(links[int(placeholder[1])]))
 
     forms.discard(word)
+    forms.discard("")
 
     return sorted(forms)
 
@@ -95,7 +145,10 @@ def render_reverse_variant(tpl: str, parts: list[str], data: defaultdict[str, st
         return parts[0].strip()
 
     table = context.expand(utils.reconstruct_tpl(tpl, parts, data), "tr")
-    return "|".join(table_to_forms(word, table))
+    forms = table_to_forms(word, table)
+    if not forms and RE_TABLES.search(table):
+        log.warning("No forms found in the {{%s}} table of %r: did its layout change?", tpl, word)
+    return "|".join(forms)
 
 
 handlers = {
