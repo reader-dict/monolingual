@@ -20,6 +20,9 @@ from wikidict.constants import ASSET_CHECKSUM_ALGO
 from wikidict.converters import dictorg
 from wikidict.stubs import Variants, Word, Words
 
+# Fake dumps are created: work in a copy of the test fixtures, never in the real `data` folder
+pytestmark = pytest.mark.sandbox
+
 WORDS = {
     "empty": Word(),
     "foo": Word(["pron"], ["etyl"], {"Noun": ["def 1", ["sdef 1"]]}),

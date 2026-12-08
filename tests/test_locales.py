@@ -2,7 +2,6 @@ import json
 from collections import OrderedDict
 from collections.abc import Callable
 from pathlib import Path
-from unittest.mock import patch
 
 import pytest
 
@@ -11,8 +10,7 @@ from wikidict.render import parse_word
 from wikidict.stubs import Definitions
 
 CURRENT_LOCALE = ""
-ROOT = Path(context.__file__).parent.parent
-DATA = ROOT / "tests" / "data"
+DATA = Path(__file__).parent / "data"
 TEST_CASES = sorted(DATA.glob("**/test-cases.json"))
 
 
@@ -37,8 +35,7 @@ def test_parse_word(
     global CURRENT_LOCALE
     if CURRENT_LOCALE != locale:
         CURRENT_LOCALE = locale
-        with patch.dict("os.environ", {"CWD": str(ROOT)}):
-            assert context.reset(locale)
+        assert context.reset(locale)
 
     print(f"{locale = }, {word = }")
     code = page(word, locale)

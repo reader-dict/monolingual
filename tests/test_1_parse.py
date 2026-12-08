@@ -9,6 +9,9 @@ import pytest
 
 from wikidict import context, parse
 
+# Fake dumps are created: work in a copy of the test fixtures, never in the real `data` folder
+pytestmark = pytest.mark.sandbox
+
 
 @pytest.fixture(autouse=True)
 def setup_lua_ctx(craft_data: Callable[[str], bytes]) -> None:

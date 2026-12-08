@@ -9,8 +9,7 @@ from wikidict import context, gen_dict
 
 @pytest.fixture(scope="module", autouse=True)
 def setup_lua_ctx() -> None:
-    with patch.dict("os.environ", {"CWD": str(Path(context.__file__).parent.parent)}):
-        assert context.reset("fr")
+    assert context.reset("fr")
 
 
 @pytest.mark.webtest
