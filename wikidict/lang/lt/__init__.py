@@ -2,8 +2,9 @@
 
 import re
 from collections import defaultdict
+from functools import cache
 
-from ... import lang, utils
+from ... import context, lang, utils
 from . import variant_handlers as variant_handlers_mod
 from .template_adapters import adapters as template_adapters  # noqa: F401
 from .variant_handlers import handlers as variant_handlers  # noqa: F401
@@ -107,6 +108,79 @@ RE_CLEANUPS = [
     (re.compile(r"<br clear=all[ ]*+/?>"), ""),
 ]
 
+# Tables of the forms of a word, ending with "* žr. [[pagr. f.]] [[vyr. g.]] '''BASE FORM'''", that
+# `render_reverse_variant()` turns into "SKIP WORD" when the base form is another page.
+# Template → (prefix of the templates rendering it, default `tipas`, allowed arguments)
+OTHER_FORM_TABLES = {
+    "ltdlv": ("lt-dlv", "įvard", {"tipas", "forma", "dalis", "šakn", "pform", "pformm", "skiem"}),
+    "ltbdv": ("lt-bdv", "neįvard", {"tipas", "forma", "šakn", "pform", "pformm", "ppform", "skiem"}),
+}
+# The templates rendering those tables, and the line they end with
+OTHER_FORM_LEAVES = ("lt-dlv-įvard-f", "lt-bdv-įvard-f", "lt-bdv-neįvard-f", "lt-bdv-įvard-laips-f")
+OTHER_FORM_LINE = "|* žr. [[pagr. f.]] [[vyr. g.]] '''{{{pform}}}'''"
+RE_OTHER_FORM_PFORM = re.compile(r"\[\[([^\[\]{}|#<>]++)\]\]")
+
+
+@cache
+def renders_other_form_line(prefix: str, tipas: str, forma: str) -> bool:
+    """Return True when the `{prefix}-{tipas}-{forma}` template passes `pform` to one of `OTHER_FORM_LEAVES`,
+    which ends with `OTHER_FORM_LINE`.
+
+    The templates are read from the database: if they change, the tables are expanded as usual.
+    """
+    ctx = context.get_ctx().ctx
+    if not (page := ctx.get_page(f"Šablonas:{prefix}-{tipas}-{forma}", 10)) or not page.body:
+        return False
+    body = page.body.lstrip()
+    leaf = next((leaf for leaf in OTHER_FORM_LEAVES if body.startswith(f"{{{{{leaf}\n")), "")
+    if not leaf or "|pform={{#ifeq:{{{pform|}}}||" not in body:
+        return False
+    return bool((page := ctx.get_page(f"Šablonas:{leaf}", 10)) and page.body and OTHER_FORM_LINE in page.body)
+
+
+def is_other_form_table(tpl_code: str, word: str) -> bool:
+    """Return True when the forms table `tpl_code` is known to give "SKIP WORD" for `word`, without expanding it:
+    its base form (`pform`) is another page. Anything unusual returns False, and the table is expanded as usual.
+
+    >>> tpl = "{{ltdlv|tipas=įvard|forma=f-as|šakn=abejotin|pform=[[abejotinas]]|pformm=[[abejotina]]}}"
+
+    The base form is the word itself:
+    >>> is_other_form_table(tpl, "abejotinas")
+    False
+
+    Unknown template, unknown argument, missing `forma` or `pform`, `pform` not a link, nested template:
+    >>> is_other_form_table(tpl.replace("ltdlv", "ltdkt"), "abejotinu")
+    False
+    >>> is_other_form_table(tpl.replace("}}", "|žodis=abejotinu}}"), "abejotinu")
+    False
+    >>> is_other_form_table(tpl.replace("forma=f-as|", ""), "abejotinu")
+    False
+    >>> is_other_form_table(tpl.replace("pform=[[abejotinas]]|", ""), "abejotinu")
+    False
+    >>> is_other_form_table(tpl.replace("[[abejotinas]]", "abejotinas"), "abejotinu")
+    False
+    >>> is_other_form_table(tpl.replace("šakn=abejotin", "šakn={{x}}"), "abejotinu")
+    False
+    """
+    if not tpl_code.startswith("{{") or not tpl_code.endswith("}}") or "{{" in tpl_code[2:] or "<" in tpl_code:
+        return False
+    name, *parts = tpl_code[2:-2].split("|")
+    if (table := OTHER_FORM_TABLES.get(name.strip())) is None:
+        return False
+    prefix, default_tipas, allowed = table
+    args: dict[str, str] = {}
+    for part in parts:
+        key, sep, value = part.partition("=")
+        if not sep or (key := key.strip()) not in allowed or key in args or value.count("[[") != value.count("]]"):
+            return False
+        args[key] = value.strip()
+    if not (forma := args.get("forma")) or not (pform := RE_OTHER_FORM_PFORM.fullmatch(args.get("pform", ""))):
+        return False
+    if pform[1].strip() == word:
+        return False
+    # As in MediaWiki, the default value is used only when the argument is missing
+    return renders_other_form_line(prefix, args.get("tipas", default_tipas), forma)
+
 
 def adjust_wikicode(
     code: str,
@@ -206,6 +280,9 @@ def adjust_wikicode(
 
                     if "{{{" in tpl_code:
                         forms = variant_handlers_mod.render_reverse_variant(tpl_code, [], defaultdict(str), word)
+                    elif is_other_form_table(tpl_code, word):
+                        # A form of another word: same result as expanding the table, much faster
+                        forms = "SKIP WORD"
                     else:
                         tpl_name = (
                             tpl_code[2 : max(0, tpl_code.find("|")) or tpl_code.find("}")].strip().strip("\u200e")
