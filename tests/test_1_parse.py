@@ -1,3 +1,4 @@
+import bz2
 import os
 import re
 from collections.abc import Callable
@@ -18,9 +19,10 @@ def setup_lua_ctx(craft_data: Callable[[str], bytes]) -> None:
         print(f"Deleting {file}")
         file.unlink()
 
-    # Ensure there is data to process.
+    # Ensure there is data to process: the dump, and its decompressed XML as `--download` leaves it.
     compressed = craft_data("fr")
     (output_dir / "pages-20201217.xml.bz2").write_bytes(compressed)
+    (output_dir / "pages-20201217.xml").write_bytes(bz2.decompress(compressed))
 
     with patch.object(context, "init_interwiki_map", Mock()):
         assert context.reset("fr", db_already_setup=False)
@@ -33,7 +35,18 @@ def save(path: Path, content: str) -> Path:
 
 
 def test_simple() -> None:
-    assert parse.main("fr") == 0
+    # Parse from scratch, not into the database that the fixture just created
+    output_dir = Path(os.environ["CWD"]) / "data" / "fr"
+    context.close_ctx()
+    for file in output_dir.glob("*.sqlite"):
+        file.unlink()
+
+    with patch.object(context, "init_interwiki_map", Mock()):
+        assert parse.main("fr") == 0
+
+    assert (output_dir / "pages-20201217.sqlite").is_file()
+    # The (big) XML file is not kept
+    assert not (output_dir / "pages-20201217.xml").is_file()
 
 
 def test_no_xml_file() -> None:
