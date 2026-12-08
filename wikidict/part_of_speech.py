@@ -93,7 +93,7 @@ PATTERNS = {
         # `{{noun|nld}}` → `noun`
         re.compile(r"\{\{([^|}]++).*").sub,
         # `interj2` → `interj`
-        re.compile(r"(.+)+\d").sub,
+        re.compile(r"(.+)\d").sub,
         # `pronom-pos` → `pronom`
         re.compile(r"(\w++)-\w++").sub,
     ],
