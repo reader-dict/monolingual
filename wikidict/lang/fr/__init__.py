@@ -245,6 +245,23 @@ PATTERNS = [
         r"(?i)(?:(?:Forme de la )?(?:première|deuxième|troisième) personne du (?:pluriel|singulier)).*'\s*+\{\{lien\|([^\|}]++)"
     ),
 ]
+# For each pattern of `PATTERNS`, groups of text it cannot match without (casefolded): one text of each group.
+# Checking them first is much faster than running the patterns, which are quadratic in the length of the line.
+_PERSON = ("première", "deuxième", "troisième")
+_GENDER = ("masculin", "féminin")
+_NUMBER = ("pluriel", "singulier")
+PATTERNS_REQUIRED: list[tuple[tuple[str, ...], ...]] = [
+    (_PERSON, ("personne du ",), _NUMBER, ("du verbe''",), ("{{lien|",)),
+    (("agglutination du verbe''",), ("{{lien|",)),
+    (_GENDER, _NUMBER, (" du verbe''",), ("{{lien|",)),
+    (_GENDER, _NUMBER, ("{{lien|",)),
+    (_GENDER, _NUMBER, ("[[",)),
+    (tuple(ALL_FORMS), ("[[",)),
+    (tuple(ALL_FORMS), ("{{lien|",)),
+    (("féminin", "masculin", "pluriel"), ("de",), ("[[",)),
+    (_PERSON, ("personne du ",), _NUMBER, ("[[",)),
+    (_PERSON, ("personne du ",), _NUMBER, ("{{lien|",)),
+]
 RE_CLEANUPS = [
     # <li value="2"> → ''
     (re.compile(r"(?m)<li [^>]++>"), ""),
@@ -326,7 +343,10 @@ def adjust_wikicode(
     lines: list[str] = []
     for line in code.splitlines():
         if re.match(START, line) and "Ancienne forme" not in line and "Forme courante" not in line:
-            for pattern in PATTERNS:
+            folded = line.casefold()
+            for pattern, required in zip(PATTERNS, PATTERNS_REQUIRED, strict=True):
+                if not all(any(text in folded for text in group) for group in required):
+                    continue
                 line, count = pattern.subn(r"##\1##", line, count=1)
                 if count:
                     parts = line.split("##", 2)
