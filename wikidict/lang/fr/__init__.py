@@ -12,7 +12,7 @@ from .variant_handlers import handlers as variant_handlers  # noqa: F401
 
 LANG = __name__.rsplit(".", 1)[-1]
 
-random_word_url = "http://tools.wmflabs.org/anagrimes/hasard.php?langue=fr"
+random_word_url = "https://fr.wiktionary.org/wiki/Sp%C3%A9cial:RandomRootpage"
 
 template_trans = "Modèle"
 
