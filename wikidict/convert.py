@@ -157,6 +157,9 @@ def main(locale: str, format: str = "all", with_etym_only: bool = False, sequent
 
     lang_src, lang_dst = utils.guess_locales(locale)
 
+    # Like the converters do, but before they start in their own threads: their own calls will then change nothing
+    utils.setup_logging(lang_dst, lang_src)
+
     source_dir = render.get_source_dir(lang_src, lang_dst)
     if not (input_file := get_latest_json_file(source_dir)):
         log.error("No dump found. Run with --render first ... ")

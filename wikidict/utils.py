@@ -54,6 +54,15 @@ def setup_logging(lang_src: str, lang_dst: str, file_mode: str = "a", folder: Pa
     log_dir = folder / lang_dst
     log_dir.mkdir(exist_ok=True, parents=True)
     log_file = log_dir / f"{lang_src}.log"
+
+    # The converters set up the logging from their own threads: replacing the handler while another thread
+    # writes with it would reopen its file, and leave it open.
+    if file_mode == "a" and any(
+        isinstance(handler, logging.FileHandler) and handler.baseFilename == os.path.abspath(log_file)
+        for handler in logging.getLogger().handlers
+    ):
+        return log_file
+
     logging.basicConfig(
         datefmt="%Y-%m-%d %H:%M:%S",
         filename=log_file,
