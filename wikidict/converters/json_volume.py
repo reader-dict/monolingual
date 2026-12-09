@@ -147,7 +147,7 @@ class JSONVolumeFormat(BaseFormat):
         file = self.tmp_dir / f"vol-{self.volume_num:08d}.json.gz"
 
         # Write gzipped JSON
-        with gzip.open(file, "wt", encoding="utf-8") as f:
+        with gzip.open(file, "wt", encoding="utf-8", compresslevel=9) as f:
             f.write(json.dumps(volume_data, ensure_ascii=False, separators=(",", ":")))
 
         file_size = file.stat().st_size  # Get actual compressed file size

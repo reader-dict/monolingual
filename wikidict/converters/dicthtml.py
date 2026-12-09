@@ -191,7 +191,7 @@ class DictHtmlFormat(BaseFormat):
             return None
 
         output = output_dir / f"{name}.html"
-        with gzip.GzipFile(filename=output, mode="wb") as fo:
+        with gzip.GzipFile(filename=output, mode="wb", compresslevel=9) as fo:
             fo.write(data.encode("utf-8"))
         return output
 
