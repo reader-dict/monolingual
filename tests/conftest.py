@@ -6,6 +6,7 @@ from xml.sax.saxutils import escape
 
 import pytest
 
+from wikidict import context
 from wikidict.parse import preprocess
 
 # The test fixtures: words to parse (`LOCALE/WORD.wiki`), and the expected results.
@@ -29,6 +30,21 @@ def use_sandbox(request: pytest.FixtureRequest, monkeypatch: pytest.MonkeyPatch)
     """
     if request.node.get_closest_marker("sandbox"):
         monkeypatch.setenv("CWD", str(request.getfixturevalue("sandbox")))
+
+
+def pytest_configure(config: pytest.Config) -> None:
+    """
+    Skip, rather than fail, the tests and doctests that need a dump that is not in the `data` folder.
+    The dumps are too big for the CI: there, only the tests that do not need them run.
+    """
+    reset = context.reset
+
+    def reset_or_skip(locale: str, *, db_already_setup: bool = True) -> bool:
+        if not reset(locale, db_already_setup=db_already_setup):
+            pytest.skip(f"No {locale!r} dump in the data folder: run `python -m wikidict {locale} --download --parse`")
+        return True
+
+    context.reset = reset_or_skip
 
 
 XML = '<mediawiki xmlns="http://www.mediawiki.org/xml/export-0.11/" xml:lang="{locale}">'

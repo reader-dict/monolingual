@@ -42,6 +42,8 @@ RE_VARIANTS = re.compile(r"\[\[([^#]++)")
 
 def render_variant(tpl: str, parts: list[str], data: defaultdict[str, str], word: str) -> str:
     """
+    >>> _ = context.reset("la")
+    >>> context.new_word("agitandus")
     >>> render_variant("coniug", ["la", "agitandus", "agitō", "", "", "", "gndv", "pas", "(agitāre)"], defaultdict(str, {"casu": "nom"}), "agitandus")
     'agito'
     """
