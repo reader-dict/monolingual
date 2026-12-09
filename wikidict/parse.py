@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import logging
+import multiprocessing
 import os
 import re
 from datetime import timedelta
@@ -375,6 +376,93 @@ def preprocess(locale: str, title: str, body: str) -> str:
     return body
 
 
+# Match `{{hunfn}}` ("top-level" template) and `{{-rago-}}` (section title)
+RE_TOP_LEVEL_TPL = re.compile(r"(?m)^(\{\{-?[^-|}]++-?\}\})")
+TPL_CACHE: dict[str, str] = {}
+
+
+def rpl(tpl: str) -> str:
+    if (cached := TPL_CACHE.get(tpl)) is not None:
+        return cached
+    if not (expanded := context.get_ctx().ctx.expand(tpl, templates_to_expand={tpl})):
+        TPL_CACHE[tpl] = ""
+    elif expanded.startswith("=") and expanded.endswith("=") and len(expanded.splitlines()) == 1:
+        TPL_CACHE[tpl] = expanded  # A section title most probably
+    return expanded
+
+
+def pre_render_word_job(w: tuple[str, str]) -> tuple[str, str]:
+    """Render a word in a worker, and send the result back to the parent process."""
+    context.new_word(w[0])
+    body = w[1]
+    template_found = False
+    while templates := set(RE_TOP_LEVEL_TPL.findall(body)):
+        template_found = True
+        for tpl in templates:
+            body = body.replace(tpl, rpl(tpl))
+
+    if not template_found and body:
+        body = context.expand(body, "hu")
+
+    # Remove empty lines and definitions
+    body = "\n".join(l for rl in body.splitlines() if (l := rl.strip()) and l not in ("#", "*", "----")).strip()
+
+    return w[0], body
+
+
+def pre_expand_hu(locale: str) -> None:
+    """HU uses a specific syntax where only a few templates are present on each page,
+    and they will be expanded to full wikicode from these templates. For our code to work,
+    we need to pre-expand these high-level templates.
+    """
+    parallelism_start_method = os.getenv("PARALLELISM_START_METHOD", "spawn")
+    if multiprocessing.get_start_method() != parallelism_start_method:
+        multiprocessing.set_start_method(parallelism_start_method, force=True)
+
+    # `==[[:w:magyar nyelv|Magyar]]==` → `==Magyar==`
+    re.compile(r"(?m)^==\[\[:w:[^|]++\|([^\]]++)\]\]==")
+
+    with Progress(
+        SpinnerColumn(),
+        TextColumn("[bold blue]{task.description}"),
+        BarColumn(complete_style="green", finished_style="bold green"),
+        TaskProgressColumn(),
+        MofNCompleteColumn(),
+        TextColumn("•"),
+        TimeElapsedColumn(),
+    ) as progress:
+        context.close_ctx()
+        context.setup_modules_db(locale)
+        ctx = context.get_ctx()
+        in_words = list(ctx.fetch_words())
+        words: list[tuple[str, str]] = []
+
+        task = progress.add_task(
+            f"[cyan][{locale.upper()}-{locale.upper()}] Top-level templates substitution",
+            total=len(in_words),
+        )
+        from . import render
+
+        with multiprocessing.Pool(
+            processes=multiprocessing.cpu_count(),
+            initializer=render.init_worker,
+            initargs=(locale,),
+        ) as pool:
+            for title, body in pool.imap_unordered(pre_render_word_job, in_words, chunksize=1000):
+                if body:
+                    # body = adapt_head_sections.sub(r"==\1==", body)
+                    words.append((body, title))
+                progress.advance(task)
+
+        ctx.update_bodies(words)
+
+        # Final update to ensure we show 100%
+        progress.update(
+            task,
+            description=f"[magenta][{locale.upper()}-{locale.upper()}] Top-level templates substitution [green]✓[/green]",
+        )
+
+
 def process(file: Path, locale: str) -> bool:
     """Process the big XML file and retain only information we are interested in."""
     lang_src, lang_dst = utils.guess_locales(locale, use_log=False)
@@ -441,6 +529,9 @@ def process(file: Path, locale: str) -> bool:
                 description=f"[magenta][{lang_src.upper()}-{lang_dst.upper()}] Adapted templates [green]✓[/green]",
             )
 
+        if lang_dst == "hu":
+            pre_expand_hu(lang_dst)
+
     word_count = context.get_word_count()
     context.close_ctx()
     return word_count > 0
@@ -471,6 +562,9 @@ def main(locale: str) -> int:
 
     start = monotonic()
     lang_src, _ = utils.guess_locales(locale)
+
+    # pre_expand("hu")
+    # return 0
 
     source_dir = get_source_dir(lang_src)
     if not (input_file := get_latest_xml_file(source_dir)):

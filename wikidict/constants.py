@@ -42,7 +42,7 @@ SESSION = requests.Session()
 SESSION.headers.update(WIKIMEDIA_HEADERS)
 
 # --parse: modules & templates "end patterns" to ignore when saving them in the database
-MODULES_TO_IGNORE = ("/doc", "/documentation", "/testcases", "/translations")
+MODULES_TO_IGNORE = ("/doc", "/documentation", "/Info", "/testcases", "/translations")
 
 # --render: Lua modules aliases
 PARSER_FUNCTIONS_ALIASES = {

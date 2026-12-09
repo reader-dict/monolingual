@@ -1,0 +1,45 @@
+[[Fájl:Jaegermeister-38.jpg|right|thumb|200px|Színpad]]
+{{hunfn}}
+# Előadótér egy színházban vagy közönség előtti előadásra alkalmas helyen, amely a nézőtértől elkülönül. Előadásra megfelelően kiképzett és felszerelt tér, ahol a színészek, táncosok vagy más előadóművészek játszanak, szerepelnek.
+{{-etim-}}
+{{összeetim|szín|pad|magyar}}
+{{hunsyn}}
+* [[porond]], [[szín]], [[színtér]]
+{{-ford-}}
+{{trans-top}}
+*{{en}}: {{t|en|stage}}
+*{{ar}}: {{t|ar|منصة|f}} 
+*{{cs}}: {{t-|cs|jeviště|n}}
+*{{da}}: {{t-|da|scene|c}}
+*{{eo}}: {{t|eo|scenejo}}
+*{{et}}: {{t|et|lava}}, {{t|et|näitelava}}
+*{{fo}}: {{t|fo|pallur|m}}
+*{{fi}}: {{t+|fi|näyttämö}}
+*{{fr}}: {{t+|fr|scène|f}}
+*{{el}}: {{t+|el|σκηνή|f}}
+*{{he}}: {{t+|he|במה|f}}
+*{{nl}}: {{t|nl|toneel|m}}, {{t-|nl|podium|n}}
+*{{is}}: {{t-|is|svið|n}}
+*{{ja}}: {{t|ja|舞台}}, {{t+|ja|ステージ|tr=sutēji}}
+*{{ca}}: {{t-|ca|escena|f}}, {{t|ca|escenari|m}}
+*{{zh}}: {{t|cmn|舞臺}}, {{t|cmn|舞台|tr=wǔtái}}
+*{{ko}}: {{t|ko|무대}} ({{t+|ko|舞臺}})
+{{trans-mid}}
+*{{pl}}: {{t+|pl|scena|f}}, {{t+|pl|podium|n}}, {{t-|pl|estrada|f}}
+*{{de}}: {{t+|de|Bühne|f}}, {{t-|de|Brettl}}
+*{{it}}: {{t+|it|scena|f}}
+*{{ru}}: {{t|ru|сцена|f|tr=stséna}}, {{t+|ru|подмостки|m-p|tr=podmóstki}}, {{t+|ru|эстрада|f|tr=estráda}}
+*{{hy}}: {{t|hy|փուլ}}
+*{{fa}}: {{t|fa|صحنه|tr=sahneh}}
+*{{pt}}: {{t+|pt|palco|m}}
+*{{ro}}: {{t|ro|scenă}}
+*{{gd}}: {{t-|gd|àrd-ùrlar|m}}
+*{{es}}: {{t-|es|escenario|m}}, {{t+|es|escena|f}}
+*{{sv}}: {{t-|sv|platform}}
+*{{sh}}: {{t-|sh|бина|f|tr=bina}}
+*{{sl}}: {{t+|sl|oder|m}}
+*{{sw}}: {{t+|sw|ukumbi}}
+*{{tr}}: {{t+|tr|sahne}}
+*{{vi}}: {{t+|vi|vũ đài}} ({{t-|vi|舞臺}})
+*{{cy}}: {{t+|cy|llwyfan}}
+{{trans-bottom}}

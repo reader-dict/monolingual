@@ -17,6 +17,7 @@ namespaces = {
     "eu": ["Fitxategi", "Image", "Irudi", "Kategoria"],
     "fi": ["Image", "Kuva", "Luokka", "Tiedosto"],
     "fr": ["Catégorie", "Fichier", "Image"],
+    "hu": ["Fájl", "Image", "Kategória", "Kép"],
     "it": ["Categoria", "File", "Image", "Immagine"],
     "ja": ["Image", "カテゴリ", "ファイル", "画像"],
     "jbo": ["Image", "datnyvei", "klesi"],

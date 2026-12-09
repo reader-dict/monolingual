@@ -279,6 +279,25 @@ class Context:
         self.ctx.db_conn.execute(query, (search, replace, like))
         self.ctx.db_conn.commit()
 
+    def set_empty_body(self, prefix: str, suffix: str) -> None:
+        """Empty the body of targeted templates/modules.
+        Useful to get rid of categories or interlinks we won't use. This will also allow to cache more data.
+
+        Example in the HU dictionary, all `Sablon:LANG-links` templates are lists of links using a lot the current word.
+        We do not use them, and they would prevent caching caller templates.
+        """
+        self.ctx.db_conn.execute(f"""
+            UPDATE pages
+               SET body = ''
+             WHERE title LIKE '{prefix}%'
+               AND title LIKE '%{suffix}'
+        """)
+        self.ctx.db_conn.commit()
+
+    def update_bodies(self, data: list[tuple[str, str]]) -> None:
+        self.ctx.db_conn.executemany("UPDATE pages SET body = ? WHERE title = ?", data)
+        self.ctx.db_conn.commit()
+
     def cleanup_modules(self, pattern: str, repl: str) -> None:
         """Clean-up modules names, and redirections."""
         self.ctx.db_conn.execute(f"""
@@ -328,6 +347,10 @@ class Context:
         ]
         self.ctx.errors.clear()
         return errors
+
+    def get_template(self, title: str) -> str:
+        query = "SELECT body FROM pages WHERE namespace_id = 10 AND title = ?"
+        return str(self.ctx.db_conn.execute(query, (title,)).fetchone()[0])
 
     def get_word(self, title: str) -> str:
         self.flush_words()
@@ -415,6 +438,10 @@ def reset(locale: str, *, db_already_setup: bool = True) -> bool:
 
 def get_then_clear_errors() -> list[str]:
     return get_ctx().get_and_clean_errors()
+
+
+def get_template(title: str) -> str:
+    return get_ctx().get_template(title)
 
 
 def get_word(title: str) -> str:
@@ -512,6 +539,31 @@ if DEBUG_TEMPLATES_PERF:
     atexit.register(_print_templates_perf)
 
 
+_TEMPLATE_SUFFIXES_TO_EMPTY_HU = [
+    # Categories
+    "cattoc",
+    "cattoc-full",
+    "-cat",
+    "-categorize",
+    "-categoryTOC",
+    "-categoryTOC/full",
+    "categoryTOC-Arabic",
+    "categoryTOC-Persian",
+    "categoryTOC-Urdu",
+    "categoryTOC-Devanagari",
+    # Links
+    "-link",
+    "-links",
+    "-links-root",
+    "-linkscript",
+    # Reference needed, it includes FULLPAGENAME
+    "rfdef",
+    # Others
+    "tryWikiData",
+    "tryWikiDataRU",
+]
+
+
 def adapt_templates(locale: str) -> int:
     this_ctx = get_ctx()
     this_ctx.flush_words()
@@ -541,6 +593,14 @@ def adapt_templates(locale: str) -> int:
         total += 1
 
     match locale:
+        case "hu":
+            from .lang.hu import template_trans
+
+            for suffix in _TEMPLATE_SUFFIXES_TO_EMPTY_HU:
+                this_ctx.set_empty_body(f"{template_trans}:", suffix)
+
+            # All references pointing to external links and using the current word (e.g. `Sablon:R:en:dict.cc`)
+            this_ctx.set_empty_body(f"{template_trans}:R:", "")
         case "ja":
             from .lang.ja import module_trans
 
