@@ -13,7 +13,7 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  KINDLING_VER: "0.45.6"
+  KINDLING_VER: "0.46.3"
 
 jobs:
   tests:
@@ -32,7 +32,7 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v7
         with:
-          python-version: "3.13"
+          python-version: "3.14"
           cache: pip
 
       - name: Install requirements
@@ -46,19 +46,19 @@ jobs:
         if: ${{ matrix.os == 'ubuntu-latest' }}
         run: |
           mkdir -p ~/.local/bin
-          wget "https://github.com/ciscoriordan/kindling/releases/download/v${{ env.KINDLING_VER }}/kindling-cli-linux" -O ~/.local/bin/kindling
+          wget "https://github.com/open-greek/kindling/releases/download/v${{ env.KINDLING_VER }}/kindling-cli-linux" -O ~/.local/bin/kindling
           chmod a+x ~/.local/bin/kindling
 
       - name: Install Kindling (macOS)
         if: ${{ matrix.os == 'macos-latest' }}
         run: |
           mkdir -p ~/.local/bin
-          wget "https://github.com/ciscoriordan/kindling/releases/download/v${{ env.KINDLING_VER }}/kindling-cli-mac-apple-silicon" -O ~/.local/bin/kindling
+          wget "https://github.com/open-greek/kindling/releases/download/v${{ env.KINDLING_VER }}/kindling-cli-mac-apple-silicon" -O ~/.local/bin/kindling
           chmod a+x ~/.local/bin/kindling
 
       # The dumps are too big for the CI: the tests and doctests that need them are skipped (see tests/conftest.py)
       - name: Unit tests
-        run: python -Wd -m pytest tests --doctest-modules wikidict
+        run: python -Wd -m pytest --doctest-modules wikidict tests
 
   automerge:
     runs-on: ubuntu-latest
