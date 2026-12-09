@@ -16,8 +16,10 @@ from time import monotonic
 from typing import TYPE_CHECKING, Any
 
 import msgspec
+import regex
 import wikitextparser as wtp
 import wikitextparser._spans
+import wikitextparser._wikitext
 from rich.progress import (
     BarColumn,
     MofNCompleteColumn,
@@ -47,6 +49,39 @@ log = logging.getLogger(__name__)
 # We do not care about links, let's speed-up the all process by skipping the n times call.
 # Doing that is a ~30% optimization.
 wikitextparser._spans.WIKILINK_PARAM_FINDITER = lambda *_: ()
+
+# The headings, as wikitextparser finds them in `WikiText.get_sections()`.
+SECTION_HEADING_FINDITER = regex.compile(
+    wikitextparser._wikitext.SECTION_HEADING, regex.DOTALL | regex.VERBOSE
+).finditer
+
+
+def get_sections(wikitext: wtp.WikiText, *, level: int, include_subsections: bool = True) -> list[wtp.Section]:
+    """
+    Return the same sections as `wikitext.get_sections(level=level, include_subsections=include_subsections)`.
+
+    wikitextparser splits the whole text with a single `fullmatch`, whose lazy `.*?` is slow on long pages:
+    for en, it took most of the time spent finding the sections. Here, only the headings are searched for.
+    """
+    shadow = wikitext._shadow
+    headings = [(m.start(), len(m["equals"])) for m in SECTION_HEADING_FINDITER(shadow)]
+    end_of_text = len(shadow)
+    spans = []
+    for idx, (start, heading_level) in enumerate(headings):
+        if heading_level != level:
+            continue
+        # A section ends where the next one starts, or with the next one that is not one of its subsections
+        end = next(
+            (
+                next_start
+                for next_start, next_level in headings[idx + 1 :]
+                if not include_subsections or next_level <= heading_level
+            ),
+            end_of_text,
+        )
+        spans.append((start, end))
+    sections: list[wtp.Section] = wikitext._section_spans_to_sections(spans, shadow)
+    return sections
 
 
 Sections = dict[str, list[wtp.Section]]
@@ -545,7 +580,7 @@ def find_all_sections(
     # Add fake section for etymology if in the leading part
     if lang_src == "ca":
         etyl_l_sections = lang.etyl_section[lang_dst]
-        for leading_part in parsed.get_sections(include_subsections=False, level=level):
+        for leading_part in get_sections(parsed, include_subsections=False, level=level):
             if section_title(leading_part) not in head_sections:
                 continue
 
@@ -563,11 +598,11 @@ def find_all_sections(
     # [EN] Prevent selecting "Malayalam" when looking for "Malay" sections
     if lang_src == "en":
         top_sections = [
-            section for section in parsed.get_sections(level=level) if section_title(section) in head_sections
+            section for section in get_sections(parsed, level=level) if section_title(section) in head_sections
         ]
     else:
         top_sections = [
-            section for section in parsed.get_sections(level=level) if section_title(section).startswith(head_sections)
+            section for section in get_sections(parsed, level=level) if section_title(section).startswith(head_sections)
         ]
     # We want the translingual section to come last
     if len(top_sections) > 1 and section_title(top_sections[0]) in POS_TRANSLINGUAL:
@@ -578,7 +613,7 @@ def find_all_sections(
         (section_title(top_section), str(section.title).strip(), section)
         for top_section in top_sections
         for sublevel in lang.section_sublevels[lang_dst]
-        for section in top_section.get_sections(include_subsections=False, level=sublevel)
+        for section in get_sections(top_section, include_subsections=False, level=sublevel)
     )
 
     return top_sections, all_sections
@@ -646,7 +681,7 @@ def find_sections(word: str, code: str, lang_src: str, lang_dst: str) -> tuple[l
         homonyms_genders = [
             (homonym.span, lang.find_genders[lang_src](homonym.contents, lang_src))
             for top_section in top_sections
-            for homonym in top_section.get_sections(level=lang.section_level[lang_dst] + 1)
+            for homonym in get_sections(top_section, level=lang.section_level[lang_dst] + 1)
         ]
 
     for top_title, title, section in all_sections:
