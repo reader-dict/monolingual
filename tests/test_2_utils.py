@@ -1,6 +1,4 @@
 import re
-from pathlib import Path
-from unittest.mock import patch
 
 import pytest
 
@@ -40,17 +38,16 @@ def test_process_template_continue_on_error() -> None:
     """
     templates_status: list[tuple[str, str]] = []
 
-    with patch.dict("os.environ", {"CWD": str(Path(context.__file__).parent.parent)}):
-        assert context.reset("en")
-        context.new_word("ab")
+    assert context.reset("en")
+    context.new_word("ab")
 
-        # Error: unknown template
-        assert not utils.process_templates("foo", "{{unknown|arg1}}", "en", templates_status=templates_status)
-        assert templates_status == [("foo", "skipped")]
+    # Error: unknown template
+    assert not utils.process_templates("foo", "{{unknown|arg1}}", "en", templates_status=templates_status)
+    assert templates_status == [("foo", "skipped")]
 
-        # Definition is OK, then we want to keep it
-        assert (
-            utils.process_templates("foo", "{{lb|mul|taxonomy}}", "en", templates_status=templates_status)
-            == "(<i>taxonomy</i>)"
-        )
-        assert templates_status == [("foo", "skipped")]
+    # Definition is OK, then we want to keep it
+    assert (
+        utils.process_templates("foo", "{{lb|mul|taxonomy}}", "en", templates_status=templates_status)
+        == "(<i>taxonomy</i>)"
+    )
+    assert templates_status == [("foo", "skipped")]

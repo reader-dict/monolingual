@@ -1,5 +1,5 @@
 import bz2
-import os
+import shutil
 from collections.abc import Callable
 from pathlib import Path
 from xml.sax.saxutils import escape
@@ -8,7 +8,27 @@ import pytest
 
 from wikidict.parse import preprocess
 
-os.environ["CWD"] = str(Path(__file__).parent)
+# The test fixtures: words to parse (`LOCALE/WORD.wiki`), and the expected results.
+# The real dumps are in the `data` folder at the root, as for the CLI: tests and doctests use them by default.
+TESTS_DATA = Path(__file__).parent / "data"
+
+
+@pytest.fixture(scope="session")
+def sandbox(tmp_path_factory: pytest.TempPathFactory) -> Path:
+    """A copy of the test fixtures, shared by the tests that create fake dumps (see the `sandbox` marker)."""
+    folder = tmp_path_factory.mktemp("sandbox")
+    shutil.copytree(TESTS_DATA, folder / "data")
+    return folder
+
+
+@pytest.fixture(autouse=True)
+def use_sandbox(request: pytest.FixtureRequest, monkeypatch: pytest.MonkeyPatch) -> None:
+    """
+    The tests marked with `sandbox` download, parse, and convert fake dumps: they run in the sandbox.
+    They would delete or replace the real dumps of the `data` folder, or write into the test fixtures.
+    """
+    if request.node.get_closest_marker("sandbox"):
+        monkeypatch.setenv("CWD", str(request.getfixturevalue("sandbox")))
 
 
 XML = '<mediawiki xmlns="http://www.mediawiki.org/xml/export-0.11/" xml:lang="{locale}">'
@@ -37,7 +57,7 @@ PAGE_XML = """
 @pytest.fixture(scope="session")
 def craft_data() -> Callable[[str], bytes]:
     def _craft_data(locale: str) -> bytes:
-        data_dir = Path(os.environ["CWD"]) / "data" / locale
+        data_dir = TESTS_DATA / locale
         content = XML.format(locale=locale)
         for file in sorted(data_dir.glob("*.wiki")):
             if file.stem == "vide":
@@ -55,11 +75,10 @@ def craft_data() -> Callable[[str], bytes]:
 
 @pytest.fixture(scope="session")
 def page() -> Callable[[str, str], str]:
-    """Return the Wikicode of a word stored into "data/LOCALE/WORD.wiki"."""
+    """Return the Wikicode of a word stored into "tests/data/LOCALE/WORD.wiki"."""
 
     def _page(word: str, locale: str) -> str:
-        data = Path(os.environ["CWD"]) / "data" / locale
-        file = data / f"{word}.wiki"
+        file = TESTS_DATA / locale / f"{word}.wiki"
         return preprocess(locale, word, file.read_text(encoding="utf-8"))
 
     return _page

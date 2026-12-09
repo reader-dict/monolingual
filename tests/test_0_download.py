@@ -10,6 +10,9 @@ import responses
 from wikidict import download
 from wikidict.constants import BASE_URL, DUMP_URL
 
+# Fake dumps are created: work in a copy of the test fixtures, never in the real `data` folder
+pytestmark = pytest.mark.sandbox
+
 WIKTIONARY_INDEX = """<html>
 <head><title>Index of /frwiktionary/</title></head>
 <body bgcolor="white">
