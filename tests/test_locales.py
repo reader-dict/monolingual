@@ -34,8 +34,8 @@ def test_parse_word(
 ) -> None:
     global CURRENT_LOCALE
     if CURRENT_LOCALE != locale:
-        CURRENT_LOCALE = locale
         assert context.reset(locale)
+        CURRENT_LOCALE = locale
 
     print(f"{locale = }, {word = }")
     code = page(word, locale)
