@@ -99,9 +99,9 @@ templates_ignored = (
 
 
 RE_FIND_PRONS_PATTERNS = [
-    re.compile(r"(?m): (/[^/]++/)$"),
-    re.compile(r"(?m)<samp>(\[[^\]]++\])</samp>"),
-    re.compile(r"(?m)&#32;([\[/][^\]/]++[\]/])(?!\])"),
+    re.compile(r": (/[^/]++/)$"),
+    re.compile(r"<samp>(\[[^\]]++\])</samp>"),
+    re.compile(r"&#32;([\[/][^\]/]++[\]/])(?!\])"),
 ]
 RE_DEL_TAGS = re.compile(r"<del>[^<]++</del>")
 RE_SAMP_TAGS = re.compile(r"[ ]++<samp>[^<]++</samp>")
