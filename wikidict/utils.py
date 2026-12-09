@@ -737,42 +737,47 @@ def restore_formulas(formulas: dict[str, str], text: str) -> str:
     return text
 
 
-_RE_MATH_ATTRS = re.compile(r"<math\s+[^>]+>(.+?)</math>")
-_RE_NOWIKI = re.compile(r"(<nowiki>.+?</nowiki>)")
-_RE_NOINCLUDE = re.compile(r"<noinclude>[^<]+</noinclude>")
-_RE_GALLERY = re.compile(r"<gallery>[\s\S]*?</gallery>")
-_RE_BR_CONSECUTIVE = re.compile(r"(<br[^>]*/?>)+")
-_RE_ARABIC_PERSIAN = re.compile(r"<i>([^<]*[\u0627-\u064a]+[^<]*)</i>")
+# Explicit closing tags with possessive quantifiers avoid character-by-character backtracking
+_RE_MATH_ATTRS = re.compile(r"<math\s+[^>]+>+((?:(?!</math>).)+?)</math>")
+_RE_NOWIKI = re.compile(r"(<nowiki>(?:(?!</nowiki>).)+?</nowiki>)")
+_RE_NOINCLUDE = re.compile(r"<noinclude>([^<]++)</noinclude>")
+_RE_GALLERY = re.compile(r"(?s)<gallery>((?:(?!</gallery>).)*?)</gallery>")
 
-# Wikitext bold and italic formatting
-_REGEX_BOLD = regex.compile(r"'''(\0*+[^'\n]++.*?)(?:''')")
-_REGEX_ITALIC = regex.compile(r"''(\0*+[^'\n]++.*?)''(?!')")
+# Non-capturing inner group avoids repeated backtracking across <br> tags
+_RE_BR_CONSECUTIVE = re.compile(r"((?:<br\b[^>]*/?>)++)")
+
+# Prevent backtracking on Arabic/Persian characters by separating the non-Arabic/non-'<' prefix
+_RE_ARABIC_PERSIAN = re.compile(r"<i>([^<\u0627-\u064a]*+[\u0627-\u064a]++[^<]*+)</i>")
+
+# Wikitext bold and italic formatting using `regex` atomic and possessive groups
+_REGEX_BOLD = regex.compile(r"'''(\0*+[^'\n]++(?>[^']++|\'(?!''))*+)'''")
+_REGEX_ITALIC = regex.compile(r"''(\0*+[^'\n]++(?>[^']++|\'(?!'))*+)''(?!')")
 
 # Links
-_RE_LINK_LOCAL = re.compile(r"\[\[([^|:\]]+)\]\]")
-_RE_LINK_TEMPLATE = re.compile(r"\[\[(\{\{[^}]+\}\})\]\]")
-_RE_LINK_PIPE = re.compile(r"\[\[[^|]+\|(.+?(?=\]\]))\]\]")
-_RE_EXT_LINK_DBL = re.compile(r"\[\[https?://[^\s]+\s[^\]]+\]\]")
-_RE_EXT_LINK_NO_TEXT = re.compile(r"\[https?://[^\s\]]+\]")
-_RE_EXT_LINK_TEXT = re.compile(r"\[https?://[^\s]+\s([^\]]+)\]")
-_RE_EXT_LINK_SCHEMALESS = re.compile(r"\[//[^\s]+\s([^\]]+)\]")
+_RE_LINK_LOCAL = re.compile(r"\[\[([^|:\]]++)\]\]")
+_RE_LINK_TEMPLATE = re.compile(r"\[\[(\{\{[^}]++\}\})\]\]")
+_RE_LINK_PIPE = re.compile(r"\[\[[^|\]]++\|((?:[^\]]++|\](?!\]))*+)\]\]")
+_RE_EXT_LINK_DBL = re.compile(r"\[\[https?://[^\s]++\s[^\]]++\]\]")
+_RE_EXT_LINK_NO_TEXT = re.compile(r"\[https?://[^\s\]]++\]")
+_RE_EXT_LINK_TEXT = re.compile(r"\[https?://[^\s]++\s([^\]]++)\]")
+_RE_EXT_LINK_SCHEMALESS = re.compile(r"\[//[^\s]++\s([^\]]++)\]")
 
 # MediaWiki structures
-_RE_TABLE = re.compile(r"{\|[^}]+\|}")
-_RE_HEADING = re.compile(r"^=+\s?([^=]+)\s?=+", re.MULTILINE)
-_RE_LIST_ITEM = re.compile(r"^\*+\s?", re.MULTILINE)
-_RE_MAGIC_WORDS = re.compile(r"__[A-Z]+__")
-_RE_EMPTY_TAGS = re.compile(r"<([^>]+)>[? ]*</\1>")
-_RE_MULTIPLE_SPACES = re.compile(r"\s{2,}")
-_RE_SPACE_BEFORE_DOT = re.compile(r"\s+\.")
-_RE_ANGLE_BRACKETS_SINGLE = re.compile(r"<<([^/>]+)>>")
+_RE_TABLE = re.compile(r"{\|(?:[^|}]++|\|(?!\}))*+\|}")
+_RE_HEADING = re.compile(r"(?m)^=+\s?+([^=]++)\s?=+")
+_RE_LIST_ITEM = re.compile(r"(?m)^\*+\s?+")
+_RE_MAGIC_WORDS = re.compile(r"__[A-Z]++__")
+_RE_EMPTY_TAGS = re.compile(r"<([^>]++)>[? ]*+</\1>")
+_RE_MULTIPLE_SPACES = re.compile(r"[ \t]{2,}+")
+_RE_SPACE_BEFORE_DOT = re.compile(r"[ \t]++\.")
+_RE_ANGLE_BRACKETS_SINGLE = re.compile(r"<<([^/>]++)>>")
 
 # Special characters and entities
-_RE_LT_SPACE = re.compile(r'<[ ]+(?!\\")')
-_RE_GT_SPACE = re.compile(r'(?<!")[ ]+>')
+_RE_LT_SPACE = re.compile(r'<[ ]++(?!\\")')
+_RE_GT_SPACE = re.compile(r'(?<!")[ ]++>')
 _RE_ESCAPED_LT_DIGIT = re.compile(r"(?<!=)<(\d)")
-_RE_HTML_ENTITIES = re.compile(r"&([A-Za-z][A-Za-z0-9]*;)")
-_RE_HTML_DIV_P = re.compile(r"</?(?:div|p)[^>]*>")
+_RE_HTML_ENTITIES = re.compile(r"&([A-Za-z][A-Za-z0-9]*+;)")
+_RE_HTML_DIV_P = re.compile(r"</?(?:div|p)\b[^>]*+>")
 
 
 def clean(text: str) -> str:
@@ -780,6 +785,9 @@ def clean(text: str) -> str:
     Removes templates, tables, parser hooks, magic words, HTML tags and file embeds.
     Keeps links.
     Source: https://github.com/macbre/mediawiki-dump/blob/3f1553a/mediawiki_dump/tokenizer.py#L8
+
+        >>> clean("[[{{lc:{{gul}}}}]] ''{{l|gul|moco}}'' [[{{lc:{{ff}}}}]]")
+        '{{lc:{{gul}}}} <i>{{l|gul|moco}}</i> {{lc:{{ff}}}}'
 
         >>> clean(":*<b>Sinónimo:</b> irascibilidad.")  # iracundia
         '<b>Sinónimo:</b> irascibilidad.'
