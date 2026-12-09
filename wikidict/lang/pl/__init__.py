@@ -22,7 +22,6 @@ section_patterns = (
     r":[ ]*\(\d+\.\d+\)",  # `: (1.1) ...`
     r":[ ]*\(\d+\.\d+-\d+\)",  # `: (1.1–2) ...`
 )
-subsection_patterns = (r"::[ ]*\(\d+\.\d+\.\d+\)",)  # `:: (1.1.1) ...`
 etyl_section = ("etymologia",)
 sections = (
     *etyl_section,
