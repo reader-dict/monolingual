@@ -559,9 +559,6 @@ def main(locale: str) -> int:
     start = monotonic()
     lang_src, _ = utils.guess_locales(locale)
 
-    # pre_expand("hu")
-    # return 0
-
     source_dir = get_source_dir(lang_src)
     if not (input_file := get_latest_xml_file(source_dir)):
         log.error("No dump found. Run with --download first ... ")
