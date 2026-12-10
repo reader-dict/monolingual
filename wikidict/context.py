@@ -348,10 +348,6 @@ class Context:
         self.ctx.errors.clear()
         return errors
 
-    def get_template(self, title: str) -> str:
-        query = "SELECT body FROM pages WHERE namespace_id = 10 AND title = ?"
-        return str(self.ctx.db_conn.execute(query, (title,)).fetchone()[0])
-
     def get_word(self, title: str) -> str:
         self.flush_words()
         query = "SELECT body FROM pages WHERE namespace_id = 0 AND title = ?"
@@ -438,10 +434,6 @@ def reset(locale: str, *, db_already_setup: bool = True) -> bool:
 
 def get_then_clear_errors() -> list[str]:
     return get_ctx().get_and_clean_errors()
-
-
-def get_template(title: str) -> str:
-    return get_ctx().get_template(title)
 
 
 def get_word(title: str) -> str:
