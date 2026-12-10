@@ -13,7 +13,7 @@ def lemma_at(index: int):  # type: ignore[no-untyped-def]
     """The lemma of a form-of template, given as its *index*-th positional argument (links are unwrapped)."""
 
     def render(tpl: str, parts: list[str], data: object, word: str) -> str:
-        return parts[index].strip().removeprefix("[[").removesuffix("]]") if len(parts) > index else ""
+        return parts[index].strip(" []") if len(parts) > index else ""
 
     return render
 
