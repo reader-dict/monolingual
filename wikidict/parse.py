@@ -419,9 +419,6 @@ def pre_expand_hu(locale: str) -> None:
     if multiprocessing.get_start_method() != parallelism_start_method:
         multiprocessing.set_start_method(parallelism_start_method, force=True)
 
-    # `==[[:w:magyar nyelv|Magyar]]==` → `==Magyar==`
-    re.compile(r"(?m)^==\[\[:w:[^|]++\|([^\]]++)\]\]==")
-
     with Progress(
         SpinnerColumn(),
         TextColumn("[bold blue]{task.description}"),
@@ -450,7 +447,6 @@ def pre_expand_hu(locale: str) -> None:
         ) as pool:
             for title, body in pool.imap_unordered(pre_render_word_job, in_words, chunksize=1000):
                 if body:
-                    # body = adapt_head_sections.sub(r"==\1==", body)
                     words.append((body, title))
                 progress.advance(task)
 
