@@ -1390,13 +1390,9 @@ def cache_interesting_sections(locale: str) -> re.Pattern[str]:
 
 def extract_relevant_sections(wikitext: str, locale: str) -> str:
     """Extract relevant sections for the chosen locale from a given wikitext."""
-    if locale == "hu":
-        return context.expand(wikitext, "hu")
-        head_sections = (f"{{{{{locale}", "{{h}}", "{{uni")
-        if any(line.startswith(head_sections) for line in wikitext.splitlines()):
-            # HU requires pre-expanding
-            return context.expand(wikitext, "hu")
-        return ""
+    if lang.pre_expand[locale]:
+        # The headings are written by templates
+        wikitext = context.clean_html_output(context.pre_expand(wikitext), locale)
 
     level = lang.section_level[locale]
     equals = "=" * level

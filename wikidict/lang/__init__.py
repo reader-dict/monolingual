@@ -68,6 +68,14 @@ definitions_to_ignore: dict[str, tuple[str, ...]] = _populate("definitions_to_ig
 # Templates to ignore: the text will be deleted
 templates_ignored: dict[str, tuple[str, ...]] = _populate("templates_ignored")
 
+# Pre-expanding, for Wiktionaries whose headings are written by templates (see `context.analyze_templates()`):
+#   - `pre_expand`: whether the templates writing the page structure are expanded before finding the sections
+#   - `pre_expand_templates`: templates expanded too, whatever they contain (names, or patterns like `hu-fn*`)
+#   - `pre_expand_skipped`: regexp of the template titles never expanded (boxes, …)
+pre_expand: dict[str, bool] = _populate("pre_expand")
+pre_expand_templates: dict[str, tuple[str, ...]] = _populate("pre_expand_templates")
+pre_expand_skipped: dict[str, str] = _populate("pre_expand_skipped")
+
 # Function to find gender(s)
 find_genders: dict[str, Callable[[str, str], list[str]]] = _populate("find_genders")
 
