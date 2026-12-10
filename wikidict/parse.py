@@ -14,6 +14,7 @@ from xml.sax.saxutils import unescape
 from rich.progress import (
     BarColumn,
     FileSizeColumn,
+    MofNCompleteColumn,
     Progress,
     SpinnerColumn,
     TaskProgressColumn,
@@ -426,16 +427,17 @@ def process(file: Path, locale: str) -> bool:
             SpinnerColumn(),
             TextColumn("[bold blue]{task.description}"),
             BarColumn(complete_style="green", finished_style="bold green"),
+            TaskProgressColumn(),
+            MofNCompleteColumn(),
+            TextColumn("•"),
             TimeElapsedColumn(),
         ) as progress:
             task = progress.add_task(f"[cyan][{lang_src.upper()}-{lang_dst.upper()}] Adapting templates", total=None)
-            context.adapt_templates(lang_dst)
-
-            # Final update to ensure we show 100%
+            total = context.adapt_templates(lang_dst)
             progress.update(
                 task,
-                total=100,
-                completed=100,
+                total=total,
+                completed=total,
                 description=f"[magenta][{lang_src.upper()}-{lang_dst.upper()}] Adapted templates [green]✓[/green]",
             )
 

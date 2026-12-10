@@ -512,11 +512,12 @@ if DEBUG_TEMPLATES_PERF:
     atexit.register(_print_templates_perf)
 
 
-def adapt_templates(locale: str) -> None:
+def adapt_templates(locale: str) -> int:
     this_ctx = get_ctx()
     this_ctx.flush_words()
 
     ctx = this_ctx.ctx
+    total = 0
 
     for template, adapter in lang.template_adapters[locale].items():
         if not (page := ctx.get_page(template)):
@@ -537,6 +538,7 @@ def adapt_templates(locale: str) -> None:
             need_pre_expand=page.need_pre_expand,
             redirect_to=page.redirect_to,
         )
+        total += 1
 
     match locale:
         case "ja":
@@ -557,6 +559,8 @@ def adapt_templates(locale: str) -> None:
             this_ctx.cleanup_modules(f"{module_trans}:", "")
         case "mg":
             this_ctx.cleanup_templates("Modèle:", "")
+
+    return total
 
 
 def all_namespaces(locale: str) -> str:
