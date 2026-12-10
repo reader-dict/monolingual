@@ -294,10 +294,6 @@ class Context:
         """)
         self.ctx.db_conn.commit()
 
-    def update_bodies(self, data: list[tuple[str, str]]) -> None:
-        self.ctx.db_conn.executemany("UPDATE pages SET body = ? WHERE title = ?", data)
-        self.ctx.db_conn.commit()
-
     def cleanup_modules(self, pattern: str, repl: str) -> None:
         """Clean-up modules names, and redirections."""
         self.ctx.db_conn.execute(f"""
@@ -455,6 +451,67 @@ def new_word(word: str) -> None:
 def expand(wikitext: str, locale: str) -> str:
     ctx = get_ctx()
     return ctx.expand(wikitext, locale)
+
+
+# Template calls, heading lines, and parts not transcluded, in a template body
+_RE_TEMPLATE_CALL = re.compile(r"\{\{\s*([^{}|#<>\[\]\n]+?)\s*(?=[|}])")
+_RE_HEADING = re.compile(r"(?m)^[ \t]*=+[^=\n].*?=+[ \t]*$")
+_RE_NOT_TRANSCLUDED = re.compile(r"(?s)<noinclude>.*?</noinclude>|<!--.*?-->")
+
+
+def analyze_templates(locale: str) -> None:
+    """
+    Flag the templates to expand before finding the sections (see `pre_expand()`): those writing headings,
+    those calling them, and `lang.pre_expand_templates`. It is done by `Wtp.analyze_templates()`, and saved
+    in the `need_pre_expand` column.
+    """
+    namespace = lang.template_trans[locale]
+    namespaces = {namespace, "Template"}
+    is_skipped = re.compile(pattern).search if (pattern := lang.pre_expand_skipped[locale]) else None
+
+    def check_template(wtp: wikitextprocessor.Wtp, page: Any) -> tuple[set[str], bool]:
+        """The templates a template calls (names without the namespace), and whether it writes headings."""
+        if is_skipped and is_skipped(page.title):
+            return set(), False
+        if page.redirect_to:
+            # A redirect "calls" its target: the flag of the target goes up to the callers of the redirect
+            return {page.redirect_to.split(":", 1)[-1]}, False
+        body = _RE_NOT_TRANSCLUDED.sub("", page.body or "")
+        used = set()
+        for name in _RE_TEMPLATE_CALL.findall(body):
+            name = name.replace("_", " ").strip().removeprefix("safesubst:").removeprefix("subst:")
+            if ":" in name:
+                prefix, name = name.split(":", 1)
+                if prefix.strip() not in namespaces:
+                    continue  # A parser function, or another namespace
+            if name := name.strip():
+                used.add(name)
+        return used, bool(_RE_HEADING.search(body))
+
+    this_ctx = get_ctx()
+    this_ctx.flush_words()
+    wtp = this_ctx.ctx
+    wtp.analyze_templates(check_template)
+
+    # The templates to expand whatever they contain (`GLOB` is case-sensitive, `*` matches any text)
+    template_ns_id = wtp.NAMESPACE_DATA["Template"]["id"]
+    wtp.db_conn.executemany(
+        "UPDATE pages SET need_pre_expand = 1 WHERE namespace_id = ? AND title GLOB ?",
+        [(template_ns_id, f"{namespace}:{name}") for name in lang.pre_expand_templates[locale]],
+    )
+    wtp.db_conn.commit()
+
+
+def pre_expand(wikitext: str) -> str:
+    """Expand only the templates flagged by `analyze_templates()`, and everything they call."""
+    # Modules called by the page itself (boxes, like `{{#invoke:0Infobox_gene|…}}`) are not needed: do not run them
+    wikitext = wikitext.replace("\n{{#invoke:", "\n{{\0#invoke:")
+    if wikitext.startswith("{{#invoke:"):
+        wikitext = "{{\0" + wikitext[2:]
+    expanded = str(get_ctx().ctx.expand(wikitext, pre_expand=True, quiet=True)).replace("{{\0#invoke:", "{{#invoke:")
+    # Errors raised in the parts that will be dropped (like translations) must not skip the word's definitions
+    get_then_clear_errors()
+    return expanded
 
 
 def template_name(wikitext: str) -> str:

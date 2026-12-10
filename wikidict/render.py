@@ -1164,7 +1164,11 @@ def get_output_file(source_dir: Path, snapshot: str) -> Path:
 
 
 def load_words(lang_src: str, lang_dst: str) -> tuple[str, list[tuple[str, str]], list[tuple[str, str]]]:
-    if lang_src == "de":
+    if lang.pre_expand[lang_dst]:
+        # The headings will only be there once pre-expanded (see `utils.extract_relevant_sections()`)
+        def has_interesting_sections(wikicode: str) -> bool:
+            return True
+    elif lang_src == "de":
         # It is not possible to use a regexp matcher
         def has_interesting_sections(wikicode: str) -> bool:
             wikicode = wikicode.lower()

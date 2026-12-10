@@ -40,11 +40,33 @@ sections = (
     "tulajdonnév",  # proper noun
 )
 
-variant_templates = ("{{flexion",)
+variant_templates = (
+    "{{flexion",
+    # Form-of templates: the word is a form of another one
+    "{{felsőfok",  # superlative
+    "{{form of",
+    "{{hunmultE3",  # past tense
+    "{{inflection of",
+    "{{középfok",  # comparative
+    "{{plural of",
+)
 
 reverse_variant_templates = ("{{rev-flexion",)
 
 definitions_to_ignore = ("[[?]]",)
+
+# The headings are written by templates: `{{hunfn}}` → `{{hun}}` → `{{címszó-nyelvkód|hu}}` (`==hu==`) …
+pre_expand = True
+pre_expand_templates = (
+    # Lists of derived terms, without heading
+    "igekot",
+    # Inflection tables: the forms are taken from them (see `adjust_wikicode()`)
+    "hu-birt*",
+    "hu-conj*",
+    "hu-fn*",
+)
+# Boxes at the top of the pages (taken from Wikipedia): never needed, and slow to expand
+pre_expand_skipped = r"(?i)infobox|^[^:]+:(?:species|chem|drug|taxo|auto)box\b"
 
 
 @lru_cache
@@ -84,7 +106,8 @@ RE_VARIANTS = [
     # <i>[[scrivere#Olasz|scrivere]]</i> [[Appendix:Glossary#past_tense|múlt idő]] [[Appendix:Glossary#participle|melléknévi igenév]] alakja
     re.compile(r"#[ ]*<i>\[\[[^|]++\|([^\]]++)\]\]</i>.+(?:alakja|nem sztenderd írásmódja)")
 ]
-RE_REV_VARIANTS = re.compile(r"\[\[([^#]++)#[^|]++\|([^\]]++)\]\]")
+# `[[form#Magyar|label]]`, `[[form|label]]`, or `[[form]]`: the target and the label
+RE_REV_VARIANTS = re.compile(r"\[\[([^#|\[\]]++)(?:#[^|\]]*+)?(?:\|([^\]]*+))?\]\]")
 
 
 def adjust_wikicode(
@@ -121,6 +144,9 @@ def adjust_wikicode(
 
     for pattern, rpl in RE_CLEANUPS:
         code = pattern.sub(rpl, code)
+
+    # `# # definition` (a typo on some pages) → `# definition`
+    code = re.sub(r"(?m)^#[ ]*#[ ]+", "# ", code)
 
     # Change derived terms/synonyms list type
     lines: list[str] = []
@@ -171,13 +197,15 @@ def adjust_wikicode(
             if line.startswith("="):
                 in_section = "Ragozás" in line
             elif in_section:
-                if (
-                    not line.startswith("| ")
-                    or 'style="background:#EEEEEE"' in line
-                    or not (form := line.strip("| []-").split("#", 1)[0])
-                ):
+                if not line.startswith("| ") or 'style="background:#EEEEEE"' in line:
                     continue
-                line = f"# {{{{rev-flexion|{form}}}}}"
+                # A cell can hold several forms (`[[gyűjtöm]]<br>''én téged/titeket''<br>[[gyűjtelek]]`): take its links
+                if links := RE_REV_VARIANTS.findall(line):
+                    forms = [target.strip() for target, _ in links]
+                else:
+                    forms = [line.strip("| []-").split("#", 1)[0]]
+                lines.extend(f"# {{{{rev-flexion|{form}}}}}" for form in forms if form)
+                continue
             lines.append(line)
         code = "\n".join(lines)
 
@@ -204,7 +232,7 @@ def adjust_wikicode(
                 for form1, form2 in RE_REV_VARIANTS.findall(line):
                     if (form1 := form1.strip()) and form1 != word:
                         lines.append(f"# {{{{rev-flexion|{form1}}}}}")
-                    if (form2 := form2.strip()) not in (form1, word):
+                    if (form2 := form2.strip()) and form2 not in (form1, word):
                         lines.append(f"# {{{{rev-flexion|{form2}}}}}")
                 idx += 1
                 continue
