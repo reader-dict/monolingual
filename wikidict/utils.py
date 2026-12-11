@@ -777,8 +777,8 @@ _RE_HEADING = re.compile(r"(?m)^=+\s?+([^=]++)\s?=+")
 _RE_LIST_ITEM = re.compile(r"(?m)^\*+\s?+")
 _RE_MAGIC_WORDS = re.compile(r"__[A-Z]++__")
 _RE_EMPTY_TAGS = re.compile(r"<([^>]++)>[? ]*+</\1>")
-_RE_MULTIPLE_SPACES = re.compile(r"[ \t]{2,}+")
-_RE_SPACE_BEFORE_DOT = re.compile(r"[ \t]++\.")
+_RE_MULTIPLE_SPACES = re.compile(r"[^\S\n]{2,}+")
+_RE_SPACE_BEFORE_DOT = re.compile(r"[^\S\n]++\.")
 _RE_ANGLE_BRACKETS_SINGLE = re.compile(r"<<([^/>]++)>>")
 
 # Special characters and entities
@@ -833,6 +833,8 @@ def clean(text: str) -> str:
         "<i>Contraction de préposition </i>à<i> et de l'article défini </i>les<i>.</i>"
         >>> clean("'''Contraction de [[préposition]] '''[[à]]''' et de l'[[article]] défini '''[[les]]''' .'''")
         "<b>Contraction de préposition </b>à<b> et de l'article défini </b>les<b>.</b>"
+        >>> clean("общественные\xa0 бани\xa0.")  # термы
+        'общественные бани.'
 
         >>> clean("[[{{nom langue|gcr}}]]")
         '{{nom langue|gcr}}'
