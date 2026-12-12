@@ -1,0 +1,85 @@
+{{hunfn}}
+# {{label|hu|orvostudomány}} Az arcüreggyulladás ([[sinusitis]]) az orr és az orrmelléküregek nyálkahártyájának [[gyulladás]]os állapota, amelyet különböző fertőző ágensek, például [[vírusok]], [[baktériumok]] vagy [[gombák ]]okozhatnak. Az arcüreggyulladás jelentős kellemetlenségeket és fájdalmat okozhat, mivel a gyulladás miatt az orrmelléküregek elzáródnak, így a váladék nem tud kiürülni, ami nyomásérzést, fájdalmat és további tüneteket eredményez. Az arcüreggyulladás akut és krónikus formában is előfordulhat.
+
+<span id="az-arcüreggyulladás-típusai"></span>
+=== Az arcüreggyulladás típusai ===
+
+# '''Akut arcüreggyulladás''' – Rövid ideig tartó, hirtelen kezdődő gyulladás, amely általában vírusfertőzés következménye. Tünetei 2-4 héten belül enyhülhetnek, és leggyakrabban nátha vagy felső légúti fertőzés után alakul ki.
+# '''Krónikus arcüreggyulladás''' – Hosszabb ideig, akár több hónapig fennálló gyulladás, amely gyakran ismétlődik, és nehezebben kezelhető. A krónikus gyulladás oka lehet bakteriális fertőzés, allergia, az orr anatómiai eltérései (például orrsövényferdülés), vagy környezeti irritáló tényezők, mint a por vagy a légszennyezés.
+# '''Szubakut arcüreggyulladás''' – Az akut és krónikus forma közötti időtartamú gyulladás, amely általában 4-12 hétig tart.
+# '''Visszatérő arcüreggyulladás''' – Többször ismétlődő gyulladás, évente legalább 3-4 alkalommal jelentkező tünetekkel.
+
+<span id="az-arcüreggyulladás-okai"></span>
+=== Az arcüreggyulladás okai ===
+
+Az arcüreggyulladás kialakulásához különböző tényezők járulhatnak hozzá:
+
+* '''Vírusfertőzések''' – A leggyakoribb ok, amely megfázás vagy nátha következménye.
+* '''Bakteriális fertőzések''' – Az elhúzódó vírusfertőzések után gyakran bakteriális felülfertőzés lép fel.
+* '''Allergiás reakciók''' – Az allergiás rhinitis (szénanátha) és az orrnyálkahártya duzzanata miatt a váladék felhalmozódhat az orrmelléküregekben.
+* '''Orrpolipok''' – Az orrpolipok elzárhatják az orrmelléküregek kijáratát, ami gyulladást eredményezhet.
+* '''Orrsövényferdülés''' – Az orr anatómiai eltérései, például az orrsövényferdülés, szintén akadályozhatják a váladék kiürülését.
+* '''Légszennyezés és dohányfüst''' – A környezeti irritáló tényezők, például a légszennyezés, vegyi anyagok és dohányfüst szintén hozzájárulhatnak a gyulladás kialakulásához.
+
+<span id="az-arcüreggyulladás-tünetei"></span>
+=== Az arcüreggyulladás tünetei ===
+
+Az arcüreggyulladás tünetei sokfélék lehetnek, attól függően, hogy akut vagy krónikus formában jelentkezik:
+
+# '''Orrdugulás és orrfolyás''' – Az orrmelléküregek elzáródása miatt az orrlégzés nehezített, ami orrdugulást és sűrű, sárgás vagy zöldes váladékozást eredményezhet.
+# '''Arcfájdalom és nyomásérzet''' – Az orrmelléküregekben felhalmozódó váladék nyomást gyakorol a környező területekre, ami fájdalmat okoz az arcon, különösen a szemek körül, az orrgyöknél és az arcüregek területén.
+# '''Fejfájás''' – Az arcüreggyulladással járó nyomásérzet gyakran fejfájást is okoz, amely általában a homlok- és arcüreg környékére koncentrálódik.
+# '''Láz''' – Akut bakteriális fertőzés esetén láz is jelentkezhet.
+# '''Fáradtság és gyengeség''' – A krónikus gyulladás fáradtsággal, energiahiánnyal és általános rossz közérzettel járhat.
+# '''Érzékenység és fájdalom a fogaknál''' – Az arcüregekben felgyülemlett nyomás érzékenységet vagy fájdalmat okozhat a felső fogaknál.
+# '''Szaglásvesztés''' – A krónikus arcüreggyulladás a szaglás részleges vagy teljes elvesztéséhez vezethet.
+
+<span id="az-arcüreggyulladás-diagnózisa"></span>
+=== Az arcüreggyulladás diagnózisa ===
+
+Az arcüreggyulladás diagnózisa a beteg panaszain, fizikális vizsgálaton és szükség esetén képalkotó eljárásokon alapul:
+
+# '''Klinikai vizsgálat''' – Az orvos megvizsgálja az orrüregeket, és endoszkópos vizsgálattal pontosan megállapíthatja a nyálkahártya állapotát, az orrjáratok elzáródását vagy a polipok jelenlétét.
+# '''Képalkotó vizsgálatok''' – Röntgen, CT vagy MRI vizsgálat segít az arcüregek állapotának pontos megítélésében és a gyulladás kiterjedésének meghatározásában.
+# '''Allergiatesztek''' – Krónikus arcüreggyulladás esetén az allergiatesztek segíthetnek azonosítani a kiváltó allergéneket.
+
+<span id="az-arcüreggyulladás-kezelése"></span>
+=== Az arcüreggyulladás kezelése ===
+
+Az arcüreggyulladás kezelése a betegség típusától és súlyosságától függ. A kezelés lehet gyógyszeres vagy súlyos esetekben műtéti beavatkozásra is szükség lehet.
+
+# '''Gyógyszeres kezelés''':
+#* '''Antibiotikumok''' – Bakteriális fertőzés esetén antibiotikumok szükségesek a gyulladás megszüntetésére. A vírusos sinusitis antibiotikumot nem igényel, mivel vírusfertőzés okozza.
+#* '''Gyulladáscsökkentők és fájdalomcsillapítók''' – Csökkentik a gyulladást, enyhítik a fájdalmat és a nyomásérzetet.
+#* '''Orrspray-k és dekongesztánsok''' – Az orrdugulás csökkentésére használnak olyan orrspray-ket, amelyek összehúzzák az orr nyálkahártyáját, és megkönnyítik a váladék távozását.
+#* '''Kortikoszteroidok''' – Súlyos gyulladás vagy krónikus sinusitis esetén kortikoszteroid orrspray-t írhatnak fel, amely csökkenti a gyulladást és a nyálkahártya duzzanatát.
+#* '''Sós vizes orröblítés''' – Az orröblítés segít eltávolítani a váladékot és a fertőző anyagokat az orrnyálkahártyáról.
+# '''Sebészeti kezelés''' – Krónikus vagy visszatérő arcüreggyulladás esetén, amikor a gyógyszeres kezelés nem hoz javulást, műtéti beavatkozásra lehet szükség. Az endoszkópos sinusműtét során a sebész megtisztítja a melléküregeket, eltávolítja a polipokat és megnyitja az elzáródott orrjáratokat.
+# '''Allergiakezelés''' – Az allergiás okból kialakuló arcüreggyulladás esetén fontos az allergének kerülése, antihisztaminok és immunterápia alkalmazása.
+
+<span id="az-arcüreggyulladás-megelőzése"></span>
+=== Az arcüreggyulladás megelőzése ===
+
+Az arcüreggyulladás kockázatának csökkentésére irányuló megelőző intézkedések a következők lehetnek:
+
+# '''Megfelelő légúti higiénia''' – Az orr rendszeres öblítése sós vizes oldattal segíthet tisztán tartani az orrjáratokat és eltávolítani a váladékot.
+# '''Allergének kerülése''' – Allergiás emberek számára fontos az ismert allergének elkerülése, különösen pollenszezonban vagy poros környezetben.
+# '''Párásítás''' – A levegő páratartalmának növelése a beltéri környezetben segíthet csökkenteni az orrnyálkahártya kiszáradását és irritációját.
+# '''Megfázások kezelése''' – Megfázás vagy nátha esetén fontos a megfelelő kezelés, hogy elkerülhető legyen a gyulladás továbbterjedése az arcüregekre.
+# '''Kerülni a dohányfüstöt és légszennyezést''' – A dohányfüst és a szennyezett levegő irritálhatja az orrnyálkahártyát, így növelve a gyulladás kockázatát.
+
+<span id="összefoglalás"></span>
+=== Összefoglalás ===
+
+Az arcüreggyulladás egy gyakori légúti betegség, amely a mindennapi életet jelentősen megnehezítheti, különösen, ha krónikus vagy gyakran visszatér. A gyulladás számos kellemetlen tünetet, például fejfájást, orrdugulást és arcfájdalmat okoz. A kezelés célja a gyulladás csökkentése, a váladék kiürülésének biztosítása, és súlyos esetekben a sebészeti beavatkozás. Az arcüreggyulladás megelőzésében a légutak egészségének fenntartása és az allergének elkerülése kulcsfontosságú.
+
+{{-etim-}}
+{{összeetim|arcüreg|gyulladás|magyar}}
+
+{{-ford-}}
+{{trans-top}}
+*{{en}}: {{t+|en|sinusitis}}
+*{{de}}: {{t|de|Nasennebenhöhlenentzündung}}
+{{trans-bottom}}
+
+{{hunl}}

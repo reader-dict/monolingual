@@ -26,6 +26,10 @@ variant_handlers: dict[str, Callable[[str, list[str], defaultdict[str, str], str
 definitions_to_ignore: tuple[str, ...] = ()
 templates_ignored: tuple[str, ...] = ()
 
+pre_expand = False
+pre_expand_templates: tuple[str, ...] = ()
+pre_expand_skipped = ""
+
 
 def find_genders(code: str, locale: str) -> list[str]:
     return []

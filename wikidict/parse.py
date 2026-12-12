@@ -441,6 +441,9 @@ def process(file: Path, locale: str) -> bool:
                 description=f"[magenta][{lang_src.upper()}-{lang_dst.upper()}] Adapted templates [green]✓[/green]",
             )
 
+        if lang.pre_expand[lang_dst]:
+            context.analyze_templates(lang_dst)
+
     word_count = context.get_word_count()
     context.close_ctx()
     return word_count > 0

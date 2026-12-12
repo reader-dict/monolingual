@@ -1,0 +1,19 @@
+{{wikipedia}}
+{{hunfn}}
+# A sinus maxillaris; páros üreg az orrüreg mellett, a szemgödör alatt. A szemgödörtől vékony csont választja el, így betegségei oda terjedhetnek.
+{{-der-}}
+* {{összetételek}}: [[arcüreggyulladás]]
+{{-etim-}}
+{{összeetim|arc|üreg|magyar}}
+{{-ford-}}
+{{trans-top}}
+*{{en}}: {{t|en|maxillary sinus}} 
+*{{cs}}: {{t-|cs|čelistní dutina|f}}
+*{{fi}}: {{t-|fi|poskiontelo}}
+{{trans-mid}}
+*{{de}}: {{t|de|Kieferhöhle|f}}
+*{{ru}}: {{t|ru|гайморова пазуха|f}}
+*{{es}}: {{t+|es|seno maxilar|m}}
+{{trans-bottom}}
+{{-rago-}}
+{{hu-fn-ek|arcüre|g|et}}{{hu-birt-etek|arcüreg||ei}}

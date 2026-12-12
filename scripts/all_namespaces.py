@@ -20,6 +20,7 @@ locales = (
     "eu",
     "fi",
     "fr",
+    "hu",
     "it",
     "ja",
     "jbo",

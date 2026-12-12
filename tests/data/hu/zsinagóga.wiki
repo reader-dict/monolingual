@@ -1,0 +1,82 @@
+[[Fájl:Budapest Zsinagoga.png|right|thumb|200px|Dohány utcai zsinagóga]]
+{{hunfn}}
+# A zsinagóga (héberül: בֵּית כְּנֶסֶת bét kneszet, „a gyülekezés háza”; jiddisül: שול shul) a zsidó istentisztelet helye. 
+{{-etim-}}
+# A szó a görög συναγωγή, szünagógé, azaz „gyűlés” vagy „gyülekezés” szóból származik, indoeurópai eredetű.
+{{-ford-}}
+{{trans-top}}
+*{{en}}: {{t|en|synagogue}}
+*{{ar}}: {{t|ar|كنيس|m}}, {{t|ar|بيعة|f|tr=náy3a}}
+*{{an}}: {{t|an|sinoga}}
+*{{ast}}: {{t|ast|sinagoga|f}}
+*{{az}}: {{t|az|sinaqoq}}
+*{{eu}}: {{t|eu|sinagoga}}
+*{{be}}: {{t|be|сінагога|f}}
+*{{bg}}: {{t|bg|синагога|f}}
+*{{br}}: {{t|br|sinagogenn}}
+*{{cs}}: {{t-|cs|synagoga|f}}
+*{{da}}: {{t|da|synagoge|c}}
+*{{eo}}: {{t|eo|sinagogo}}
+*{{et}}: {{t|et|sünagoog}}
+*{{fo}}: {{t|fo|sýnagoga|f}}
+*{{fi}}: {{t+|fi|synagoga}}
+*{{fr}}: {{t|fr|synagogue|f}}
+*{{gl}}: {{t|gl|sinagoga|f}}
+*{{el}}: {{t|el|συναγωγή|f}}, {{t+|el|χάβρα|f}}
+*{{ka}}: {{t|ka|სინაგოგა}}
+*{{he}}: {{t+|he|בית כנסת|m|tr=beit-k'néset}}
+*{{hi}}: {{t|hi|आराधनालय}} (ārādhnālay), {{t|hi|सिनेगग|tr=sinegag}}
+*{{nl}}: {{t|nl|synagoge|f}}
+*{{sh}}: {{t|sh|sinagoga}}
+*{{id}}: {{t|id|sinagoga}}
+*{{is}}: {{t|is|sýnagóga|f}}, {{t|is|samkunduhús|n}}
+*{{ja}}: {{t|ja|シナゴーグ}}
+*{{jv}}: {{t|jv|sinagoga}}
+*{{yi}}: {{t|yi|שול}} , {{t|yi|בית־הכּנסת}}, {{t|yi|שול}}
+*{{ca}}: {{t|ca|sinagoga|f}}
+*{{zh}}: {{t|zh|猶太教堂}}, {{t|cmn|犹太教堂|tr=Yóutài jiàotáng}}, {{t+|cmn|猶太會堂}}, {{t|cmn|犹太会堂|tr=Yóutài huìtáng}}
+*{{ko}}:  {{t|ko|시나고그}}
+{{trans-mid}}
+*{{lad}}: {{t|lad|esnoga}}, {{t|lad|sinagoga}}
+*{{pl}}: {{t|pl|synagoga|f}}, {{t+|pl|bożnica|f}}
+*{{lv}}: {{t|lv|sinagoga|f}}
+*{{li}}: {{t|li|synagoge}}
+*{{lt}}: {{t|lt|sinagoga|f}}
+*{{lb}}: {{t|lb|synagog}}
+*{{mk}}: {{t|mk|синагога|f}}
+*{{ml}}: {{t|ml|ജൂതപ്പള്ളി}}
+*{{ms}}: {{t|ms|saumaah}}, {{t|ms|kanisah}}, {{t|ms|sinagog}}
+*{{de}}: {{t|de|Synagoge|f}}
+*{{no}}: {{t|no|synagoge|m}}
+*{{oc}}: {{t|oc|sinagòga}}
+*{{it}}: {{t|it|sinagoga}}
+*{{ru}}: {{t|ru|синагога|f|tr=sinagóga}}
+*{{hy}}: {{t|hy|սինագոգ|tr=sinagog}}
+*{{fa}}: {{t|fa|کنیسه}}, {{t|fa|کنیسای}}, {{t+|fa|کنشت}}
+*{{pt}}: {{t|pt|sinagoga|f}}
+*{{ro}}: {{t|ro|sinagogă|f}}
+*{{gd}}: {{t|gd|sìonagog|f}}
+*{{es}}: {{t+|es|sinagoga|f}}
+*{{sv}}: {{t-|sv|synagoga|u}}
+*{{sh}}: {{t|sh|синагога}}
+*{{scn}}: {{t|scn|sinagoga}}
+*{{sk}}: {{t|sk|synagóga|f}}
+*{{sl}}: {{t|sl|sinagoga|f}}
+*{{sw}}: {{t|sw|sinagogi}}
+*{{tl}}: {{t|tl|inagoga}}
+*{{ta}}: {{t|ta|யூதர் திருக்கோயில்}}
+*{{tt}}: {{t|tt|sinagoga}}
+*{{th}}: {{t|th|สุเหร่ายิว}}
+*{{tr}}: {{t|tr|sinagog}}
+*{{uk}}: {{t|uk|синагога|f}}
+*{{ur}}: {{t|ur|شول}}
+*{{vi}}: {{t|vi|giáo đường Do thái}}
+*{{vo}}: {{t+|vo|sünagog}}, {{t|vo|sinagöp}}
+*{{cy}}: {{t|cy|synagog}}
+{{trans-bottom}}
+{{-rago-}}
+{{hu-fn-k1|zsinagóg|á}}{{hu-birt-tok|zsinagógá}}
+
+
+[[Kategória: Görög eredetű szavak]]
+{{hunl}}

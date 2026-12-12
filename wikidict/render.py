@@ -162,6 +162,7 @@ INTERNATIONAL_POS = {
     "eu": "naz.",
     "fi": "kv.",
     "fr": "int.",
+    "hu": "nk.",
     "it": "int.",
     "ja": "国際",
     "jbo": "int.",
@@ -195,6 +196,7 @@ POS_SYNONYMS = {
     "eu": "Sinonimoak",
     "fi": "Synonyymi",
     "fr": "Synonymes",
+    "hu": "Szinonimák",
     "it": "Sinonimi",
     "ja": "類義語",
     "ko": "유의어",
@@ -471,6 +473,8 @@ def find_etymology(
                         if subdefinitions:
                             definitions.append(subdefinitions)
             return definitions
+        case "hu":
+            items = get_items(("#", r"\*")) or [parsed_section.contents]
         case "it":
             items = get_items(("",), skip=("=== {{etim",))
         case "ja":
@@ -1162,7 +1166,11 @@ def get_output_file(source_dir: Path, snapshot: str) -> Path:
 
 
 def load_words(lang_src: str, lang_dst: str) -> tuple[str, list[tuple[str, str]], list[tuple[str, str]]]:
-    if lang_src == "de":
+    if lang.pre_expand[lang_dst]:
+        # The headings will only be there once pre-expanded (see `utils.extract_relevant_sections()`)
+        def has_interesting_sections(wikicode: str) -> bool:
+            return True
+    elif lang_src == "de":
         # It is not possible to use a regexp matcher
         def has_interesting_sections(wikicode: str) -> bool:
             wikicode = wikicode.lower()
