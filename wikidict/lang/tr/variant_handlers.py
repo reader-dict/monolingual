@@ -15,6 +15,10 @@ RE_LINK = re.compile(r"\[\[([^\[\]]++)\]\]")
 RE_SPLIT_CELLS = re.compile(r"(<[^<>]*+>|\|)")
 RE_TAG_NAME = re.compile(r"<(/?[a-zA-Z]++)")
 RE_PLACEHOLDER = re.compile(r"\x00(\d++)\x00")
+# `<strong class="error">Template loop detected: [[:Template:SAYFAADI]]</strong>es` → `[[WORDes]]`
+RE_LOOP = re.compile(
+    r"""(?:<strong class="error">)?Template loop detected: \[\[[^\[\]]*+\]\](?:</strong>)?([^<>|\n]*+)"""
+)
 
 
 def link_to_forms(link: str) -> list[str]:
@@ -69,12 +73,17 @@ def table_to_forms(word: str, wikitext: str) -> list[str]:
     ['giydik', 'giydim', 'giydiğimiz']
     >>> table_to_forms("sarman", '{| class="wikitable"\\n|-\\n! Yalın\\n| sarman\\n| [[sarmanlar]]\\n|-\\n! Belirtme\\n| style="x" | [[sarmanı]] || [[sarmanları]]\\n|}')
     ['sarmanlar', 'sarmanları', 'sarmanı']
+    >>> table_to_forms("ad", '{|\\n| <strong class="error">Template loop detected: [[:Template:SAYFAADI]]</strong>lar\\n|}')
+    ['adlar']
     >>> table_to_forms("hamsi", "hamsi (''belirtme hâli'' <b>[[hamsiyi#Türkçe|hamsiyi]]</b>)")
     []
     """
     forms: set[str] = set()
 
     for table in RE_TABLES.findall(wikitext):
+        if "Template loop detected" in table:
+            table = RE_LOOP.sub(rf"[[{word}\1]]", table)
+
         # Replace the links by placeholders, so that their `|` is not taken for a cell separator
         parts = RE_LINK.split(table)
         links = parts[1::2]
