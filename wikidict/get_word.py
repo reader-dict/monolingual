@@ -8,7 +8,7 @@ import sys
 
 from wikidict.parse import preprocess
 
-from . import constants, context, utils
+from . import constants, context, lang, utils
 from .render import parse_word, render_word
 from .stubs import Word, Words
 
@@ -94,7 +94,14 @@ def get_and_parse_word(word: str, locale: str, *, raw: bool = False, local: bool
             sys.exit(1)
 
         all_words: Words = {}
-        render_word((word, context.get_word(word)), all_words, locale, templates_status=templates_status)
+        pre_expanded = lang.pre_expand[utils.guess_locales(locale, use_log=False)[0]]
+        render_word(
+            (word, context.get_word(word, pre_expanded=pre_expanded)),
+            all_words,
+            locale,
+            pre_expanded=pre_expanded,
+            templates_status=templates_status,
+        )
         details = all_words[word]
     else:
         details = get_word(word, locale, templates_status=templates_status)

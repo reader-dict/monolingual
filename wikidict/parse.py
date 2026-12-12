@@ -3,9 +3,12 @@
 from __future__ import annotations
 
 import logging
+import multiprocessing
 import os
 import re
+import sys
 from datetime import timedelta
+from functools import partial
 from pathlib import Path
 from time import monotonic
 from typing import TYPE_CHECKING
@@ -33,6 +36,9 @@ if TYPE_CHECKING:
 
 
 log = logging.getLogger(__name__)
+
+# Words sent at once to each worker pre-expanding them (see `pre_expand_words()`)
+PRE_EXPAND_CHUNK_SIZE = 1000
 
 # Pages boundaries in the XML dump, and the size of the chunks read at once
 XML_PAGE_START = b"  <page>\n"
@@ -441,12 +447,79 @@ def process(file: Path, locale: str) -> bool:
                 description=f"[magenta][{lang_src.upper()}-{lang_dst.upper()}] Adapted templates [green]✓[/green]",
             )
 
-        if lang.pre_expand[lang_dst]:
-            context.analyze_templates(lang_dst)
+        if lang.pre_expand[lang_src]:
+            context.analyze_templates(lang_src)
 
     word_count = context.get_word_count()
     context.close_ctx()
+
+    if is_monolingual and lang.pre_expand[lang_src]:
+        pre_expand_words(locale)
+
     return word_count > 0
+
+
+def init_pre_expand_worker(locale: str) -> None:
+    utils.setup_logging(*utils.guess_locales(locale, use_log=False))
+    if not context.setup_modules_db(locale):
+        sys.exit(1)
+
+
+def pre_expand_word_job(w: tuple[str, str], locale: str) -> tuple[str, str | None]:
+    word, code = w
+    try:
+        return word, context.pre_expand_word(word, code, locale)
+    except Exception:
+        log.exception("ERROR with %r", word)
+        return word, None
+
+
+def pre_expand_words(locale: str) -> None:
+    """
+    Pre-expand all the words (see `context.pre_expand_word()`), and save them next to their raw wikitext.
+
+    It is done once here, rather than by each `--render`: until then, the headings are not there to find
+    which words to render, so every `--render` would pre-expand all the words.
+    """
+    lang_src, lang_dst = utils.guess_locales(locale, use_log=False)
+    if not context.setup_modules_db(locale):
+        return
+
+    ctx = context.get_ctx()
+    ctx.clear_pre_expanded_words()
+    words = list(ctx.fetch_words())
+    done: list[tuple[str, str]] = []
+
+    if multiprocessing.get_start_method(allow_none=True) != "spawn":
+        multiprocessing.set_start_method("spawn", force=True)
+
+    with Progress(
+        SpinnerColumn(),
+        TextColumn("[bold blue]{task.description}"),
+        BarColumn(complete_style="green", finished_style="bold green"),
+        TaskProgressColumn(),
+        MofNCompleteColumn(),
+        TextColumn("•"),
+        TimeElapsedColumn(),
+    ) as progress:
+        task = progress.add_task(f"[cyan][{lang_src.upper()}-{lang_dst.upper()}] Pre-expanding words", total=len(words))
+        with multiprocessing.Pool(initializer=init_pre_expand_worker, initargs=(lang_src,)) as pool:
+            for word, code in pool.imap_unordered(
+                partial(pre_expand_word_job, locale=lang_src), words, chunksize=PRE_EXPAND_CHUNK_SIZE
+            ):
+                if code is not None:
+                    done.append((word, code))
+                    if len(done) >= context.WORDS_BATCH_SIZE:
+                        ctx.save_pre_expanded_words(done)
+                        done.clear()
+                progress.advance(task)
+        ctx.save_pre_expanded_words(done)
+        progress.update(
+            task,
+            description=f"[magenta][{lang_src.upper()}-{lang_dst.upper()}] Pre-expanded words [green]✓[/green]",
+        )
+
+    context.close_ctx()
 
 
 def get_latest_dump_file(source_dir: Path) -> Path | None:

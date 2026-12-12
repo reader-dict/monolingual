@@ -52,6 +52,9 @@ log = logging.getLogger(__name__)
 # Number of words inserted at once while building the database
 WORDS_BATCH_SIZE = 10_000
 
+# The words with their templates pre-expanded by `--parse` (see `pre_expand_word()`), next to their raw wikitext
+PRE_EXPANDED_TABLE = "pre_expanded_words"
+
 # Nested templates expansions are cached by (name, arguments), up to that many characters per process
 NESTED_CACHE_MAX_CHARS = 20_000_000
 # Nested template calls being expanded are tracked, up to that many entries per process
@@ -314,8 +317,28 @@ class Context:
         """)
         self.ctx.db_conn.commit()
 
-    def fetch_words(self) -> Generator[tuple[str, str]]:
-        yield from self._scan("SELECT title, body FROM pages WHERE namespace_id = 0 AND redirect_to IS NULL")
+    def fetch_words(self, *, pre_expanded: bool = False) -> Generator[tuple[str, str]]:
+        if pre_expanded:
+            yield from self._scan(f"""
+                SELECT pages.title, pre.body FROM pages JOIN {PRE_EXPANDED_TABLE} AS pre USING (title)
+                 WHERE pages.namespace_id = 0 AND pages.redirect_to IS NULL
+            """)
+        else:
+            yield from self._scan("SELECT title, body FROM pages WHERE namespace_id = 0 AND redirect_to IS NULL")
+
+    def has_pre_expanded_words(self) -> bool:
+        query = "SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = ?"
+        return self.ctx.db_conn.execute(query, (PRE_EXPANDED_TABLE,)).fetchone() is not None
+
+    def clear_pre_expanded_words(self) -> None:
+        execute = self.ctx.db_conn.execute
+        execute(f"DROP TABLE IF EXISTS {PRE_EXPANDED_TABLE}")
+        execute(f"CREATE TABLE {PRE_EXPANDED_TABLE} (title TEXT PRIMARY KEY, body TEXT NOT NULL)")
+        self.ctx.db_conn.commit()
+
+    def save_pre_expanded_words(self, words: list[tuple[str, str]]) -> None:
+        self.ctx.db_conn.executemany(f"INSERT OR REPLACE INTO {PRE_EXPANDED_TABLE} (title, body) VALUES (?, ?)", words)
+        self.ctx.db_conn.commit()
 
     def fetch_redirections(self) -> Generator[tuple[str, str]]:
         yield from self._scan("SELECT title, redirect_to FROM pages WHERE namespace_id = 0 AND redirect_to IS NOT NULL")
@@ -344,9 +367,12 @@ class Context:
         self.ctx.errors.clear()
         return errors
 
-    def get_word(self, title: str) -> str:
+    def get_word(self, title: str, *, pre_expanded: bool = False) -> str:
         self.flush_words()
-        query = "SELECT body FROM pages WHERE namespace_id = 0 AND title = ?"
+        if pre_expanded:
+            query = f"SELECT body FROM {PRE_EXPANDED_TABLE} WHERE title = ?"
+        else:
+            query = "SELECT body FROM pages WHERE namespace_id = 0 AND title = ?"
         return str(self.ctx.db_conn.execute(query, (title,)).fetchone()[0])
 
     def get_word_count(self) -> int:
@@ -432,8 +458,8 @@ def get_then_clear_errors() -> list[str]:
     return get_ctx().get_and_clean_errors()
 
 
-def get_word(title: str) -> str:
-    return get_ctx().get_word(title)
+def get_word(title: str, *, pre_expanded: bool = False) -> str:
+    return get_ctx().get_word(title, pre_expanded=pre_expanded)
 
 
 def get_word_count() -> int:
@@ -512,6 +538,16 @@ def pre_expand(wikitext: str) -> str:
     # Errors raised in the parts that will be dropped (like translations) must not skip the word's definitions
     get_then_clear_errors()
     return expanded
+
+
+def pre_expand_word(word: str, wikitext: str, locale: str) -> str:
+    """
+    The wikitext of a word, with the templates writing its structure expanded (see `pre_expand()`).
+
+    It is done once for all by `--parse`, whatever the language of the words to render.
+    """
+    new_word(word)
+    return clean_html_output(pre_expand(wikitext), locale)
 
 
 def template_name(wikitext: str) -> str:

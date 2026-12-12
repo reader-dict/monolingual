@@ -826,19 +826,25 @@ def parse_word(
     locale: str,
     *,
     force: bool = False,
+    pre_expanded: bool = False,
     templates_status: list[tuple[str, str]] | None = None,
 ) -> Word | None:
     """Parse *code* Wikicode to find word details.
     *force* can be set to True to force the pronunciation guessing.
     It is disabled by default to speed-up the overall process, but enabled when
     called from `get_word.get_and_parse_word()`.
+    *pre_expanded* tells that *code* comes from the words pre-expanded by `--parse` (see `context.pre_expand_word()`).
     """
+    lang_src, lang_dst = utils.guess_locales(locale, use_log=False)
+
     # Init the Lua interpreter for this word
     if DEBUG_LUA:
         log.info(word)
-    context.new_word(word)
-
-    lang_src, lang_dst = utils.guess_locales(locale, use_log=False)
+    if lang.pre_expand[lang_src] and not pre_expanded:
+        # The headings are written by templates
+        code = context.pre_expand_word(word, code, lang_src)
+    else:
+        context.new_word(word)
 
     # Fast path: stop right now when nothing interesting is found for this word
     if not (code := adjust_wikicode(code, lang_dst, templates_status=templates_status, word=word)):
@@ -942,11 +948,12 @@ def render_word(
     results: Words,
     locale: str,
     *,
+    pre_expanded: bool = False,
     templates_status: list[tuple[str, str]] | None = None,
 ) -> None:
     word, code = w
     try:
-        details = parse_word(word, code, locale, templates_status=templates_status)
+        details = parse_word(word, code, locale, pre_expanded=pre_expanded, templates_status=templates_status)
     except Exception:
         log.exception("ERROR with %r", word)
     else:
@@ -969,7 +976,8 @@ def render_word_job(
     """
     results: Words = {}
     templates_status: list[tuple[str, str]] = []
-    render_word(w, results, locale, templates_status=templates_status)
+    lang_src, _ = utils.guess_locales(locale, use_log=False)
+    render_word(w, results, locale, pre_expanded=lang.pre_expand[lang_src], templates_status=templates_status)
     return w[0], results.get(w[0]), templates_status, context.pop_templates_perf()
 
 
@@ -1166,11 +1174,7 @@ def get_output_file(source_dir: Path, snapshot: str) -> Path:
 
 
 def load_words(lang_src: str, lang_dst: str) -> tuple[str, list[tuple[str, str]], list[tuple[str, str]]]:
-    if lang.pre_expand[lang_dst]:
-        # The headings will only be there once pre-expanded (see `utils.extract_relevant_sections()`)
-        def has_interesting_sections(wikicode: str) -> bool:
-            return True
-    elif lang_src == "de":
+    if lang_src == "de":
         # It is not possible to use a regexp matcher
         def has_interesting_sections(wikicode: str) -> bool:
             wikicode = wikicode.lower()
@@ -1193,7 +1197,13 @@ def load_words(lang_src: str, lang_dst: str) -> tuple[str, list[tuple[str, str]]
         TimeElapsedColumn(),
     ) as progress:
         task = progress.add_task(f"[cyan][{lang_src.upper()}-{lang_dst.upper()}] Loading words", total=None)
-        words = [item for item in ctx.fetch_words() if has_interesting_sections(item[1])]
+        # The headings written by templates are in the words pre-expanded by `--parse`
+        pre_expanded = lang.pre_expand[lang_src]
+        if pre_expanded and not ctx.has_pre_expanded_words():
+            log.error("The words were not pre-expanded. Run with --parse again ... ")
+            words = []
+        else:
+            words = [item for item in ctx.fetch_words(pre_expanded=pre_expanded) if has_interesting_sections(item[1])]
 
         # Final update to ensure we show 100%
         progress.update(
