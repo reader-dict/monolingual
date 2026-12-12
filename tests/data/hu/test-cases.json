@@ -64,13 +64,50 @@
         ]
     ],
     "arcüreggyulladás": [
-        [],
+        [
+            "[ˈɒrt͡syrɛɟːulːɒdaːʃ]"
+        ],
         [
             "<i>arcüreg</i> +\u200e <i>gyulladás</i>"
         ],
         {
             "Főnév": [
                 "(orvostudomány) Az arcüreggyulladás (sinusitis) az orr és az orrmelléküregek nyálkahártyájának gyulladásos állapota, amelyet különböző fertőző ágensek, például vírusok, baktériumok vagy gombák okozhatnak. Az arcüreggyulladás jelentős kellemetlenségeket és fájdalmat okozhat, mivel a gyulladás miatt az orrmelléküregek elzáródnak, így a váladék nem tud kiürülni, ami nyomásérzést, fájdalmat és további tüneteket eredményez. Az arcüreggyulladás akut és krónikus formában is előfordulhat."
+            ]
+        },
+        [],
+        []
+    ],
+    "fő": [
+        [
+            "[ˈføː]"
+        ],
+        [
+            "Lásd a fej szónál.",
+            "Ősi örökség az uráli korból, vö. erza <i>пиемс</i>, nyenyec <i>пи</i>."
+        ],
+        {
+            "Ige": [
+                "Tűzön melegszik vagy forr."
+            ],
+            "Melléknév": [
+                "Csak összetételekben (<i>fő-</i>)"
+            ],
+            "Kifejezések": [
+                "bolond fővel",
+                "egy főre eső",
+                "emelt fővel",
+                "főbe lő",
+                "három főből áll",
+                "kiművelt emberfők"
+            ],
+            "Származékok": [
+                "(csak összetételekben: főnök)",
+                "államfő",
+                "asztalfő",
+                "családfő",
+                "főtt",
+                "<i>(igekötős alakok)</i>: | elfő &#124;&nbsp;felfő &#124;&nbsp;kifő &#124;&nbsp;megfő &#124;&nbsp;összefő &#124;&nbsp;szétfő &#124;&nbsp;"
             ]
         },
         [],
@@ -101,7 +138,9 @@
         []
     ],
     "színpad": [
-        [],
+        [
+            "[ˈsiːmpɒd]"
+        ],
         [
             "<i>szín</i> +\u200e <i>pad</i>"
         ],
@@ -115,5 +154,66 @@
         },
         [],
         []
+    ],
+    "zsinagóga": [
+        [
+            "[ˈʒinɒɡoːɡɒ]"
+        ],
+        [
+            "A szó a görög συναγωγή, szünagógé, azaz „gyűlés” vagy „gyülekezés” szóból származik, indoeurópai eredetű."
+        ],
+        {
+            "Főnév": [
+                "A zsinagóga (héberül: בֵּית כְּנֶסֶת bét kneszet, „a gyülekezés háza”; jiddisül: שול shul) a zsidó istentisztelet helye."
+            ]
+        },
+        [],
+        [
+            "zsinagógaként",
+            "zsinagógába",
+            "zsinagógában",
+            "zsinagógából",
+            "zsinagógád",
+            "zsinagógához",
+            "zsinagógái",
+            "zsinagógáid",
+            "zsinagógáig",
+            "zsinagógáik",
+            "zsinagógáim",
+            "zsinagógáink",
+            "zsinagógáitok",
+            "zsinagógája",
+            "zsinagógájuk",
+            "zsinagógák",
+            "zsinagógákat",
+            "zsinagógákba",
+            "zsinagógákban",
+            "zsinagógákból",
+            "zsinagógákhoz",
+            "zsinagógákig",
+            "zsinagógákkal",
+            "zsinagógákká",
+            "zsinagógákként",
+            "zsinagógáknak",
+            "zsinagógáknál",
+            "zsinagógákon",
+            "zsinagógákra",
+            "zsinagógákról",
+            "zsinagógáktól",
+            "zsinagógákért",
+            "zsinagógám",
+            "zsinagógán",
+            "zsinagógának",
+            "zsinagógánk",
+            "zsinagógánál",
+            "zsinagógára",
+            "zsinagógáról",
+            "zsinagógát",
+            "zsinagógátok",
+            "zsinagógától",
+            "zsinagógával",
+            "zsinagógává",
+            "zsinagógáért"
+        ]
     ]
 }

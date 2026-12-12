@@ -22,10 +22,13 @@ handlers = {
     "flexion": lambda tpl, parts, data, word: parts[0],
     "rev-flexion": render_rev_flexion,
     # Form-of templates
+    "accusative of": lemma_at(1),  # {{accusative of|hu|rövidebb}}
     "felsőfok": lemma_at(1),  # {{felsőfok|hu|inaktív}}
     "form of": lemma_at(2),  # {{form of|hu|főnévi igenévi alakja|bízik|invert=1}}
     "hunmultE3": lemma_at(0),  # {{hunmultE3|[[esik]]}}
     "inflection of": lemma_at(1),  # {{inflection of|hu|eltéved||past}}
     "középfok": lemma_at(0),  # {{középfok|[[jó]]}}
+    "nonstandard spelling of": lemma_at(1),  # {{nonstandard spelling of|cmn|sc=Latn|mī}
     "plural of": lemma_at(1),  # {{plural of|hu|szék}}
+    "többesszám": lemma_at(0),  # {{többesszám|[[briliáns]]}}
 }

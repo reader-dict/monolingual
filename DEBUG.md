@@ -31,7 +31,7 @@ Re-run the command prepending `KEEP_UNFINISHED=1` to display the raw HTML, and b
 
 ## `--parse`
 
-Lst all words not taken into account with current head sections:
+List all words not taken into account with current head sections:
 
 ```shell
 DEBUG_PARSE=1 python -m wikidict LOCALE --parse >out.log
@@ -41,7 +41,7 @@ DEBUG_PARSE=1 python -m wikidict LOCALE --parse >out.log
 
 ### DEBUG_SECTIONS
 
-Lst all unhandled sections:
+List all unhandled sections:
 
 ```shell
 DEBUG_SECTIONS=1 python -m wikidict LOCALE --render | sort -u >out.log

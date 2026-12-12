@@ -1,0 +1,262 @@
+{{hunfn}}
+* [[lényeges dolog]]
+{{-etim-}}
+Lásd a [[fej]] szónál.
+{{-expr-}}
+# [[bolond fővel]]
+# [[egy főre eső]]
+# [[emelt fővel]]
+# [[főbe lő]]
+# [[három főből áll]]
+# [[kiművelt emberfők]]
+{{-der-}}
+* (csak összetételekben: [[főnök]])
+* [[államfő]]
+* [[asztalfő]]
+* [[családfő]]
+{{hunige2}}
+# Tűzön melegszik vagy forr.
+{{-etim-}}
+Ősi örökség az [[uráli]] korból, vö. [[erza]] ''[[пиемс]]'', [[nyenyec]] ''пи''.
+{{-ford-}}
+{{trans-see|fő|forr}}
+{{-der-}}
+* [[főtt]]
+{{igekot
+|el=+
+|fel=+
+|ki=+
+|meg=+
+|össze=+
+|szét=+
+}}
+{{hunmell2}}
+#Csak összetételekben (''fő-'')
+{{-etim-}}
+Lásd a [[fej]] szónál.
+{{-ford-}}
+{{trans-top}}
+*{{en}}: {{t|en|main}}
+*{{ar}}: {{t|ar|رَئِيسِيّ|tr=ra’īsiy}}
+*{{az}}: {{t|az|ana}}
+*{{be}}: {{t|be|галоўны}}
+*{{bg}}: {{t|bg|главен}}
+*{{cs}}: {{t|cs|hlavní}}
+*{{da}}: {{t|da|hoved-}}
+*{{eo}}: {{t|eo|ĉefa}}
+*{{et}}: {{t|et|pea-}}
+*{{fi}}: {{t|fi|pää-}}, {{t|fi|pääasiallinen}}, {{t|fi|valta|alt=valta-}}
+*{{fr}}: {{t|fr|principal}}
+*{{el}}: {{t|el|κυρίως}}
+*{{ka}}: {{t|ka|მთავარი}}
+*{{he}}: {{t|he|ראשי|tr=rashí}}
+*{{nl}}: {{t|nl|hoofd-}}
+*{{id}}: {{t|id|terutama}}, {{t|id|paling penting}}
+*{{ja}}: {{t|ja|主|tr=shu}}, {{t+|ja|主要|tr=shuyō}}, {{t+|ja|主|tr=omo}}
+*{{ca}}: {{t|ca|principal}}
+*{{km}}: {{t|km|ដើម|tr=daəm}}
+*{{zh}}: {{t|cmn|首要|tr=shǒuyào}}, {{t|cmn|重要|tr=zhòngyào}}, {{t|cmn|主要 的|tr=zhǔyào de}}
+*{{ko}}: {{t|ko|주요한|tr=juyohan}}
+{{trans-mid}}
+*{{pl}}: {{t|pl|główny}}
+*{{mk}}: {{t|mk|главен}}
+*{{ms}}: {{t|ms|utama}}, {{t|ms|tino}}
+*{{mi}}: {{t|mi|matua}}
+*{{de}}: {{t|de|Haupt-}}
+*{{no}}: {{t|no|hoved-}}
+*{{it}}: {{t|it|principale}}
+*{{ru}}: {{t|ru|главный}}
+*{{pt}}: {{t|pt|principal}}
+*{{ro}}: {{t|ro|principal}}
+*{{es}}: {{t|es|principal}}
+*{{sv}}: {{t|sv|huvud-}}
+*{{sk}}: {{t|sk|hlavný}}
+*{{sl}}: {{t|sl|gláven}}
+*{{te}}: {{t|te|ముఖ్యమైన}}, {{t|te|ప్రధానమైన}}
+*{{tr}}: {{t|tr|ana}}
+*{{uk}}: {{t|uk|головний}}
+*{{vi}}: {{t|vi|chính}}, {{t|vi|chủ}}, {{t|vi|chủ yếu}}, {{t|vi|quan trọng}}
+{{trans-bottom}}
+#(csak összetételekben használatos: fő-)
+* [[államfő]]
+* [[asztalfő]]
+* [[családfő]]
+* [[főagronómus]]
+* [[főág]]
+* [[főalak]]
+* [[főállás]]
+* [[főáram]]
+* [[főárboc]]
+* [[főbejárat]]
+* [[főbelövés]]
+* [[főbiccentés]]
+* [[főbizalmi]]
+* [[főbérlet]]
+* [[főbérlő]]
+* [[főbérlőnő]]
+* [[főbíró]]
+* [[főbűn]]
+* [[főbűnös]]
+* [[főbüntetés]]
+* [[főcsap]]
+* [[főcsatorna]]
+* [[főcsoport]]
+* [[főcsővezető]]
+* [[főcím]]
+* [[fődiszpécser]]
+* [[fődolog]]
+* [[főellenőr]]
+* [[főelőadó]]
+* [[főember]]
+* [[főemlős]]
+* [[főépítésvezető]]
+* [[főépület]]
+* [[főétkezés]]
+* [[főfa]]
+* [[főfal]]
+* [[főfelügyelő]]
+* [[főfoglalkozás]]
+* [[főfoglalkozású]]
+* [[főfogás]]
+* [[főfolyosó]]
+* [[főforrás]]
+* [[főfront]]
+* [[főgazda]]
+* [[főgenerális]]
+* [[főgimnázium]]
+* [[főgyökér]]
+* [[főgépész]]
+* [[főgóré]]
+* [[főhadiszállás]]
+* [[főhadnagy]]
+* [[főhajtás]]
+* [[főhajó]]
+* [[főhangsúly]]
+* [[főhatalom]]
+* [[főhatóság]]
+* [[főhely]]
+* [[főherceg]]
+* [[főhivatalnok]]
+* [[főhivatású]]
+* [[főhomlokzat]]
+* [[főhörgő]]
+* [[főhős]]
+* [[főidény]]
+* [[főigazgató]]
+* [[főigazgatóság]]
+* [[főintézet]]
+* [[főintéző]]
+* [[főiskola]]
+* [[főispán]]
+* [[főisten]]
+* [[főjavítás]]
+* [[főjegyző]]
+* [[főkalauz]]
+* [[főkamarás]]
+* [[főkapitány]]
+* [[főkapitányság]]
+* [[főkapu]]
+* [[főkép]]
+* [[főkertész]]
+* [[főkérdés]]
+* [[főkolompos]]
+* [[főkomornyik]]
+* [[főkonzul]]
+* [[főkormányzó]]
+* [[főkortes]]
+* [[főkönyv]]
+* [[főkönyvelő]]
+* [[főkötő]]
+* [[főlakáj]]
+* [[főlovászmester]]
+* [[főlépcső]]
+* [[főmadám]]
+* [[főmeder]]
+* [[főmegbízott]]
+* [[főmondat]]
+* [[főmufti]]
+* [[főmunkatárs]]
+* [[főméltóság]]
+* [[főmérnök]]
+* [[főműhely]]
+* [[főnemes]]
+* [[főnemesség]]
+* [[főnyeremény]]
+* [[főnév]]
+* [[főnézet]]
+* [[főnővér]]
+* [[főoltár]]
+* [[főorvos]]
+* [[főorvosnő]]
+* [[főosztály]]
+* [[főosztályvezető]]
+* [[főpap]]
+* [[főpapnő]]
+* [[főparancsnok]]
+* [[főpecsétőr]]
+* [[főpincér]]
+* [[főpolgármester]]
+* [[főportás]]
+* [[főposta]]
+* [[főpróba]]
+* [[főpályaudvar]]
+* [[főpásztor]]
+* [[főpénztár]]
+* [[főrabbi]]
+* [[főrangú]]
+* [[főrend]]
+* [[főrendező]]
+* [[főrendiház]]
+* [[főrendű]]
+* [[főrevizor]]
+* [[főrész]]
+* [[főrészvényes]]
+* [[fősereg]]
+* [[főszak]]
+* [[főszakács]]
+* [[főszempont]]
+* [[főszemély]]
+* [[főszerep]]
+* [[főszereplő]]
+* [[főszerkesztő]]
+* [[főszezon]]
+* [[főszolgabíró]]
+* [[főszolgabíróné]]
+* [[főtantárgy]]
+* [[főtanács]]
+* [[főtanácsos]]
+* [[főtartó]]
+* [[főtemplom]]
+* [[főtendencia]]
+* [[főtengely]]
+* [[főtermény]]
+* [[főtiszt]]
+* [[főtisztelendő]]
+* [[főtiszteletű]]
+* [[főtisztviselő]]
+* [[főtitkár]]
+* [[főtámasz]]
+* [[főtárgyalás]]
+* [[főtér]]
+* [[főtörzsőrmester]]
+* [[főudvarmester]]
+* [[főuralom]]
+* [[főúr]]
+* [[főút]]
+* [[főutca]]
+* [[főútvonal]]
+* [[főügyész]]
+* [[főünnep]]
+* [[főütőér]]
+* [[főüzlet]]
+* [[fővadász]]
+* [[fővádlott]]
+* [[főváros]]
+* [[fővetés]]
+* [[fővezeték]]
+* [[fővezér]]
+* [[fővédnök]]
+* [[fővilágosító]]
+* [[fővonal]]
+* [[fővölgy]]
+* [[főzeneigazgató]]

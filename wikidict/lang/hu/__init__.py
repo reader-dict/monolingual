@@ -19,41 +19,63 @@ head_sections = ("hu",)
 etyl_section = ("etimológia",)
 sections = (
     *etyl_section,
+    # "betű",  # letter, see #2634
+    "előtag",  # prefix
     "fokozott melléknév",  # "intensified adjective"?
     "földrajzi név",  # graphical name
     "főnév",  # noun
     # "gyök",  # root
+    "használat",  # usage note
     "határozószó",  # adverb
     "ige",  # verb
-    "igealak",  # verb form
-    "igeragozás",  # conjugation
+    "indulatszó",  # interjection
+    "kérdő névmás",  # interrogative pronoun
     "kifejezés",  # expression
     "kötőszó",  # conjunction
+    "közmondás",  # proverb
     "melléknév",  # adjective
+    "mondatszó",  # sentence
+    "mozaikszó",  # acronym
+    "mutató névmás",  # demonstrative pronoun
+    "névelő",  # article
+    "névmás",  # pronoun
+    "névutó",  # postposition
     "ragozás",  # inflection
     "rendszertani név",  # taxonomic name
+    "rövidítés",  # contraction
     "szimbólum",  # symbol
     "számjegy",  # digit
     "számnév",  # numeral
     "származékok",  # derived terms
+    "személyes névmás",  # personal pronoun
     "szinonimák",  # synonyms
+    "szókapcsolat",  # phrase
+    "szólás",  # idiomatic expression
+    "többes számú főnév",  # plural noun
+    "toldalék",  # affix
     "tulajdonnév",  # proper noun
 )
 
 variant_templates = (
     "{{flexion",
     # Form-of templates: the word is a form of another one
+    "{{accusative of",
     "{{felsőfok",  # superlative
     "{{form of",
     "{{hunmultE3",  # past tense
     "{{inflection of",
     "{{középfok",  # comparative
+    "{{nonstandard spelling of",
     "{{plural of",
+    "{{többesszám",  # plural
 )
 
 reverse_variant_templates = ("{{rev-flexion",)
 
-definitions_to_ignore = ("[[?]]",)
+definitions_to_ignore = (
+    "[[?]]",
+    ":Kategória:",
+)
 
 # The headings are written by templates: `{{hunfn}}` → `{{hun}}` → `{{címszó-nyelvkód|hu}}` (`==hu==`) …
 pre_expand = True
@@ -61,9 +83,9 @@ pre_expand_templates = (
     # Lists of derived terms, without heading
     "igekot",
     # Inflection tables: the forms are taken from them (see `adjust_wikicode()`)
-    "hu-birt*",
-    "hu-conj*",
-    "hu-fn*",
+    "*-birt*",
+    "*-conj*",
+    "*-fn*",
 )
 # Boxes at the top of the pages (taken from Wikipedia): never needed, and slow to expand
 pre_expand_skipped = r"(?i)infobox|^[^:]+:(?:species|chem|drug|taxo|auto)box\b"
@@ -89,16 +111,18 @@ def find_pronunciations(code: str, locale: str) -> list[str]:
 
 
 RE_CLEANUPS = [
-    # `==[[:w:magyar nyelv|Magyar]]==` → `==Magyar==`
-    (re.compile(r"(?m)^==\[\[:w:[^|]++\|([^\]]++)\]\]=="), r"==\1=="),
-    # `==Magyar==\n\n# ...` → `==Magyar==\n===Főnév===\n# ...`
+    # `==hu==\n\n# ...` → `==hu==\n===Főnév===\n# ...`
     (re.compile(r"(?m)^==([^=]+)==\n\n#"), r"==\1==\n===Főnév===\n#"),
     # `<sup><sup>te</sup></sup>` → ``
-    (re.compile(r"<sup>.+</sup>"), ""),
+    (re.compile(r"<sup><sup>.+</sup></sup>"), ""),
     # `| [[encarrílate#Spanyol|encarrílate]]<br />[[encarrilate#Spanyol|encarrilate]]` → `| [[encarrílate#Spanyol|encarrílate]]\n| [[encarrilate#Spanyol|encarrilate]]`
     (re.compile(r"(?m)^(\|[^\]]++\]\])<br[ ]*/?>(\[\[[^\n]++)"), r"\1\n| \2"),
     # `| [[non#olasz|non]] [[sessualizzare#olasz|sessualizzàre]]` → `| [[sessualizzare#olasz|sessualizzàre]]`
     (re.compile(r"(?m)^\|[ ]*\[\[(me|ne|no|non|nos|os|se|te)#[^|]++\|\1\]\][ ]*([^\n]++)"), r"| \2"),
+    # `# # definition` (a typo on some pages) → `# definition`
+    (re.compile(r"(?m)^#[ ]*#[ ]+"), "# "),
+    # Definitions with only a label (`# {{label|hu|gyógyszertan}}`) → ``
+    (re.compile(r"(?m)^#[ ]*\{\{label[^}]++\}\}\s*$"), ""),
 ]
 RE_VARIANTS = [
     # <i>[[hosszú#Magyar|hosszú]]</i> középfokú alakja
@@ -119,15 +143,18 @@ def adjust_wikicode(
 ) -> str:
     # sourcery skip: inline-immediately-returned-variable
     r"""
-    >>> adjust_wikicode("==[[:w:magyar nyelv|Magyar]]==", LANG, word="Paraíba")
-    '==Magyar=='
-
-    >>> adjust_wikicode("==Magyar==\n\n# ...", LANG)
-    '==Magyar==\n===Főnév===\n# ...'
+    >>> adjust_wikicode("==hu==\n\n# ...", LANG)
+    '==hu==\n===Főnév===\n# ...'
 
     >>> adjust_wikicode("<sup><sup>te</sup></sup>", LANG)
     ''
     >>> adjust_wikicode("<sup><sup>vos<sup>2</sup></sup></sup>", LANG)
+    ''
+
+    >>> adjust_wikicode("# # definition", LANG)
+    '# definition'
+
+    >>> adjust_wikicode("# {{label|hu|gyógyszertan}}", LANG)
     ''
 
     >>> adjust_wikicode("| [[encarrílate#Spanyol|encarrílate]]<br />[[encarrilate#Spanyol|encarrilate]]", LANG)
@@ -140,13 +167,10 @@ def adjust_wikicode(
     '| [[encarrilen#Spanyol|encarrilen]]'
     """
     # `WORD` → ``
-    code = re.sub(rf"(?m){word}$", "", code)
+    code = re.sub(rf"(?m){re.escape(word)}$", "", code)
 
     for pattern, rpl in RE_CLEANUPS:
         code = pattern.sub(rpl, code)
-
-    # `# # definition` (a typo on some pages) → `# definition`
-    code = re.sub(r"(?m)^#[ ]*#[ ]+", "# ", code)
 
     # Change derived terms/synonyms list type
     lines: list[str] = []

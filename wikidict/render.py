@@ -473,6 +473,8 @@ def find_etymology(
                         if subdefinitions:
                             definitions.append(subdefinitions)
             return definitions
+        case "hu":
+            items = get_items(("#", r"\*")) or [parsed_section.contents]
         case "it":
             items = get_items(("",), skip=("=== {{etim",))
         case "ja":
