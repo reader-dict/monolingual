@@ -14,7 +14,7 @@ RE_LINK = re.compile(r"\[\[([^\[\]]++)\]\]")
 # The separators are kept, to know when an HTML header starts and ends.
 RE_SPLIT_CELLS = re.compile(r"(<[^<>]*+>|\|)")
 RE_TAG_NAME = re.compile(r"<(/?[a-zA-Z]++)")
-RE_PLACEHOLDER = re.compile(r"\x00(\d++)\x00")
+RE_PLACEHOLDER = re.compile(r"\x00(\d++)\x00.*?")
 # `<strong class="error">Template loop detected: [[:Template:SAYFAADI]]</strong>es` → `[[WORDes]]`
 RE_LOOP = re.compile(
     r"""(?:<strong class="error">)?Template loop detected: \[\[[^\[\]]*+\]\](?:</strong>)?([^<>|\n]*+)"""
@@ -75,6 +75,8 @@ def table_to_forms(word: str, wikitext: str) -> list[str]:
     ['sarmanlar', 'sarmanları', 'sarmanı']
     >>> table_to_forms("ad", '{|\\n| <strong class="error">Template loop detected: [[:Template:SAYFAADI]]</strong>lar\\n|}')
     ['adlar']
+    >>> table_to_forms("υποατομικός", "{| style='background:#fdfdfd; text-align:center; width:100%' class='çekim inflection-table'\\n| style='color:black' | [[υποατομικός#Yunanca|υποατομικός]] (ypoatomikós)\\n| style='color:black' | [[υποατομική#Yunanca|υποατομική]] (ypoatomikí)\\n|}")
+    ['υποατομική']
     >>> table_to_forms("hamsi", "hamsi (''belirtme hâli'' <b>[[hamsiyi#Türkçe|hamsiyi]]</b>)")
     []
     """
