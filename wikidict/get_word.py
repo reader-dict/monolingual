@@ -22,9 +22,6 @@ def italic(value: str) -> str:
 
 def get_word(word: str, locale: str, *, templates_status: list[tuple[str, str]] | None = None) -> Word:
     """Get a *word* wikicode and parse it."""
-    if not context.setup_modules_db(locale):
-        sys.exit(1)
-
     url = f"https://{utils.guess_lang_origin(locale)}.wiktionary.org/w/index.php?title={word}&action=raw"
     with constants.SESSION.get(url) as req:
         req.raise_for_status()
@@ -91,9 +88,6 @@ def get_and_parse_word(word: str, locale: str, *, raw: bool = False, local: bool
     templates_status: list[tuple[str, str]] = []
 
     if local:
-        if not context.setup_modules_db(locale):
-            sys.exit(1)
-
         all_words: Words = {}
         render_word((word, context.get_word(word)), all_words, locale, templates_status=templates_status)
         details = all_words[word]
@@ -159,6 +153,9 @@ def main(locale: str, word: str, *, raw: bool = False, local: bool = False) -> i
     """Entry point."""
 
     lang_src, _ = utils.guess_locales(locale, use_log=False)
+
+    if not context.setup_modules_db(lang_src):
+        sys.exit(1)
 
     # If *word* is empty, get a random word
     word = word or utils.get_random_word(lang_src)
