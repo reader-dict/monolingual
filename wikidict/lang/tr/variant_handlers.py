@@ -14,7 +14,7 @@ RE_LINK = re.compile(r"\[\[([^\[\]]++)\]\]")
 # The separators are kept, to know when an HTML header starts and ends.
 RE_SPLIT_CELLS = re.compile(r"(<[^<>]*+>|\|)")
 RE_TAG_NAME = re.compile(r"<(/?[a-zA-Z]++)")
-RE_PLACEHOLDER = re.compile(r"\x00(\d++)\x00.*?")
+RE_PLACEHOLDER = re.compile(r"\x00(\d++)\x00(?:\s*+\([^()]*+\))?")
 # `<strong class="error">Template loop detected: [[:Template:SAYFAADI]]</strong>es` → `[[WORDes]]`
 RE_LOOP = re.compile(
     r"""(?:<strong class="error">)?Template loop detected: \[\[[^\[\]]*+\]\](?:</strong>)?([^<>|\n]*+)"""
