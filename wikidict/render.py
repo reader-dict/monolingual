@@ -1038,7 +1038,7 @@ def render(
             for word, details, word_templates_status, templates_perf in pool.imap_unordered(
                 partial(render_word_job, locale=locale),
                 in_words,
-                chunksize=constants.WORKER_SIZE,
+                chunksize=constants.WORKER_CHUNK_SIZE,
             ):
                 if details is not None:
                     results_final[word] = details

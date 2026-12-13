@@ -93,7 +93,7 @@ def pre_expand_words(locale: str) -> None:
             for title, body in pool.imap_unordered(
                 partial(pre_expand_job, locale=locale),
                 words,
-                chunksize=constants.WORKER_SIZE,
+                chunksize=constants.WORKER_CHUNK_SIZE,
             ):
                 progress.advance(task)
 
