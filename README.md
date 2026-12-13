@@ -1,8 +1,31 @@
-# reader.dict Monolingual Dictionaries
+# reader.dict - The Official Dictionary Engine
 
 ![reader.dict logo](https://github.com/reader-dict/.github/raw/refs/heads/main/profile/header-logo.svg)
 
-Features, **downloads**, installation instructions, and changelogs, are available on [reader.dict](https://www.reader-dict.com).
+**This is the official, actively maintained source repository behind [reader.dict](https://www.reader-dict.com)** (originally started in 2020 as *eBook Reader Dictionaries*).
+
+Over the past six years, this engine has been continuously refined to parse Wiktionary data into clean, inflection-aware dictionaries for Kobo, Kindle, PocketBook, Vivlio (and many others, including KOReader), and desktop readers.
+
+---
+
+## Official Dictionaries (Monolingual & Bilingual)
+
+Compiling Wiktionary dumps yourself takes gigabytes of storage, hours of processing, and constant maintenance whenever Wiktionary changes its templates. If you just want reliable dictionaries that work out of the box, grab the official builds on **[reader-dict.com](https://www.reader-dict.com)**:
+
+- **Monolingual dictionaries (free):** released under the [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) license.
+- **Bilingual dictionaries (complete packs):** ready-to-use translation dictionaries across dozens of language pairs, built with full inflection support so lookups work even on conjugated verbs and plural nouns.
+
+### Why stick to official builds?
+
+- **Actively maintained:** Wiktionary markup breaks older parsers all the time. Official releases get continuous bug fixes, linguistic improvements, and regular updates.
+- **Tested on real hardware:** formatted and verified specifically for Kobo, Kindle, PocketBook, Vivlio, and StarDict/GoldenDict.
+- **Directly funds open source:** every bilingual pack sold pays for server hosting, ongoing development, and direct donations to the **Wikimedia Foundation (Wiktionary)** and other open-source tools/data.
+
+👉 **[Download official dictionaries on reader-dict.com](https://www.reader-dict.com)**  
+🔎 **[Try the free online lookup at lookup.reader-dict.com](https://lookup.reader-dict.com)**  
+🐛 **[Report a word directly on GitHub](https://github.com/reader-dict/report-a-word)**
+
+*(Installation guides, supported formats, and monthly changelogs are all on [reader-dict.com](https://www.reader-dict.com)).*
 
 ---
 
