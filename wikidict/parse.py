@@ -3,9 +3,12 @@
 from __future__ import annotations
 
 import logging
+import multiprocessing
 import os
 import re
+import sys
 from datetime import timedelta
+from functools import partial
 from pathlib import Path
 from time import monotonic
 from typing import TYPE_CHECKING
@@ -42,6 +45,76 @@ XML_CHUNK_SIZE = 16 * 1024**2
 # To list all words not taken into account with current head sections:
 #    DEBUG_PARSE=1 python -m wikidict LOCALE --parse >out.log
 DEBUG_PARSE = "DEBUG_PARSE" in os.environ
+
+
+def init_worker(locale: str) -> None:
+    if not context.setup_modules_db(locale):
+        sys.exit(1)
+
+
+def pre_expand_job(w: tuple[str, str], locale: str) -> tuple[str, str | None]:
+    title, body = w
+    try:
+        return title, context.pre_expand_word(title, body, locale)
+    except Exception:
+        log.exception("ERROR with %r", title)
+        return title, None
+
+
+def pre_expand_words(locale: str) -> None:
+    """
+    Pre-expand all the words (see `context.pre_expand_word()`), and save them next to their raw wikitext.
+
+    It is done once here, rather than by each `--render`: until then, the headings are not there to find
+    which words to render, so every `--render` would pre-expand all the words.
+    """
+    if not context.setup_modules_db(locale):
+        return
+
+    ctx = context.get_ctx()
+    words = list(ctx.fetch_words())
+    done: list[tuple[str, str]] = []
+
+    if multiprocessing.get_start_method(allow_none=True) != "spawn":
+        multiprocessing.set_start_method("spawn", force=True)
+
+    with Progress(
+        SpinnerColumn(),
+        TextColumn("[bold blue]{task.description}"),
+        BarColumn(complete_style="green", finished_style="bold green"),
+        TaskProgressColumn(),
+        MofNCompleteColumn(),
+        TextColumn("•"),
+        TimeElapsedColumn(),
+    ) as progress:
+        task = progress.add_task(f"[cyan][{locale.upper()}-{locale.upper()}] Pre-expanding words", total=len(words))
+
+        with multiprocessing.Pool(initializer=init_worker, initargs=(locale,)) as pool:
+            for title, body in pool.imap_unordered(
+                partial(pre_expand_job, locale=locale),
+                words,
+                chunksize=constants.WORKER_CHUNK_SIZE,
+            ):
+                progress.advance(task)
+
+                if body is None:
+                    continue
+
+                done.append((body, title))
+                if len(done) >= context.WORDS_BATCH_SIZE:
+                    ctx.save_pre_expanded_words(done)
+                    done.clear()
+
+        if done:
+            ctx.save_pre_expanded_words(done)
+            done.clear()
+
+        progress.update(
+            task,
+            description=f"[magenta][{locale.upper()}-{locale.upper()}] Pre-expanded words [green]✓[/green]",
+        )
+
+    context.close_ctx()
 
 
 def xml_iter_parse(file: Path, locale: str) -> Generator[str]:
@@ -446,6 +519,10 @@ def process(file: Path, locale: str) -> bool:
 
     word_count = context.get_word_count()
     context.close_ctx()
+
+    if is_monolingual and lang.pre_expand[lang_dst]:
+        pre_expand_words(lang_dst)
+
     return word_count > 0
 
 

@@ -6,9 +6,8 @@ import os
 import re
 import sys
 
-from wikidict.parse import preprocess
-
-from . import constants, context, utils
+from . import constants, context, lang, utils
+from .parse import preprocess
 from .render import parse_word, render_word
 from .stubs import Word, Words
 
@@ -29,11 +28,10 @@ def get_word(word: str, locale: str, *, templates_status: list[tuple[str, str]] 
         code = req.text
 
     # Header section adjustments may be required to search for specific locale
-    lang_src, _ = utils.guess_locales(locale, use_log=False)
+    lang_src, lang_dst = utils.guess_locales(locale, use_log=False)
+    if lang.pre_expand[lang_dst]:
+        code = context.pre_expand_word(word, code, lang_dst)
     code = preprocess(lang_src, word, code)
-
-    if not context.setup_modules_db(locale):
-        sys.exit(1)
 
     return parse_word(word, code, locale, force=True, templates_status=templates_status) or Word()
 
@@ -90,9 +88,6 @@ def get_and_parse_word(word: str, locale: str, *, raw: bool = False, local: bool
     templates_status: list[tuple[str, str]] = []
 
     if local:
-        if not context.setup_modules_db(locale):
-            sys.exit(1)
-
         all_words: Words = {}
         render_word((word, context.get_word(word)), all_words, locale, templates_status=templates_status)
         details = all_words[word]
@@ -158,6 +153,9 @@ def main(locale: str, word: str, *, raw: bool = False, local: bool = False) -> i
     """Entry point."""
 
     lang_src, _ = utils.guess_locales(locale, use_log=False)
+
+    if not context.setup_modules_db(lang_src):
+        sys.exit(1)
 
     # If *word* is empty, get a random word
     word = word or utils.get_random_word(lang_src)

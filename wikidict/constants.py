@@ -41,6 +41,9 @@ MOBIPOCKET_TOOL = Path.home() / ".local" / "bin" / "kindling"
 SESSION = requests.Session()
 SESSION.headers.update(WIKIMEDIA_HEADERS)
 
+# Words sent at once to each worker (used in --parse and --render)
+WORKER_CHUNK_SIZE = 500
+
 # --parse: modules & templates "end patterns" to ignore when saving them in the database
 MODULES_TO_IGNORE = ("/doc", "/documentation", "/Info", "/testcases", "/translations")
 

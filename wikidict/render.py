@@ -30,7 +30,7 @@ from rich.progress import (
     TimeElapsedColumn,
 )
 
-from . import context, lang, utils
+from . import constants, context, lang, utils
 from .stubs import Definition, Definitions, Word, Words
 
 if TYPE_CHECKING:
@@ -1038,7 +1038,7 @@ def render(
             for word, details, word_templates_status, templates_perf in pool.imap_unordered(
                 partial(render_word_job, locale=locale),
                 in_words,
-                chunksize=1000,
+                chunksize=constants.WORKER_CHUNK_SIZE,
             ):
                 if details is not None:
                     results_final[word] = details
@@ -1166,11 +1166,7 @@ def get_output_file(source_dir: Path, snapshot: str) -> Path:
 
 
 def load_words(lang_src: str, lang_dst: str) -> tuple[str, list[tuple[str, str]], list[tuple[str, str]]]:
-    if lang.pre_expand[lang_dst]:
-        # The headings will only be there once pre-expanded (see `utils.extract_relevant_sections()`)
-        def has_interesting_sections(wikicode: str) -> bool:
-            return True
-    elif lang_src == "de":
+    if lang_src == "de":
         # It is not possible to use a regexp matcher
         def has_interesting_sections(wikicode: str) -> bool:
             wikicode = wikicode.lower()

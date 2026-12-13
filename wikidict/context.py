@@ -314,6 +314,10 @@ class Context:
         """)
         self.ctx.db_conn.commit()
 
+    def save_pre_expanded_words(self, words: list[tuple[str, str]]) -> None:
+        self.ctx.db_conn.executemany("UPDATE pages SET body = ? WHERE title = ?", words)
+        self.ctx.db_conn.commit()
+
     def fetch_words(self) -> Generator[tuple[str, str]]:
         yield from self._scan("SELECT title, body FROM pages WHERE namespace_id = 0 AND redirect_to IS NULL")
 
@@ -512,6 +516,15 @@ def pre_expand(wikitext: str) -> str:
     # Errors raised in the parts that will be dropped (like translations) must not skip the word's definitions
     get_then_clear_errors()
     return expanded
+
+
+def pre_expand_word(word: str, wikitext: str, locale: str) -> str:
+    """
+    The wikitext of a word, with the templates writing its structure expanded (see `pre_expand()`).
+    It is done once for all by `--parse`, whatever the language of the words to render.
+    """
+    new_word(word)
+    return clean_html_output(pre_expand(wikitext), locale)
 
 
 def template_name(wikitext: str) -> str:
