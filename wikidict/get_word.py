@@ -6,9 +6,8 @@ import os
 import re
 import sys
 
-from wikidict.parse import preprocess
-
-from . import constants, context, utils
+from . import constants, context, lang, utils
+from .parse import preprocess
 from .render import parse_word, render_word
 from .stubs import Word, Words
 
@@ -23,17 +22,19 @@ def italic(value: str) -> str:
 
 def get_word(word: str, locale: str, *, templates_status: list[tuple[str, str]] | None = None) -> Word:
     """Get a *word* wikicode and parse it."""
+    if not context.setup_modules_db(locale):
+        sys.exit(1)
+
     url = f"https://{utils.guess_lang_origin(locale)}.wiktionary.org/w/index.php?title={word}&action=raw"
     with constants.SESSION.get(url) as req:
         req.raise_for_status()
         code = req.text
 
     # Header section adjustments may be required to search for specific locale
-    lang_src, _ = utils.guess_locales(locale, use_log=False)
+    lang_src, lang_dst = utils.guess_locales(locale, use_log=False)
+    if lang.pre_expand[lang_dst]:
+        code = context.pre_expand_word(word, code, lang_dst)
     code = preprocess(lang_src, word, code)
-
-    if not context.setup_modules_db(locale):
-        sys.exit(1)
 
     return parse_word(word, code, locale, force=True, templates_status=templates_status) or Word()
 

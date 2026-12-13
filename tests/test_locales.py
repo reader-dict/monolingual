@@ -5,7 +5,7 @@ from pathlib import Path
 
 import pytest
 
-from wikidict import context
+from wikidict import context, lang
 from wikidict.render import parse_word
 from wikidict.stubs import Definitions
 
@@ -39,6 +39,8 @@ def test_parse_word(
 
     print(f"{locale = }, {word = }")
     code = page(word, locale)
+    if lang.pre_expand[locale]:
+        code = context.pre_expand_word(word, code, locale)
     details = parse_word(word, code, locale, force=True)
     assert details
 
