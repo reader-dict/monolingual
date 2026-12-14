@@ -58,8 +58,8 @@ def render_reverse_variant(tpl: str, parts: list[str], data: defaultdict[str, st
             return ""
         table = table[idx:]
 
-        for patter, rpl in RE_CLEANUPS:
-            table = patter.sub(rpl, table)
+        for pattern, rpl in RE_CLEANUPS:
+            table = pattern.sub(rpl, table)
 
     return "|".join(table_to_forms(word, table))
 
