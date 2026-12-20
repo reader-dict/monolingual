@@ -14,6 +14,7 @@ from time import monotonic
 from typing import TYPE_CHECKING
 from xml.sax.saxutils import unescape
 
+import indexed_bzip2
 from rich.progress import (
     BarColumn,
     FileSizeColumn,
@@ -118,8 +119,9 @@ def pre_expand_words(locale: str) -> None:
 
 
 def xml_iter_parse(file: Path, locale: str) -> Generator[str]:
-    """Efficient XML parsing for big files."""
+    """Efficient XML parsing for big files, read straight from the BZ2 dump."""
     lang_src, lang_dst = utils.guess_locales(locale, use_log=False)
+    # The progress is based on the compressed data consumed, as the uncompressed size is unknown
     file_size = file.stat().st_size
 
     with Progress(
@@ -143,7 +145,10 @@ def xml_iter_parse(file: Path, locale: str) -> Generator[str]:
         # Read big binary chunks and look for page boundaries with `bytes.find()`, which is much faster
         # than iterating over text lines. Only the content of each page is decoded.
         # A page cut at the end of a chunk is kept in the buffer and completed with the next chunk.
-        with file.open(mode="rb") as fh:
+        # The decompression runs in parallel threads (much faster than the `bz2` module on multi-stream dumps),
+        # while the pages are processed.
+        with indexed_bzip2.open(file, parallelization=os.cpu_count() or 1) as fh:
+            reader = fh.raw.bz2reader
             buffer = b""
             while chunk := fh.read(XML_CHUNK_SIZE):
                 buffer += chunk
@@ -154,7 +159,8 @@ def xml_iter_parse(file: Path, locale: str) -> Generator[str]:
                     yield buffer[start + len(XML_PAGE_START) : end].decode("utf-8")
                     pos = end + len(XML_PAGE_END)
                 buffer = buffer[pos:]
-                progress.update(task, completed=fh.tell())
+                # `tell_compressed()` is a position in bits
+                progress.update(task, completed=reader.tell_compressed() // 8)
 
         # Final update to ensure we show 100%
         progress.update(
@@ -532,12 +538,6 @@ def get_latest_dump_file(source_dir: Path) -> Path | None:
     return max(files) if files else None
 
 
-def get_latest_xml_file(source_dir: Path) -> Path | None:
-    """Get the name of the last pages-*.xml file."""
-    files = list(source_dir.glob(f"pages-{'[0-9]' * 8}.xml"))
-    return max(files) if files else None
-
-
 def get_source_dir(lang_src: str) -> Path:
     return Path(os.getenv("CWD", "")) / "data" / lang_src
 
@@ -553,18 +553,15 @@ def main(locale: str) -> int:
     lang_src, _ = utils.guess_locales(locale)
 
     source_dir = get_source_dir(lang_src)
-    if not (input_file := get_latest_xml_file(source_dir)):
+    if not (input_file := get_latest_dump_file(source_dir)):
         log.error("No dump found. Run with --download first ... ")
         return 1
 
     ret = 0
-    output = get_output_file(source_dir, input_file.stem[6:14])
+    output = get_output_file(source_dir, input_file.name[6:14])
     if output.is_file():
         log.info("Already parsed into %s", output)
-    elif process(input_file, locale):
-        # Do not keep the (big) XML file
-        input_file.unlink()
-    else:
+    elif not process(input_file, locale):
         ret = 1
 
     log.info("Parse done in %s!", timedelta(seconds=monotonic() - start))
