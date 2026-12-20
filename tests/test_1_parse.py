@@ -22,18 +22,16 @@ def setup_lua_ctx(craft_data: Callable[[str], bytes]) -> None:
         print(f"Deleting {file}")
         file.unlink()
 
-    # Ensure there is data to process: the dump, and its decompressed XML as `--download` leaves it.
-    compressed = craft_data("fr")
-    (output_dir / "pages-20201217.xml.bz2").write_bytes(compressed)
-    (output_dir / "pages-20201217.xml").write_bytes(bz2.decompress(compressed))
+    # Ensure there is data to process: the dump as `--download` leaves it
+    (output_dir / "pages-20201217.xml.bz2").write_bytes(craft_data("fr"))
 
     with patch.object(context, "init_interwiki_map", Mock()):
         assert context.reset("fr", db_already_setup=False)
 
 
 def save(path: Path, content: str) -> Path:
-    file = path / "page.xml"
-    file.write_text(content, encoding="utf-8")
+    file = path / "page.xml.bz2"
+    file.write_bytes(bz2.compress(content.encode("utf-8")))
     return file
 
 
@@ -48,12 +46,13 @@ def test_simple() -> None:
         assert parse.main("fr") == 0
 
     assert (output_dir / "pages-20201217.sqlite").is_file()
-    # The (big) XML file is not kept
+    # The dump is read compressed: it is never decompressed on the disk
+    assert (output_dir / "pages-20201217.xml.bz2").is_file()
     assert not (output_dir / "pages-20201217.xml").is_file()
 
 
-def test_no_xml_file() -> None:
-    with patch.object(parse, "get_latest_xml_file", return_value=None):
+def test_no_dump_file() -> None:
+    with patch.object(parse, "get_latest_dump_file", return_value=None):
         assert parse.main("fr") == 1
 
 
@@ -283,7 +282,7 @@ def test_parse_word_with_templates_lowercased(tmp_path: Path) -> None:
 )
 def test_sublang(locale: str, lang_src: str, lang_dst: str, tmp_path: Path) -> None:
     snapshot = "20250401"
-    pages = Path(f"pages-{snapshot}.xml")
+    pages = Path(f"pages-{snapshot}.xml.bz2")
     words: dict[str, str] = {}
 
     with patch.dict("os.environ", {"CWD": str(tmp_path)}):
@@ -295,16 +294,16 @@ def test_sublang(locale: str, lang_src: str, lang_dst: str, tmp_path: Path) -> N
 
         with (
             patch.object(parse, "get_source_dir") as mocked_gsd,
-            patch.object(parse, "get_latest_xml_file") as mocked_glxf,
+            patch.object(parse, "get_latest_dump_file") as mocked_gldf,
             patch.object(parse, "process") as mocked_p,
         ):
-            mocked_glxf.return_value = pages
+            mocked_gldf.return_value = pages
             mocked_gsd.return_value = source_dir
             mocked_p.return_value = words
 
             parse.main(locale)
             mocked_gsd.assert_called_once_with(lang_src)
-            mocked_glxf.assert_called_once_with(source_dir)
+            mocked_gldf.assert_called_once_with(source_dir)
             mocked_p.assert_called_once_with(pages, locale)
 
 
