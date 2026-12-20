@@ -114,11 +114,9 @@ POS_TRANSLINGUAL = {
     # DA
     "{{mul}}",
     "{{=mul=}}",  # + MG
-    (
-        "tværsprogligt"
-        # DE
-        "{{sprache|international}}"
-    ),
+    "tværsprogligt",
+    # DE
+    "{{sprache|international}}",
     # EN
     "translingual",
     # EO
