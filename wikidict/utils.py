@@ -1256,6 +1256,12 @@ def process_templates(
     'terne'
     >>> process_templates("foo", "{{flexion|terne}}", "fr", variant_only=True)
     'terne'
+
+    >>> statuses = []
+    >>> process_templates("dinglenut", "{{#A particularly stupid person.|en}}", "en", templates_status=statuses)
+    ''
+    >>> statuses
+    [('dinglenut', 'skipped')]
     """
     # Clean-up the code
     if not (text := callback(wikicode)):
@@ -1277,7 +1283,8 @@ def process_templates(
     last_template_idx = text.count("{{")
     current_template_idx = 0
     templates_ignored = lang.templates_ignored[locale]
-    while templates := RE_FIND_TEMPLATES.findall(text):
+    get_out = False
+    while not get_out and (templates := RE_FIND_TEMPLATES.findall(text)):
         for tpl in templates:
             # Skip undesired templates
             if tpl.startswith(templates_ignored):
@@ -1295,6 +1302,9 @@ def process_templates(
             # Expand the template
             else:
                 new_text = callback(context.expand(tpl, locale))
+                if tpl == new_text:
+                    get_out = True
+                    break
 
             text = text.replace(tpl, new_text)
 
