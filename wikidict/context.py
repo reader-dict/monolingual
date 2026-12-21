@@ -724,6 +724,7 @@ RE_REFERENCES = re.compile(r"<references[^>]++>[\s\S]*?</references>")
 RE_REF_COLON = re.compile(r"<ref:[^>]++>++")
 RE_REF_SELF_CLOSE = re.compile(r"<ref[^/>]++/>")
 RE_REF_BLOCK = re.compile(r"<+ref[^>]*/?>[\s\S]*?(?:</\s*ref[^>]*>|$)")
+RE_PARAM_DEFAULT = re.compile(r"\{\{\{[^{}|]*+\|([^{}]*+)\}\}\}")
 
 
 def clean_html_input(code: str, locale: str) -> str:
@@ -794,6 +795,13 @@ def clean_html_input(code: str, locale: str) -> str:
 
     >>> clean_html_input("# {{lb|en|<<transitive>> or (obsolete) <<reflexive>>}} to [[ask]] politely, to say [[please]]", "en")
     '# {{lb|en|<<transitive>> or (obsolete) <<reflexive>>}} to [[ask]] politely, to say [[please]]'
+
+    >>> clean_html_input("{{Фам ru {{{тип|}}}\n|основа={{{основа|}}}\n}}", "ru")
+    '{{Фам ru \n|основа=\n}}'
+    >>> clean_html_input("{{#if:{{{1|}}}|}} {{{Participio|dado}}}", "ru")
+    '{{#if:|}} dado'
+    >>> clean_html_input("{{{этим1}}} {{{1|{{PAGENAME}}}}}", "ru")
+    '{{{этим1}}} {{{1|{{PAGENAME}}}}}'
     """
 
     # [[File:...|...]] → ''
@@ -822,6 +830,11 @@ def clean_html_input(code: str, locale: str) -> str:
     # </ref> → ''
     if "<ref>" in code or "</ref>" in code:
         code = code.replace("<ref>", "").replace("</ref>", "")
+
+    # A template parameter left on a page shows its default value, as on MediaWiki
+    # {{{тип|}}} → ''
+    if "{{{" in code:
+        code = RE_PARAM_DEFAULT.sub(r"\1", code)
 
     return code
 
