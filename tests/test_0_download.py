@@ -1,11 +1,14 @@
 import os
 import re
-from collections.abc import Callable
+from collections.abc import Callable, Iterator
 from pathlib import Path
+from typing import Any
 from unittest.mock import patch
 
 import pytest
 import responses
+from requests import Response
+from requests.exceptions import ChunkedEncodingError
 
 from wikidict import download
 from wikidict.constants import BASE_URL, DUMP_URL
@@ -86,6 +89,43 @@ def test_download_already_done(craft_data: Callable[[str], bytes]) -> None:
     assert download.main("fr") == 0
     assert not pages_xml.is_file()
     assert pages_bz2.is_file()
+
+
+@responses.activate
+def test_download_interrupted(craft_data: Callable[[str], bytes]) -> None:
+    """An interrupted download should not leave a dump that would be taken as complete by the next run."""
+
+    output_dir = Path(os.environ["CWD"]) / "data" / "fr"
+
+    dump = DUMPS[-1]
+    pages_bz2 = output_dir / f"pages-{dump}.xml.bz2"
+
+    # Clean-up before we start
+    cleanup(output_dir)
+
+    # List of requests responses to falsify:
+    #   - fetch_snapshots() and fetch_pages(), twice
+    for _ in range(2):
+        responses.add(responses.GET, BASE_URL.format(locale="fr"), body=WIKTIONARY_INDEX)
+        responses.add(responses.GET, DUMP_URL.format(locale="fr", snapshot=dump), body=craft_data("fr"))
+
+    # The connection is lost while downloading the dump
+    iter_content = Response.iter_content
+
+    def interrupted_iter_content(self: Response, *args: Any, **kwargs: Any) -> Iterator[bytes]:
+        if not self.url.endswith(".bz2"):
+            yield from iter_content(self, *args, **kwargs)
+            return
+        yield b"BZh"
+        raise ChunkedEncodingError
+
+    with patch.object(Response, "iter_content", interrupted_iter_content), pytest.raises(ChunkedEncodingError):
+        download.main("fr")
+    assert not pages_bz2.is_file()
+
+    # The next run downloads the dump again
+    assert download.main("fr") == 0
+    assert pages_bz2.read_bytes() == craft_data("fr")
 
 
 @responses.activate
