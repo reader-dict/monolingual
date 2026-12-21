@@ -69,10 +69,14 @@ def fetch_pages(date: str, locale: str, output: Path) -> None:
         ) as progress:
             task = progress.add_task(f"[cyan][{locale.upper()}] Downloading dump", total=total_size)
 
-            with output.open(mode="wb") as fh:
+            # Download into a temporary file first, so that an interrupted run does not leave
+            # a truncated dump that would be considered complete on the next run
+            file_tmp = output.with_name(f"{output.name}.part")
+            with file_tmp.open(mode="wb") as fh:
                 for chunk in req.iter_content(chunk_size=1024**2):
                     size = fh.write(chunk)
                     progress.update(task, advance=size)
+            file_tmp.replace(output)
 
             # Final update to ensure we show 100%
             progress.update(
