@@ -816,6 +816,20 @@ def test_kindle_format(locale: str, words: Words, word: str, expected: str, tmp_
     assert "\n".join(output).lstrip() == expected
 
 
+@pytest.mark.parametrize("formatter", [convert.DictFileFormat, convert.DictHtmlFormat, convert.MobiFormat])
+def test_blank_words_and_variants(formatter: type[convert.BaseFormat], tmp_path: Path) -> None:
+    words = {
+        "\x85": Word(definitions={"Ký Hiệu": ["Definition of U+0085."]}),
+        "foo": Word(definitions={"Nom": ["Definition of 'foo'."]}, reverse_variants=["", "\x85", "foos"]),
+    }
+    fmt = formatter("fr", tmp_path, words, convert.make_variants(words), "20261201")
+
+    assert not list(fmt.handle_word("\x85", words))
+    assert "".join(fmt.handle_word("foo", words)).count("foos") == 1
+    assert fmt.words_count == 1
+    assert fmt.variants_count == 1
+
+
 def read_stardict_nosyn(file: Path) -> dict[str, str]:
     """Return the article shown for each entry of the .idx file."""
     with ZipFile(file) as fh:

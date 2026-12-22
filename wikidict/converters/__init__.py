@@ -137,7 +137,8 @@ class BaseFormat:
                 elif (variant_group_prefix := guess_prefix(variant)) != word_group_prefix:
                     self.prefix_exceptions.append(f"{word}\t{variant_group_prefix}")  # type: ignore[attr-defined]
 
-        if not details.definitions:
+        # A blank word (e.g. U+0085) cannot be looked up, and kindlegen refuses it
+        if not details.definitions or not word.strip():
             return
 
         all_variants = self.variants
@@ -190,7 +191,7 @@ class BaseFormat:
             definitions=details.definitions.items(),
             pronunciation=utils.convert_pronunciation(details.pronunciations),
             etymologies=details.etymology if self.include_etymology else [],
-            variants=sorted(variants, key=lambda s: (len(s), s)),
+            variants=sorted(filter(str.strip, variants), key=lambda s: (len(s), s)),
         )
 
     def process(self) -> None:
