@@ -369,6 +369,7 @@ MERGE = {
         "verb": "動詞",
         "普通noun": "普通名詞",  # common noun
         "活用形": "活用",  # conjugation form
+        "字義": "意義",  # significance of a kanji
         "慣用句": "成句",  # idiom
         "名詞形": "名詞",  # noun form
     },

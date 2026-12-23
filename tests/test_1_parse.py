@@ -548,6 +548,9 @@ def test_sublang(locale: str, lang_src: str, lang_dst: str, tmp_path: Path) -> N
 | ОСНОВНА ФОРМА = пас
 }}""",
         ),
+        ("ja", "{{kana-DEFAULTSORT|ぎ}}\n==漢字==\n===意義===", "{{kana-DEFAULTSORT|ぎ}}\n=={{kanji}}==\n===意義==="),
+        ("ja", "== [[漢字]] ==\n===意義===", "=={{kanji}}==\n===意義==="),
+        ("ja", "==漢字混り表記==", "==漢字混り表記=="),
     ],
 )
 def test_preprocess(locale: str, body: str, expected: str) -> None:

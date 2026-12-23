@@ -80,6 +80,7 @@ sections = (
     "ことわざ",  # proverb
     "句読点",  # punctuation mark
     # "備考",  # remark (example with the word "麒麟竭", but it requires more work)
+    "字義",  # significance (of a kanji)
     "意義",  # significance
     "接尾辞",  # suffix
     "記号",  # symbol

@@ -413,6 +413,8 @@ RE_CLEANUPS: dict[str, list[tuple[re.Pattern[str], str | Callable[[re.Match[str]
     ],
 }
 RE_BG_REDIR = re.compile(r"(?m)^\* \[\[([^\]]++)\]\]")
+# `==漢字==`, `== [[漢字]] ==`
+RE_JA_KANJI = re.compile(r"(?m)^==[ ]*+(?:漢字|\[\[漢字\]\])[ ]*+==")
 RE_RU_REDIR = re.compile(r"#перенаправление\s*+\[\[([^\]]++)\]\]")
 
 
@@ -437,6 +439,7 @@ def preprocess(locale: str, title: str, body: str) -> str:
         case "ja":
             if "{{kanji header" in body:
                 body = f"=={{{{kanji}}}}==\n{body}"
+            body = RE_JA_KANJI.sub("=={{kanji}}==", body)
 
     # Second pass
     for pattern, rpl in RE_CLEANUPS.get(locale, []):
