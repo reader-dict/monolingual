@@ -268,7 +268,9 @@ def format_pos(locale: str, value: str) -> str:
     >>> format_pos("ja", "{{noun|ja}}")
     '名詞'
     >>> format_pos("ja", "{{prov|jpn}}")
-    'ことわざ'
+    '熟語'
+    >>> format_pos("ja", "{{adjective}}")
+    '形容詞'
     >>> format_pos("ja", "{{verb}}（中国地方）")
     '動詞'
     >>> format_pos("ja", "動詞 見てる・縮約形")
