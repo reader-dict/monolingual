@@ -371,7 +371,7 @@ RE_CLEANUPS: dict[str, list[tuple[re.Pattern[str], str | Callable[[re.Match[str]
     ],
     "de": [
         # `== CIA ({{Sprache|Deutsch}}) ==` → `== {{Sprache|Deutsch}} ==`
-        (re.compile(r"(?m)^==\s*[^(]*+\((\{\{Sprache\|[^}]++\}\})\)\s*=="), "== \\1 =="),
+        (re.compile(r"(?m)^==\s*[^(\n]*+\((\{\{Sprache\|[^}]++\}\})\)\s*=="), "== \\1 =="),
     ],
     "eu": [
         # `{{-eu-}}` → `==eu==`
