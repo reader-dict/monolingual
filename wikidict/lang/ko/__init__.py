@@ -45,7 +45,12 @@ sections = (
 )
 
 
-RE_FIND_PRONS = re.compile(r"발음: (\[[^\]]+\])")
+# `IPA<sup>(표기)</sup>: [kuŋmuɭ]발음: [<b>궁</b>물]` → (`[kuŋmuɭ]`, `<b>궁</b>물`)
+# (there may be an audio table in-between)
+RE_FIND_PRONS = re.compile(r"</sup>: (\[[^<]+\])(?:<table.+?</table>)?발음: \[([^\]]++)\]")
+RE_TAGS = re.compile(r"<[^>]++>")
+# Vowel lengths, and anything that is not pronounced: `(ː)`, `-하다`, `소비에트 연방`
+RE_NOT_PRONOUNCED = re.compile(r"[\W_ː]++")
 
 
 @lru_cache
@@ -53,27 +58,44 @@ def cache_pattern(locale: str) -> re.Pattern[str]:
     return re.compile(rf"(\{{\{{{locale}-IPA[^}}]*}}}})")
 
 
-def find_pronunciations(code: str, locale: str) -> list[str]:
+def find_pronunciations(code: str, locale: str, word: str) -> list[str]:
     """
-    >>> find_pronunciations("", LANG)
+    The IPA, followed by the hangul notation when no variant of it is written like the word.
+
+    >>> find_pronunciations("", LANG, "")
     []
 
     >>> from wikidict import context
     >>> _ = context.reset(LANG)
 
-    >>> context.new_word("교육자")
-    >>> find_pronunciations("{{ko-IPA}}", LANG)
-    ['[교육<b>짜</b>]']
+    >>> context.new_word("꿈")
+    >>> find_pronunciations("{{ko-IPA}}", LANG, "꿈")
+    ['[k͈um]']
+
+    >>> context.new_word("국물")
+    >>> find_pronunciations("{{ko-IPA}}", LANG, "국물")
+    ['[kuŋmuɭ]', '[궁물]']
+
+    >>> context.new_word("사람")
+    >>> find_pronunciations("{{ko-IPA|l=y}}", LANG, "사람")
+    ['[ˈsʰa̠(ː)ɾa̠m]']
 
     >>> context.new_word("신진대사")
-    >>> find_pronunciations("{{ko-IPA}}", LANG)
-    ['[신진대사/신진<b>데</b>사]']
+    >>> find_pronunciations("{{ko-IPA}}", LANG, "신진대사")
+    ['[ɕʰiɲd͡ʑindɛsʰa̠] ~ [ɕʰiɲd͡ʑinde̞sʰa̠]']
+
+    >>> context.new_word("죽다")
+    >>> find_pronunciations("{{ko-IPA|a=Ko-죽다.ogg}}", LANG, "죽다")
+    ['[t͡ɕuk̚t͈a̠]', '[죽따]']
     """
     for tpl in cache_pattern(locale).findall(code):
-        expanded = context.expand(tpl, LANG)
-        if not (prons := RE_FIND_PRONS.findall(expanded)):
+        if not (match := RE_FIND_PRONS.search(context.expand(tpl, LANG))):
             continue
-        return sorted(set(prons))
+        ipa, hangul = match[1], RE_TAGS.sub("", match[2])
+        spellings = {RE_NOT_PRONOUNCED.sub("", variant) for variant in hangul.split("/")}
+        if RE_NOT_PRONOUNCED.sub("", word) in spellings:
+            return [ipa]
+        return [ipa, f"[{hangul}]"]
 
     return []
 
