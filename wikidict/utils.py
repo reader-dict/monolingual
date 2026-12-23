@@ -763,6 +763,9 @@ _RE_ARABIC_PERSIAN = re.compile(r"<i>([^<\u0627-\u064a]*+[\u0627-\u064a]++[^<]*+
 # Wikitext bold and italic formatting using `regex` atomic and possessive groups
 _REGEX_BOLD = regex.compile(r"'''(\0*+[^'\n]++(?>[^']++|\'(?!''))*+)'''")
 _REGEX_ITALIC = regex.compile(r"''(\0*+[^'\n]++(?>[^']++|\'(?!'))*+)''(?!')")
+# Crossed tags, when only the start, or the end, of a bold text is in italic
+_RE_CROSSED_START = re.compile(r"<i><b>([^<]*+)</i>")
+_RE_CROSSED_END = re.compile(r"<i>([^<]*+)</b></i>")
 
 # Links
 _RE_LINK_LOCAL = re.compile(r"\[\[([^|:\]]++)\]\]")
@@ -829,7 +832,9 @@ def clean(text: str) -> str:
         >>> clean("''italic and '''strong'''''")
         '<i>italic and <b>strong</b></i>'
         >>> clean("'''strong and ''italic'''''")
-        '<b>strong and <i>italic</b></i>'
+        '<b>strong and <i>italic</i></b>'
+        >>> clean("'''''italic'' and strong'''")
+        '<b><i>italic</i> and strong</b>'
         >>> clean("'''''Parer à'''''")
         '<i><b>Parer à</b></i>'
         >>> clean("''Contraction de [[préposition]] ''[[à]]'' et de l'[[article]]    défini ''[[les]]'' .''")
@@ -969,6 +974,10 @@ def clean(text: str) -> str:
     text = _REGEX_BOLD.sub(r"<b>\1</b>", text)
     # ''foo'' → <i>foo></i>
     text = _REGEX_ITALIC.sub(r"<i>\1</i>", text)
+    # <i><b>foo</i> bar</b> → <b><i>foo</i> bar</b>
+    text = _RE_CROSSED_START.sub(r"<b><i>\1</i>", text)
+    # <b>foo <i>bar</b></i> → <b>foo <i>bar</i></b>
+    text = _RE_CROSSED_END.sub(r"<i>\1</i></b>", text)
 
     # Consecutive <br> → '<br/>'
     text = _RE_BR_CONSECUTIVE.sub("<br/>", text)
