@@ -70,9 +70,16 @@ def find_pronunciations(code: str, locale: str) -> list[str]:
     []
     >>> find_pronunciations("{{IPA|patɔliːzaluːf}}", LANG)
     ['[patɔliːzaluːf]']
+    >>> find_pronunciations("{{IPA|patɔliːzaluːf|patɔliːzalu:f}}", LANG)
+    ['[patɔliːzalu:f]', '[patɔliːzaluːf]']
     """
-    res = set(RE_FIND_PRONS.findall(code))
-    return sorted(f"[{pron}]" for pron in res)
+    res: set[str] = set()
+    for pron in RE_FIND_PRONS.findall(code):
+        if "|" in pron:
+            res.update(f"[{p_}]" for p_ in pron.split("|"))
+        else:
+            res.add(f"[{pron}]")
+    return sorted(res)
 
 
 VAR_PATTERNS = [
