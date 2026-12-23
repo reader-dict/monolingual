@@ -38,16 +38,22 @@ def render_variant(tpl: str, parts: list[str], data: defaultdict[str, str], word
     >>> render_variant("απαρ", ["ενεστώτα", "miror", "en", "foo"], defaultdict(str), "Μιρέλλα")
     'miror'
 
+    >>> render_variant("infl", ["en", "dance", "", "en-ing"], defaultdict(str), "dancing")
+    'dance'
+    >>> render_variant("infl", ["en", "-"], defaultdict(str), "she")
+    'she'
+
     >>> render_variant("μτχα", ["förklara", "sv"], defaultdict(str), "förklarad")
     'förklara'
+    >>> render_variant("πλ", ["reef", "en"], defaultdict(str), "reefs")
+    'reef'
     """
     match tpl:
-        case "απαρ":
-            return parts[1]
-        case "μτχα":
-            return parts[0]
+        case "infl" | "απαρ" | "κλ" | "ρημ τύπος" | "ρημ_τύπος":
+            form = parts[1] if len(parts) > 1 else ""
         case _:
-            return parts[-1] if parts else word
+            form = parts[0] if parts else ""
+    return form if form not in {"", "-"} else word
 
 
 def cleanup(form: str) -> str:
