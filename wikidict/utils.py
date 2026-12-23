@@ -783,7 +783,8 @@ _RE_ANGLE_BRACKETS_SINGLE = re.compile(r"<<([^/>]++)>>")
 
 # Special characters and entities
 _RE_LT_SPACE = re.compile(r'<[ ]++(?!\\")')
-_RE_GT_SPACE = re.compile(r'(?<!")[ ]++>')
+# Tags, and inline modifiers, can have spaces before the closing bracket: <ruby >, <t:cookie >
+_RE_GT_SPACE = re.compile(r'(<(?:\w++:(?!\s)[^<>]*+|/?+\w++(?:\s++[\w:-]++=[^<>]*+)?+\s*+)>)|(?<!")[ ]++>')
 _RE_ESCAPED_LT_DIGIT = re.compile(r"(?<!=)<(\d)")
 _RE_HTML_ENTITIES = re.compile(r"&([A-Za-z][A-Za-z0-9]*+;)")
 _RE_HTML_DIV_P = re.compile(r"</?(?:div|p)\b[^>]*+>")
@@ -914,6 +915,12 @@ def clean(text: str) -> str:
         '>'
         >>> clean(" > ")
         '&gt;'
+        >>> clean("{{affix|hu|sütemény<t:cookie >|forma<t:mould>}} > a")
+        '{{affix|hu|sütemény<t:cookie >|forma<t:mould>}} &gt; a'
+        >>> clean("<ruby ><rb>a</rb></ruby > > b")
+        '<ruby ><rb>a</rb></ruby > &gt; b'
+        >>> clean("<lat. a > b")
+        '<lat. a &gt; b'
         >>> clean('\\">')
         '\\">'
         >>> clean('\\" >')
@@ -1024,7 +1031,8 @@ def clean(text: str) -> str:
 
     # Convert single "< ", and " >" to HTML quotes
     text = _RE_LT_SPACE.sub("&lt; ", text)
-    text = _RE_GT_SPACE.sub(" &gt;", text)
+    if " >" in text:
+        text = _RE_GT_SPACE.sub(lambda m: m[1] or " &gt;", text)
 
     # Escape "<N" but not "{{tpl|...|arg=<N}}"
     text = _RE_ESCAPED_LT_DIGIT.sub(r"&lt;\1", text)
