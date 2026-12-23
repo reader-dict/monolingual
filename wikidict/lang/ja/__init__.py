@@ -141,6 +141,10 @@ def find_pronunciations(code: str, locale: str) -> list[str]:
     >>> find_pronunciations("{{ja-pron|きさま|acc=0|dev=1}}", LANG)
     ['きさま (平板型 – [0])']
 
+    >>> context.new_word("哀楽")
+    >>> find_pronunciations("{{ja-pron|あいらく|acc=0|acc2=1}}", LANG)
+    ['あいらく (平板型 – [0])']
+
     >>> context.new_word("て")
     >>> find_pronunciations("{{ipa|te|lang=ja}}", LANG)
     ['/te/']
@@ -157,8 +161,8 @@ def find_pronunciations(code: str, locale: str) -> list[str]:
                 if "東京式" in line:
                     line = RE_EXTRACT_PRON.sub(r"\1", line.split(" ", 1)[1], count=1)
                     line = RE_SAMP_TAGS.sub("", line)
-                    if "[[" in line:
-                        line = line.split("[[", 1)[0]
+                    # Keep the first accent only
+                    line = line.split("(<i>", 1)[0].split("[[", 1)[0]
                     return [line.replace("&#8203;", "")]
 
             for pattern in RE_FIND_PRONS_PATTERNS:
