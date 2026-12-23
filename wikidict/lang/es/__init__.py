@@ -156,8 +156,13 @@ def find_pronunciations(
     return sorted(final, reverse=True)
 
 
-RE_LIST = re.compile(r"(?m)^;\d++[ |:]++")  # `;1:`
-RE_SUB_LIST = re.compile(r"(?m)^:;\s*+[a-z]:++\s++")  # `:;a:`
+RE_CLEANUPS = [
+    # Replace definition lists with numbered lists
+    (re.compile(r"(?m)^;\d++[ |:]++"), "# "),  # `;1:`
+    (re.compile(r"(?m)^:;\s*+[a-z]:++\s++"), "## "),  # `:;a:`
+    # Empty etymologies
+    (re.compile(r"\{\{etimología(?:\|leng=\w*)?\}\}"), ""),
+]
 
 
 def adjust_wikicode(
@@ -167,8 +172,14 @@ def adjust_wikicode(
     templates_status: list[tuple[str, str]] | None = None,
     word: str = "",
 ) -> str:
-    # sourcery skip: inline-immediately-returned-variable
     r"""
+    >>> adjust_wikicode("== {{lengua|es}} ==\n=== Etimología ===\n{{etimología}}", LANG)
+    '== {{lengua|es}} ==\n=== Etimología ==='
+    >>> adjust_wikicode("== {{lengua|es}} ==\n=== Etimología ===\n{{etimología|leng=}}", LANG)
+    '== {{lengua|es}} ==\n=== Etimología ==='
+    >>> adjust_wikicode("== {{lengua|es}} ==\n=== Etimología ===\n{{etimología|leng=es}}", LANG)
+    '== {{lengua|es}} ==\n=== Etimología ==='
+
     >>> from ... import context
     >>> _ = context.reset(LANG)
 
@@ -180,9 +191,8 @@ def adjust_wikicode(
     >>> adjust_wikicode("== {{lengua|es}} ==\n{{es.v}}", LANG, word="superscribir")
     '== {{lengua|es}} ==\n# {{rev-flexion|superscriba}}\n# {{rev-flexion|superscribamos}}\n# {{rev-flexion|superscriban}}\n# {{rev-flexion|superscribas}}\n# {{rev-flexion|superscribe}}\n# {{rev-flexion|superscriben}}\n# {{rev-flexion|superscribes}}\n# {{rev-flexion|superscribid}}\n# {{rev-flexion|superscribiendo}}\n# {{rev-flexion|superscribiera}}\n# {{rev-flexion|superscribierais}}\n# {{rev-flexion|superscribieran}}\n# {{rev-flexion|superscribieras}}\n# {{rev-flexion|superscribiere}}\n# {{rev-flexion|superscribiereis}}\n# {{rev-flexion|superscribieren}}\n# {{rev-flexion|superscribieres}}\n# {{rev-flexion|superscribieron}}\n# {{rev-flexion|superscribiese}}\n# {{rev-flexion|superscribieseis}}\n# {{rev-flexion|superscribiesen}}\n# {{rev-flexion|superscribieses}}\n# {{rev-flexion|superscribimos}}\n# {{rev-flexion|superscribiremos}}\n# {{rev-flexion|superscribirá}}\n# {{rev-flexion|superscribirán}}\n# {{rev-flexion|superscribirás}}\n# {{rev-flexion|superscribiré}}\n# {{rev-flexion|superscribiréis}}\n# {{rev-flexion|superscribiría}}\n# {{rev-flexion|superscribiríais}}\n# {{rev-flexion|superscribiríamos}}\n# {{rev-flexion|superscribirían}}\n# {{rev-flexion|superscribirías}}\n# {{rev-flexion|superscribiste}}\n# {{rev-flexion|superscribisteis}}\n# {{rev-flexion|superscribiéramos}}\n# {{rev-flexion|superscribiéremos}}\n# {{rev-flexion|superscribiésemos}}\n# {{rev-flexion|superscribió}}\n# {{rev-flexion|superscribo}}\n# {{rev-flexion|superscribáis}}\n# {{rev-flexion|superscribás}}\n# {{rev-flexion|superscribí}}\n# {{rev-flexion|superscribía}}\n# {{rev-flexion|superscribíais}}\n# {{rev-flexion|superscribíamos}}\n# {{rev-flexion|superscribían}}\n# {{rev-flexion|superscribías}}\n# {{rev-flexion|superscribís}}\n# {{rev-flexion|superscripto}}\n# {{rev-flexion|superscrito}}'
     """
-    # Replace definition lists with numbered lists
-    code = RE_LIST.sub("# ", code)
-    code = RE_SUB_LIST.sub("## ", code)
+    for pattern, rpl in RE_CLEANUPS:
+        code = pattern.sub(rpl, code)
 
     # Synonyms
     code = code.replace("{{sinónimo", "## {{sinónimo")
