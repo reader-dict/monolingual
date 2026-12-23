@@ -43,7 +43,7 @@ sections = (
     "{{noun",
     "{{parti",
     "{{prefix",
-    "{{pron",
+    "{{pronoun",
     "{{prov",
     "{{suffix",
     "{{syn",

@@ -88,3 +88,10 @@ def test_sublang(locale: str, lang_src: str, lang_dst: str, tmp_path: Path) -> N
             mocked_lw.assert_called_once_with(lang_src, lang_dst)
             mocked_r.assert_called_once_with(words, redirections, locale, 1, parallelism_start_method="spawn")
             mocked_s.assert_called_once_with(output_file, words)
+
+
+def test_ja_pronunciation_is_not_a_pronoun() -> None:
+    """On the Japanese Wiktionary, `{{pron}}` is the pronunciation, and `{{pronoun}}` the pronoun."""
+    code = "=={{ja}}==\n==={{pron}}===\n* {{IPA|ja|/ka/}}\n==={{pronoun}}===\n# def"
+    assert list(render.find_sections("か", code, "ja", "ja")[1]) == ["代名詞"]
+    assert list(render.find_sections("か", code.split("==={{pronoun")[0], "ja", "ja")[1]) == []
