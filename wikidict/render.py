@@ -1113,11 +1113,11 @@ _encoder = msgspec.json.Encoder()
 
 def _word_to_payload(entry: Word) -> dict[str, object]:
     payload: dict[str, object] = {}
-    if entry.pronunciations:
-        payload["pronunciations"] = entry.pronunciations
-    if entry.etymology:
-        payload["etymology"] = entry.etymology
     if entry.definitions:
+        if entry.pronunciations:
+            payload["pronunciations"] = entry.pronunciations
+        if entry.etymology:
+            payload["etymology"] = entry.etymology
         payload["definitions"] = entry.definitions
     if entry.variants:
         payload["variants"] = entry.variants
