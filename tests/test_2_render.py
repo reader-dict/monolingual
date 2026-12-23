@@ -95,3 +95,19 @@ def test_ja_pronunciation_is_not_a_pronoun() -> None:
     code = "=={{ja}}==\n==={{pron}}===\n* {{IPA|ja|/ka/}}\n==={{pronoun}}===\n# def"
     assert list(render.find_sections("か", code, "ja", "ja")[1]) == ["代名詞"]
     assert list(render.find_sections("か", code.split("==={{pronoun")[0], "ja", "ja")[1]) == []
+
+
+def test_de_part_of_speech() -> None:
+    """The part of speech, and the genders, are those of the parent section."""
+    code = """== {{Sprache|Deutsch}} ==
+=== {{Wortart|Substantiv|Deutsch}}, {{n}} ===
+==== {{Bedeutungen}} ====
+# def 1
+=== {{Wortart|Verb|Deutsch}} ===
+==== {{Bedeutungen}} ====
+# def 2"""
+    sections = render.find_sections("test", code, "de", "de")[1]
+    assert {pos: [str(section) for section in found] for pos, found in sections.items()} == {
+        "Substantiv|n.": ["==== {{Bedeutungen}} ====\n# def 1\n"],
+        "Verb": ["==== {{Bedeutungen}} ====\n# def 2"],
+    }

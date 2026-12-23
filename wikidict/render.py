@@ -674,8 +674,8 @@ def find_sections(word: str, code: str, lang_src: str, lang_dst: str) -> tuple[l
     current_pos = ""
 
     if lang_src == "de":
-        # DE sets the eventual gender in the top-level section
-        current_genders = lang.find_genders[lang_src](top_sections[0].contents, lang_src)
+        # DE sets the part of speech, and the eventual gender, in the parent section: `=== {{Wortart|Substantiv|Deutsch}}, {{n}} ===`
+        all_sections.sort(key=lambda item: item[2].span[0])
     elif lang_src in {"bg", "ru", "uk"}:
         # Genders are found in inflections
         current_genders = lang.find_genders[lang_src](top_sections[0].contents, lang_src)
@@ -692,7 +692,9 @@ def find_sections(word: str, code: str, lang_src: str, lang_dst: str) -> tuple[l
             title = title.strip("'")
 
         if lang_src == "de" and section.level == 3:
-            current_pos = "/".join(RE_DE_FIND_POS.findall(title)) or current_pos
+            if new_pos := "/".join(RE_DE_FIND_POS.findall(title)):
+                current_pos = new_pos
+                current_genders = lang.find_genders[lang_src](title, lang_src)
             continue
 
         # Filter on interesting sections
