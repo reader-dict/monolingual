@@ -70,7 +70,6 @@ reverse_variant_titles = (
 reverse_variant_templates = ("{{rev-flexion",)
 
 definitions_to_ignore = (
-    "definición imprecisa",
     "marcar sin referencias",
 )
 
