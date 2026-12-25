@@ -370,6 +370,37 @@ def find_section_definitions(
     return definitions
 
 
+def clean_etymologies(etyms: list[str], word: str, lang_src: str) -> list[str]:
+    """Do not keep incomplete etymologies.
+
+    >>> clean_etymologies(["Происходит от ??", "От англ. rock"], "рок", "ru")
+    ['От англ. rock']
+    >>> clean_etymologies(["Unknown"], "foo", "fr")
+    ['Unknown']
+    """
+    if not etyms or lang_src not in {"el", "en", "es", "ru", "uk"}:
+        return etyms
+
+    useless = {
+        "el": {f"<b>{word}</b> &lt;"},
+        "en": {
+            "Abbreviations.",
+            "See",
+            "See.",
+            "See further at etymology 1.",
+            "See the etymology of the corresponding lemma form.",
+            "Variant forms.",
+            "Unknown",
+        },
+        "es": {
+            "<i>Si puedes, incorpórala: ver cómo</i>.",
+        },
+        "ru": {"??", "Из ??", "От", "От ??", "Происходит от", "Происходит от ??", "Происходит от&nbsp;??"},
+        "uk": {"Від ?", "Від ??"},
+    }.get(lang_src, set())
+    return [etym for etym in etyms if etym not in useless]
+
+
 def find_etymology(
     word: str,
     lang_src: str,
@@ -525,28 +556,7 @@ def find_etymology(
         and len(etyl) > 1
     ]
 
-    # Do not keep incomplete etymologies
-    if etyms and lang_src in {"el", "en", "es", "ru", "uk"}:
-        useless = {
-            "el": {f"<b>{word}</b> &lt;"},
-            "en": {
-                "Abbreviations.",
-                "See",
-                "See.",
-                "See further at etymology 1.",
-                "See the etymology of the corresponding lemma form.",
-                "Variant forms.",
-                "Unknown",
-            },
-            "es": {
-                "<i>Si puedes, incorpórala: ver cómo</i>.",
-            },
-            "ru": {"??", "Из ??", "От", "От ??", "Происходит от", "Происходит от ??", "Происходит от&nbsp;??"},
-            "uk": {"Від ?", "Від ??"},
-        }.get(lang_src, set())
-        etyms = [etym for etym in etyms if etym not in useless]
-
-    return etyms  # type: ignore[return-value]
+    return clean_etymologies(etyms, word, lang_src)  # type: ignore[return-value]
 
 
 def _find_pronunciations(top_sections: list[wtp.Section], lang_src: str, lang_dst: str, word: str) -> list[str]:

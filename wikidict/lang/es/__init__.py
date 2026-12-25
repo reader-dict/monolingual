@@ -69,9 +69,7 @@ reverse_variant_titles = (
 )
 reverse_variant_templates = ("{{rev-flexion",)
 
-definitions_to_ignore = (
-    "marcar sin referencias",
-)
+definitions_to_ignore = ("marcar sin referencias",)
 
 templates_ignored = (
     "{{ámbito",
