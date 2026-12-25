@@ -1,6 +1,7 @@
 """Chinese language."""
 
 import re
+from collections.abc import Callable
 from functools import lru_cache
 
 import regex
@@ -174,7 +175,7 @@ def find_pronunciations(code: str, locale: str) -> list[str]:
     return sorted(f"/{pron}/" for pron in res)
 
 
-RE_CLEANUPS = [
+RE_CLEANUPS: list[tuple[re.Pattern[str] | regex._main.Pattern[str], str | Callable[[re.Match[str]], str]]] = [
     # `{{zh-pron...` → `# {{zh-pron...`
     (re.compile(r"(?m)^\{\{zh-pron"), "# {{zh-pron"),
     # `# {{zh-pron\n|...` → `# {{zh-pron|...`
