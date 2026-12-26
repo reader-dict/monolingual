@@ -554,6 +554,8 @@ def test_sublang(locale: str, lang_src: str, lang_dst: str, tmp_path: Path) -> N
             "== light ({{Sprache|Englisch}}) ==\n=== {{Wortart|Verb|Englisch}} ===\n== light ({{Sprache|Französisch}}) ==",
             "== {{Sprache|Englisch}} ==\n=== {{Wortart|Verb|Englisch}} ===\n== {{Sprache|Französisch}} ==",
         ),
+        ("de", "== Frisbee{{(R)}} ({{Sprache|Deutsch}}) ==", "== {{Sprache|Deutsch}} =="),
+        ("de", "== [[in#in (Deutsch)|in]] [[Schach]] ({{Sprache|Deutsch}}) ==", "== {{Sprache|Deutsch}} =="),
         ("ja", "== [[漢字]] ==\n===意義===", "=={{kanji}}==\n===意義==="),
         ("ja", "==漢字混り表記==", "==漢字混り表記=="),
     ],

@@ -58,7 +58,8 @@ def find_genders(code: str, locale: str) -> list[str]:
     return utils.unique(sorted(res))
 
 
-RE_FIND_PRONS = re.compile(r"\{\{Lautschrift\|([^=}]++)}")
+# `{{Lautschrift|…}}` is a missing pronunciation
+RE_FIND_PRONS = re.compile(r"\{\{Lautschrift\|(?=[^=}]*\w)([^=}]++)}")
 
 
 def find_pronunciations(code: str, locale: str) -> list[str]:
@@ -66,6 +67,8 @@ def find_pronunciations(code: str, locale: str) -> list[str]:
     >>> find_pronunciations("", LANG)
     []
     >>> find_pronunciations(":{{IPA}} {{Lautschrift||spr=de}}", LANG)
+    []
+    >>> find_pronunciations(":{{IPA}} {{Lautschrift|…}}", LANG)
     []
     >>> find_pronunciations(":{{IPA}} {{Lautschrift|ˈʁɪndɐˌsteːk}}", LANG)
     ['[ˈʁɪndɐˌsteːk]']

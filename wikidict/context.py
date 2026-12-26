@@ -841,7 +841,9 @@ def clean_html_input(code: str, locale: str) -> str:
 
 RE_INTER_PROJECT = re.compile(r'<span class="interProject[^>]++>[^<]*+</span>')
 RE_NBSP_LINK = re.compile(r"&nbsp;\[\[:[^\]]++\]\]")
-RE_NBSP_SUP = re.compile(r"&nbsp;<sup[^>]*+>→&nbsp;\w++</sup>")
+RE_NBSP_SUP = re.compile(r"&nbsp;<sup[^>]*+>→&nbsp;\w++</sup>|<sup[^>]*+>&nbsp;→&nbsp;\w++</sup>")
+# [DE] Footnotes (`{{Üt|ru|щеня}}`, `{{gM}}`), and missing transliterations (`{{Üt|el|φῶς|}}`)
+RE_FOOTNOTES_DE = re.compile(r"\[\[[^\[\]|]*+\|<sup>☆</sup>\]\]|<sup>\[\[[^\[\]|]*+\|☆\]\]</sup>|&nbsp;\(\)")
 RE_NOWIKI = re.compile(r"<nowiki[^>]++>")
 RE_SPAN_ITALIC = re.compile(r'<span class="(?:ib-content|label)[^>]++>([^<]*+)</span>')
 RE_ETYTREE = re.compile(r'(?s)<div class="etytree[^>]*+>.*?</ul>')
@@ -873,6 +875,12 @@ def clean_html_output(html: str, locale: str) -> str:
     ''
     >>> clean_html_output('&nbsp;<sup style="color:slategray;">→&nbsp;en</sup>', "de")  # hüpfen
     ''
+    >>> clean_html_output('bāraq)<sup>&nbsp;→&nbsp;he</sup>', "de")  # Barak
+    'bāraq)'
+    >>> clean_html_output('λίθος&nbsp;(lithos[[w:DIN 1460|<sup>☆</sup>]]), វត្ត&nbsp;()', "de")  # Lithium, Wat
+    'λίθος&nbsp;(lithos), វត្ត'
+    >>> clean_html_output('([[männlich]]e<sup>[[Hilfe:Generisches Maskulinum|☆]]</sup>)', "de")  # Cellist
+    '([[männlich]]e)'
     >>> clean_html_output('<nowiki />', "da")  # ABC
     ''
     >>> clean_html_output("Possibly from Pictish <small>[Term?]</small>", "en")  # Dull
@@ -891,6 +899,7 @@ def clean_html_output(html: str, locale: str) -> str:
     html = RE_INTER_PROJECT.sub("", html)
     html = RE_NBSP_LINK.sub("", html)
     html = RE_NBSP_SUP.sub("", html)
+    html = RE_FOOTNOTES_DE.sub("", html)
 
     # Purge
     if " <small>[" in html:
