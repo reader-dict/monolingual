@@ -1,7 +1,6 @@
 """Bulgarian language."""
 
 import re
-from functools import lru_cache
 
 from .variant_handlers import handlers as variant_handlers  # noqa: F401
 
@@ -117,9 +116,7 @@ def find_genders(code: str, locale: str) -> list[str]:
     return []
 
 
-@lru_cache
-def cache_pattern(locale: str) -> re.Pattern[str]:
-    return re.compile(rf"\{{\{{МФА\|.(.*?).\|{locale}\}}\}}")
+RE_FIND_PRONS = re.compile(r"\{\{МФА\|([^|{}]++)\|++([\w-]++)[|}]")
 
 
 def find_pronunciations(code: str, locale: str) -> list[str]:
@@ -128,8 +125,15 @@ def find_pronunciations(code: str, locale: str) -> list[str]:
     ['/ei/']
     >>> find_pronunciations("{{МФА|/ei/|bg}}", LANG)
     ['/ei/']
+    >>> find_pronunciations("{{МФА|sɐɛdiˈnitɛɫ|bg}}", LANG)
+    ['/sɐɛdiˈnitɛɫ/']
+    >>> find_pronunciations("{{МФА|visɔkoɡovoˈritɛl|bg|suff}}", LANG)
+    ['/visɔkoɡovoˈritɛl/']
+    >>> find_pronunciations("{{МФА|//|en}}", "en")
+    []
     """
-    return sorted(f"/{pron}/" for pron in set(cache_pattern(locale).findall(code)))
+    prons = {pron.strip("[]/\\, ") for pron, lang in RE_FIND_PRONS.findall(code) if lang == locale}
+    return [f"/{pron}/" for pron in sorted(prons) if pron]
 
 
 RE_VARIANTS = re.compile(r"ОСНОВНА ФОРМА =([^\n]++)")
