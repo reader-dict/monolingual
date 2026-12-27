@@ -48,9 +48,15 @@ def render_reverse_variant(tpl: str, parts: list[str], data: defaultdict[str, st
     """
     >>> render_reverse_variant("rev-flexion", ["foo"], defaultdict(str), "")
     'foo'
+    >>> render_reverse_variant("es.pron", [], defaultdict(str), "ellos")
+    ''
     """
     if tpl == "rev-flexion":
         return parts[0]
+
+    # The table of all personal pronouns: they are not forms of each other
+    if tpl == "es.pron":
+        return ""
 
     table = context.expand(utils.reconstruct_tpl(tpl, parts, data), "es")
     if not table.startswith("{|"):
