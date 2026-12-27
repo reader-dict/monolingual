@@ -146,7 +146,11 @@ def adjust_wikicode(
     templates_status: list[tuple[str, str]] | None = None,
     word: str = "",
 ) -> str:
-    # Change synonyms list type
+    r"""
+    >>> adjust_wikicode("===синоними===\n* —\n* [[зъбец]], [[клема]]\n* -\n* [[]]\n* [[амбреаж]]", LANG)
+    '===синоними===\n# [[зъбец]], [[клема]]\n# [[амбреаж]]'
+    """
+    # Change synonyms list type, and skip placeholders
     lines: list[str] = []
     in_section = False
     for line_ in code.splitlines():
@@ -154,6 +158,8 @@ def adjust_wikicode(
             continue
         if line.startswith("==="):
             in_section = "синоними" in line or "synonyms" in line
+        if in_section and not line.strip("*#[]—–-? "):
+            continue
         if in_section and line.startswith("*"):
             line = line.replace("*", "#", count=1)
         lines.append(line)
