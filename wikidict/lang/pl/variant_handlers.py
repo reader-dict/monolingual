@@ -39,6 +39,7 @@ def render_reverse_variant(tpl: str, parts: list[str], data: defaultdict[str, st
 
     forms = {cleanup(form) for form in RE_FIND_FORMS.findall(table)}
     forms.discard(word)
+    forms.discard("—")
 
     return "|".join(sorted(forms))
 
