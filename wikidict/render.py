@@ -247,8 +247,12 @@ def find_definitions(
                 word, section, lang_src, lang_dst, templates_status=templates_status
             ):
                 target_pos = definitions[pos]
+                is_new = True
                 for pos_def in pos_defs:
-                    if pos_def not in target_pos:
+                    # Sub-definitions follow their definition: different ones can share the same synonyms
+                    if not isinstance(pos_def, list):
+                        is_new = pos_def not in target_pos
+                    if is_new or pos_def not in target_pos:
                         target_pos.append(pos_def)
 
     # Remove unwanted POS
@@ -296,9 +300,8 @@ def find_section_definitions(
                 if not definition:
                     continue
 
-                # Keep the definition ...
-                if definition not in definitions:
-                    definitions.append(definition)
+                # Keep the definition (duplicates are removed in `find_definitions()`) ...
+                definitions.append(definition)
 
                 # ... And its eventual sub-definitions
                 subdefinitions: list[SubDefinition] = []

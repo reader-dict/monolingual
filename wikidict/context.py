@@ -847,7 +847,10 @@ RE_FOOTNOTES_DE = re.compile(r"\[\[[^\[\]|]*+\|<sup>☆</sup>\]\]|<sup>\[\[[^\[\
 # The space is outside of the template when it is expanded alone: `as {{m|ms-old|tr=vulan}}`
 RE_MISSING_TERM = re.compile(r"[ ]?+<small>\[(?:script needed|Term\?)\]</small>")
 RE_NOWIKI = re.compile(r"<nowiki[^>]++>")
-RE_SPAN_ITALIC = re.compile(r'<span class="(?:ib-content|label)[^>]++>([^<]*+)</span>')
+# Several labels are separated by a comma being in its own span
+RE_SPAN_ITALIC = re.compile(
+    r'<span class="(?:ib-content|label)[^>]++>((?:[^<]|<span class="ib-comma[^>]*+>[^<]*+</span>)*+)</span>'
+)
 RE_ETYTREE = re.compile(r'(?s)<div class="etytree[^>]*+>.*?</ul>')
 # The style is the one shared by all the templates crediting a source: `{{OED}}`, `{{Ф}}`, `{{Источники}}`...
 # (a span may be nested when several sources are credited, and the last one is not always closed)
@@ -862,6 +865,8 @@ def clean_html_output(html: str, locale: str) -> str:
     """
     >>> clean_html_output('<span class="ib-brac">(</span><span class="ib-content">masculí</span><span class="ib-brac">)</span>', "ca")  # AFI
     '(<i>masculí</i>)'
+    >>> clean_html_output('<span class="ib-content label-content">correlative<span class="ib-comma label-comma">,</span>&#32;literary</span>', "en")  # ahora
+    '<i>correlative,&#32;literary</i>'
 
     >>> clean_html_output('<div class="mw-content-ltr mw-parser-output" lang="en" dir="ltr"><p><span class="form-of-definition use-with-mention"><a href="/wiki/Appendix:Glossary#abbreviation" title="Appendix:Glossary">Abbreviation</a> of <span class="form-of-definition-link"><i class="Latn mention" lang="en"><a href="/wiki/Acre#English" title="Acre">Acre</a></i></span></span>: a <a href="/wiki/state" title="state">state</a> of <span class="Latn" lang="en"><a href="/wiki/Brazil#English" title="Brazil"><b some="attr">Brazil</a></b></span>\\n</p></div>', "en")
     'Abbreviation of <i>Acre</i>: a state of <b>Brazil</b>'
