@@ -1,0 +1,137 @@
+{{vikipedija|Respublika}}
+== {{ltv}} ==
+=== ''Daiktavardis'' ===
+{{ltdkt|forma=f-mot-6l-1k-a|šakn=respùblik|žodis=respùblika|pform=[[respùblika]]|skiem=res-pùb-li-ka}}
+
+'''respùblika'''
+
+* {{Kategorija|Politika}} - [[valstybė]]s valdymo [[forma]]: visi aukščiausieji valstybės valdymo [[organas|organai]] arba tiesiogiai renkami, arba sudaromi atstovaujamųjų organų.
+
+====Etimologija====
+Žodis kilęs iš lotyniškų žodžių {{la|res|publica|respublica}} - visuomeninis reikalas.
+
+=== Tarimas ===
+{{IPA|/ræspublikɐ/}}
+<br clear=all />
+
+==== Sinonimai ====
+
+{{sin-top|kt=Politika}}
+* [[valstybė]]
+{{sin-mid}}
+{{sin-bottom}}
+
+<br clear=all />
+==== Išraiškos arba posakiai ====
+
+{{rel-top|kt=Politika}}
+* [[federalinė respublika]]
+* [[parlamentinė respublika]]
+* [[prezidentinė respublika]]
+* [[respublikinis]]
+* [[respublikonas]]
+{{rel-mid}}
+* [[sovietinė respublika]]
+* [[tarybinė respublika]]
+{{rel-bottom}}
+
+====Vertimai====
+{{trans-top|vardas=respublika|kt=Politika}}
+{{afv1}} {{t+|af|republiek|patikrink=taip}}
+{{gav1}} {{t+|ga|poblacht|f}}
+{{sqv1}} {{t+|sq|republika|patikrink=taip}}
+{{env1}} {{t+|en|republic}}
+{{arv1}} {{t+|ar|جمهورية|patikrink=taip}}
+{{anv1}} {{t+|an|republica|patikrink=taip}}
+{{astv1}} {{t+|ast|república|patikrink=taip}}
+{{hyv1}} {{t+|hy|հանրապետություն|tr=hanrapetut’yun|sc=Armn}}
+{{bev1}} {{t+|be|рэспубліка|patikrink=taip}}
+{{euv1}} {{t+|eu|errepublika|patikrink=taip}}
+{{bav1}} {{t+|ba|республика|patikrink=taip}}
+{{bsv1}} {{t+|bs|republika|f}}
+{{bgv1}} {{t+|bg|република|f|tr=republika}}
+{{csv1}} {{t+|cs|republika|patikrink=taip}}
+{{cvv1}} {{t+|cv|республика|patikrink=taip}}
+{{dav1}} {{t+|da|republik|patikrink=taip}}
+{{eov1}} {{t+|eo|respubliko|patikrink=taip}}
+{{etv1}} {{t+|et|vabariik}}
+{{fyv1}} {{t+|fy|republyk|patikrink=taip}}
+{{furv1}} {{t+|fur|republiche|patikrink=taip}}
+{{glv1}} {{t+|gl|república|patikrink=taip}}
+{{elv1}} {{t+|el|δημοκρατία|f|tr=ðīmokratía|sc=Grek}}
+{{grcv1}} {{t+|grc|πολιτεία|f|tr=politia}}
+{{kav1}} {{t+|ka|რესპუბლიკა|patikrink=taip}}
+{{htv1}} {{t+|ht|repiblik|patikrink=taip}}
+{{hev1}} {{t+|he|רפובליקה|f|tr=repúblika}}
+{{hiv1}} {{t+|hi|गणराज्य|patikrink=taip}}
+{{iov1}} {{t+|io|republiko|patikrink=taip}}
+{{idv1}} {{t+|id|republik|patikrink=taip}}
+{{iav1}} {{t+|ia|republica|patikrink=taip}}
+{{isv1}} {{t+|is|lýðveldi|n}}
+{{esv1}} {{t+|es|república|f}}
+{{itv1}} {{t+|it|repubblica|f}}
+{{jav1}} {{t+|ja|共和制|patikrink=taip}}, {{t+|ja|共和国}}, {{t+|ja|きょうわこく|tr=kyōwakoku}}
+{{jvv1}} {{t+|jv|republik|patikrink=taip}}
+{{yiv1}} {{t+|yi|רעפובליק|patikrink=taip}}
+{{knv1}} {{t+|kn|ಗಣರಾಜ್ಯ|patikrink=taip}}
+{{cav1}} {{t+|ca|república|patikrink=taip}}
+{{zhv1}}
+{{cmnv1}}, {{t+|cmn|共和國|tr=gònghéguó}}, {{t+|cmn|共和国|tr=gònghéguó}}
+{{kov1}} {{t+|ko|공화국}}, {{t+|ko|共和國|tr=gonghwaguk}}, {{t+|ko|공화제|patikrink=taip}}
+{{hrv1}} {{t+|hr|republika|f}}
+{{kuv1}} {{t+|ku|komar|patikrink=taip}}, {{t+|ku|جمهوریه‌ت|sc=KUchar}}
+{{lvv1}} {{t+|lv|republika|patikrink=taip}}
+{{plv1}} {{t+|pl|republika|patikrink=taip}}
+{{trans-mid}}
+{{liv1}} {{t+|li|rippebliek|patikrink=taip}}
+{{lbv1}} {{t+|lb|republik|patikrink=taip}}
+{{lav1}} {{t+|la|res publica|patikrink=taip}}, {{t+|la|respublica|f}}
+{{mkv1}} {{t+|mk|република|patikrink=taip}}
+{{mlv1}} {{t+|ml|റിപ്പബ്ലിക്ക്|patikrink=taip}}
+{{msv1}} {{t+|ms|republik|patikrink=taip}}
+{{gvv1}} {{t+|gv|pobblaght|patikrink=taip}}
+{{nnv1}} {{t+|nn|republikk|patikrink=taip}}
+{{nrfv1}} {{t+|nrf|républyique|patikrink=taip}}
+{{nov1}} {{t+|no|republikk|m}}
+{{nlv1}} {{t+|nl|republiek|f}}
+{{fav1}} {{t+|fa|جمهوری|patikrink=taip}}
+{{ptv1}} {{t+|pt|república|f}}
+{{frv1}} {{t+|fr|république|f}}
+{{rov1}} {{t+|ro|republică|f}}
+{{ruv1}} {{t+|ru|республика|f|tr=r'espúblika|sc=Cyrl}}
+{{cebv1}} {{t+|ceb|republika|patikrink=taip}}
+{{angv1}} {{t+|ang|cynewīse|patikrink=taip}}
+{{be-x-oldv1}} {{t+|be-x-old|рэспубліка|patikrink=taip}}
+{{shv1}} {{t+|sh|republika|patikrink=taip}}
+{{srv1}}
+*:Kirilica: {{t+|sr|република|f}}
+*:Lotyniškai: {{t+|sr|republika|f}}
+{{scnv1}} {{t+|scn|ripùbbrica|patikrink=taip}}
+{{szlv1}} {{t+|szl|rypublika|patikrink=taip}}
+{{skv1}} {{t+|sk|republika|patikrink=taip}}
+{{slv1}} {{t+|sl|republika|patikrink=taip}}
+{{sov1}} {{t+|so|jamhuriyadda|patikrink=taip}}
+{{fiv1}} {{t+|fi|tasavalta}}
+{{swv1}} {{t+|sw|jamhuri|patikrink=taip}}
+{{cev1}} {{t+|ce|пачхьалкх|tr=pach-h'alkh}}
+{{gdv1}} {{t+|gd|poblachd}}
+{{svv1}} {{t+|sv|republik|c}}
+{{tgv1}} {{t+|tg|ҷумҳурият|tr=jumhuriyat|sc=Cyrl}}
+{{tlv1}} {{t+|tl|republika|patikrink=taip}}
+{{thv1}} {{t+|th|สาธารณรัฐ|patikrink=taip}}
+{{bov1}} {{t+|bo|སྤྱི་མཐུན་རྒྱལ་ཁབ་|tr=spyi mthun rgyal khab|sc=Tibt}}
+{{trv1}} {{t+|tr|cumhuriyet}}
+{{ukv1}} {{t+|uk|республіка|patikrink=taip}}
+{{cyv1}} {{t+|cy|gweriniaeth|patikrink=taip}}
+{{vecv1}} {{t+|vec|republica|patikrink=taip}}
+{{huv1}} {{t+|hu|köztársaság}}
+{{viv1}} {{t+|vi|cộng hòa|patikrink=taip}}
+{{dev1}} {{t+|de|Republik|f}}
+{{vov1}} {{t+|vo|repüblikän|patikrink=taip}}
+{{sgsv1}} {{t+|sgs|respoblėka|patikrink=taip}}
+{{ndsv1}} {{t+|nds|republiek|patikrink=taip}}
+{{nds-nlv1}} {{t+|nds-nl|rippebliek|patikrink=taip}}
+{{trans-bottom}}
+
+<br clear=all>
+----

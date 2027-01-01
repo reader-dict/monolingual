@@ -1,0 +1,222 @@
+{{vikipedija|Vaikas}}
+{{vikicitatos|Vaikas}}
+== {{ltv}} ==
+=== ''Daiktavardis'' ===
+{{ltdkt|forma=f-vyr-1l-4k-as|šakn=vaĩk|šakn2=vaik
+|pform=[[vaĩkas]]
+|žodis=vaĩkas
+|skiem=vai-kas}}
+'''vaikas''' {{vyr4}}:
+# {{Kategorija|Giminystė ir santykiai}} - [[sūnus]] ar [[duktė]] savo [[tėvai|tėvams]].
+# nesuaugęs, nesubrendęs žmogus; berniukas ar mergaitė
+==== Etimologija ====
+{{etimologija-stub|lt}}
+<br clear=all />
+==== Sinonimai ====
+{{Sąrašas:Sinonimai/lt/vaikas/Žmogus}}
+==== Išraiškos arba posakiai ====
+{{rel-top|kalba=lt|vardas=vaikas|tipas=bendrai}}
+* {{t+|lt|prižiūrėti vaiką}}
+{{rel-mid}}
+{{rel-bottom}}
+==== Vertimai ====
+{{trans-top|vardas=vaikas|kt=Giminystė ir santykiai|kalba=lt}}
+{{afv1}} {{t+|af|kind|xs=Afrikaans}}
+{{afv1}} {{t+|af|kind}}
+{{gav1}} {{t+|ga|páiste|m|xs=Irish}}
+{{sqv1}} {{t+|sq|fëmijë|n}}
+{{env1}} {{t+|en|child}}
+{{arv1}} {{t+|ar|ابنة|f|tr=ibna}}, {{t+|ar|ولد|m|tr=walad}}, {{t+|ar|ابن|m|tr=ibn}}
+{{arv1}} {{t+|ar|طفل|m|tr=ṭifl|sc=Arab}}, {{t+|ar|ولد|m|tr=walad|sc=Arab}}, {{t+|ar|ابن|m|tr=ibn|sc=Arab}}, {{t+|ar|ابنة|f|tr=ibna|sc=Arab}}
+{{hyv1}} {{t+|hy|երեխա|tr=erexa}}, {{t+|hy|զավակ|tr=zavak}}
+{{bev1}} {{t+|be|дзіця|n|tr=dzicjá|sc=Cyrl}}, {{t+|be|рабёнак|m|tr=rabjónak|sc=Cyrl}}
+{{euv1}} {{t+|eu|sein|xs=Basque}}, {{t+|eu|ume|xs=Basque}}
+{{euv1}} {{t+|eu|sein}}, {{t+|eu|ume}}
+{{bnv1}} {{t+|bn|শিশু|tr=śiśu|sc=Beng}}, {{t+|bn|চাইল্ড|tr=cā'ilḍ|sc=Beng}}
+{{bsv1}} {{t+|bs|dijete|n}}
+{{brv1}} {{t+|br|bugel|m}}
+{{bgv1}} {{t+|bg|дете|n}}, {{t+|bg|рожба|f}}
+{{versk|cia|vaikas}}
+{{csv1}} {{t+|cs|dítě|n}}
+{{csv1}} {{t+|cs|dítě|n}} {{t+|cs|děti|d}}
+{{cvv1}} {{t+|cv|ача}}
+{{dav1}} {{t+|da|barn|n}} {{t+|da|børn|d}}
+{{dav1}} {{t+|da|barn|n}}, {{t+|da|børn|p}}
+{{eov1}} {{t+|eo|infano}}
+{{etv1}} {{t+|et|laps}}
+{{eev1}} {{t+|ee|vi}}
+{{eev1}} {{tø|ee|vi|xs=Ewe}}
+{{eshv1}} {{tø|esh|لزک|alt=لَزَک|tr=lazak|sc=fa-Arab}}
+{{fyv1}} {{t+|fy|bern|n}}
+{{elv1}} {{t+|el|παιδί|n}}, {{qualifier|formal}} {{t+|el|τέκνο|n}}
+{{elv1}} {{t+|el|τέκνο|n|sc=Grek}}, {{t+|el|παιδί|n|sc=Grek}}
+{{klv1}} {{t+|kl|meeraq|xs=Greenlandic}}
+{{klv1}} {{t+|kl|meeraq}}
+{{kav1}} {{t+|ka|ბავშვი|tr=bavšvi|sc=Geor}}
+{{hev1}} {{t+|he|בן|m|tr=ben}} (''sūnus''), {{t+|he|בת|f|tr=bat}} (''duktė'')
+{{hev1}} {{t+|he|ילד|m|tr=yéled}}, {{t+|he|יֶלֶד|m|tr=yéled}} (male child or child in general), {{t+|he|ילדה|f|tr=yaldá}}, {{t+|he|יַלְדָּה|f|tr=yaldá}} (female child); {{t+|he|בן|m|tr=ben}}, {{t+|he|בֵּן|m|tr=ben}} (son), {{t+|he|בת|f|tr=bat}}, {{t+|he|בַּת|f|tr=bat}} (daughter)
+{{hiv1}} {{t+|hi|बच्चा|m|tr=baćća|sc=Deva}}, {{qualifier|son}} {{t+|hi|बेटा|m|tr=bēṭā|sc=Deva}}, {{qualifier|daughter}} {{t+|hi|बेटी|f|tr=bēṭī|sc=Deva}}
+{{hiv1}} {{t+|hi|बेटा|m}}, {{t+|hi|बेटी|f}}
+{{iov1}} {{t+|io|filio|xs=Ido}}
+{{ilov1}} {{t+|ilo|anak}}
+{{ilov1}} {{tø|ilo|anak|xs=Ilocano}}
+{{idv1}} {{t+|id|anak|xs=Indonesian}}, {{t+|id|kanak|xs=Indonesian}}
+{{idv1}} {{t+|id|anak}}
+{{iav1}} {{t+|ia|filia|f}}
+{{isv1}} {{t+|is|barn|n}}
+{{esv1}} {{t+|es|hijo|m}}, {{t+|es|hija|f}}
+{{itv1}} {{t+|it|bambino|m}}, {{t+|it|bambina|f}}, {{t+|it|figlio|m}}, {{t+|it|figlia|f}}
+{{itv1}} {{t+|it|figlio|m}}, {{t+|it|figlia|f}}
+{{jav1}} {{t+|ja|子供|tr=こども, kodomo}}, {{t+|ja|子|tr=こ, ko}}
+{{jav1}} {{t+|ja|子供}}, {{t+|ja|こども|tr=kodomo}}, {{t+|ja|子}}, {{t+|ja|こ|tr=ko}}
+* [[Jèrriais]]: [[êfant]] {{m/f}}, [[avé]] {{m}}, [[mousse]] {{m/f}}
+* [[Jèrriais]]: [[êfant]] {{m|f}}, [[avé]] {{m}}, [[mousse]] {{m|f}}
+{{versk|yi|vaikas}}
+{{yiv1}} {{t+|yi|קינד|n|tr=kind|xs=Yiddish}}, {{t+|yi|קינדער|p|tr=kinder|xs=Yiddish}}
+{{klnv1}} {{tø|kln|lakwet}}
+{{knv1}} {{t+|kn|ಹಸುಳೆ|tr=hasuḷe|sc=Knda}}, {{t+|kn|ಮಗು|tr=magu|sc=Knda}}
+{{cav1}} {{t+|ca|nen}}
+{{kkv1}} {{t+|kk|бала|tr=bala|sc=Cyrl|xs=Kazakh}}
+{{nmnv1}} {{t+|nmn|ʘqa̰a}}
+{{zhv1}}
+{{cmnv1}} {{t+|cmn|小孩|tr=xiǎohái}}, {{t+|cmn|小孩子|tr=xiǎoháizi|pst=mažas vaikas}}, {{t+|cmn|孩子|tr=háizi}}
+{{kov1}} {{t+|ko|어린이|tr=eorini}}
+{{hrv1}} {{t+|hr|čedo|n}}, {{t+|hr|dijete|n}}
+{{crhv1}} {{t+|crh|bala#Crimean Tatar}}, {{t+|crh|bala}}
+{{crhv1}} {{t+|crh|bala}}
+{{xugv1}} {{t+|xug|クヮー|tr=kwaa}}, {{t+|xug|クヮービー|tr=kwaabii}}
+{{trans-mid}}
+{{kuv1}} {{t+|ku|منداڵ|tr=mindall|sc=ku-Arab}}, {{t+|ku|مناڵ|tr=minall|sc=ku-Arab}}{{t+|ku|زارۆک|tr=zarok|sc=ku-Arab}}
+{{ltgv1}} {{tø|ltg|bārns|m}}
+{{lvv1}} {{t+|lv|bērns|m}}
+{{lvv1}} {{t+|lv|bērns}}
+{{plv1}} {{t+|pl|dziecko|n}}
+{{lbv1}} {{t+|lb|Kand|n}}
+{{lav1}} {{t+|la|filius|m}}, {{t+|la|filia|f}}
+{{luyv1}} {{tø|luy|omwana}}
+{{luov1}} {{tø|luo|nyithindo}}
+{{livv1}} {{t+|liv|läpš}}
+{{mkv1}} {{t+|mk|дете|n|tr=déte}}, {{t+|mk|чедо|n|tr=čédo}}
+{{mlv1}} {{t+|ml|കുട്ടി|tr=kuṭṭi|sc=Mlym}}
+{{msv1}} {{t+|ms|anak|xs=Malay}}
+{{msv1}} {{t+|ms|anak}}
+{{mtv1}} {{t+|mt|ibna|xs=Maltese}}
+{{mtv1}} {{t+|mt|ibna}}
+{{nayv1}} {{t+|nay|porli}}
+{{nayv1}} {{tø|nay|porli}}
+{{nov1}} {{t+|no|barn|n}}
+{{ryuv1}} {{t+|ryu|っくゎ|tr=kkwa}}, {{t+|ryu|わらび|tr=warabi}}
+{{nlv1}} {{t+|nl|kind|n}}
+{{fav1}} {{t+|fa|فرزند|tr=farzand|xs=Persian}}, {{t+|fa|کودک|tr=kōdak|xs=Persian}}
+{{nanv1}} {{t+|nan|囡仔|tr=gín-á}}
+*: Teochew: {{t+|nan|孥囝|tr=nou5gian2}}
+{{stv1}} {{t+|st|ngwana|xs=Sotho}}
+{{ptv1}} {{t+|pt|filho|m}}, {{t+|pt|filha|f}}
+{{frv1}} {{t+|fr|enfant|m|f}}
+{{frv1}} {{t+|fr|enfant|m}}
+{{rmv1}} {{t+|rm|uffant|m}}, {{t+|rm|affon|m}}, {{t+|rm|unfànt|m}}, {{t+|rm|unfant|m}}, {{t+|rm|iffaunt|m}}
+{{rov1}} {{t+|ro|fiu|m}}, {{t+|ro|fiică|f}}
+{{ruv1}} {{t+|ru|ребёнок|m|tr=reb'ónok|sc=Cyrl}}, {{t+|ru|дитя|n|tr=dit'á|sc=Cyrl}}
+{{ruv1}} {{t+|ru|ребёнок|m|tr=rebjónok}}, {{t+|ru|дитя|n|tr=ditjá}}
+{{sav1}} {{t+|sa|शिशु|tr=śíśu|xs=Sanskrit}}
+{{satv1}} {{tø|sat|ᱜᱳᱱ|tr=hon|sc=Olck}}
+{{angv1}} {{t+|ang|bearn|xs=Old English}}
+{{angv1}} {{t+|ang|bearn}}
+{{srv1}} {{t+|sr|dete|n}}, {{t+|sr|čedo|n}}
+{{slv1}} {{t+|sl|otrok|m}}
+{{fiv1}} {{t+|fi|lapsi}}
+{{swv1}} {{t+|sw|mtoto|xs=Swahili}},  {{t+|sw|mwana|xs=Swahili}}
+{{swv1}} {{t+|sw|mtoto}}
+{{scov1}} {{tø|sco|bairn|xs=Scots}}
+{{gdv1}} {{t+|gd|pàisde|m|xs=Scottish Gaelic}}, {{t+|gd|leanabh|m|xs=Scottish Gaelic}}
+{{gdv1}} {{t+|gd|pàiste|m}}, {{t+|gd|balach|m}}, {{t+|gd|caileag|f}}
+{{svv1}} {{t+|sv|barn}}
+{{tgv1}} {{t+|tg|кӯдак|tr=kūdak|sc=Cyrl|xs=Tajik}}
+{{tlv1}} {{t+|tl|anak|xs=Tagalog}}
+{{tlv1}} {{t+|tl|anak}}
+{{thv1}} {{t+|uk|дитя|n|tr=dyt'a}}
+{{tav1}} {{t+|ta|குழந்தை|tr=kuḻantai|sc=Taml}}
+{{twfv1}} {{t+|twf|ȕ’úna}}
+{{tev1}} {{t+|te|బిడ్డ|tr=biḍḍa}}
+{{bov1}} {{t+|bo|པུ་གུ|tr=pu gu|sc=Tibt}}
+{{trv1}} {{t+|tr|çocuk}}
+{{ugv1}} {{t+|ug|بالا|tr=bala|sc=ug-Arab}}
+{{ukv1}} {{t+|uk|дитина|f|tr=dytyna|xs=Ukrainian}}, {{t+|uk|дитя|n|tr=dytja|xs=Ukrainian}}
+{{ukv1}} {{t+|uk|дитина|f|tr=dytyna}}, {{t+|uk|дитя|n|tr=dyt'a}}
+{{urv1}} {{t+|ur|بچے|m|tr=baćća|sc=ur-Arab}}, {{qualifier|son}} {{t+|ur|بیٹا|m|tr=bēṭā|sc=ur-Arab}}, {{qualifier|daughter}} {{t+|ur|بیٹی|f|tr=bēṭī|sc=ur-Arab}}
+{{cyv1}} {{t+|cy|plentyn|m|xs=Welsh}}
+{{cyv1}} {{t+|cy|plentyn|m}}
+{{huv1}} {{t+|hu|gyerek}}, {{t+|hu|gyermek}}
+{{viv1}} {{t+|vi|đứa bé}}
+{{dev1}} {{t+|de|Kind|n}}
+{{bat-smgv1}} {{tø|sgs|vāks|m}}
+{{trans-bottom}}
+{{trans-top|vardas=vaikas|tipas=Nesuaugęs, nesubrendęs žmogus}}
+{{afv1}} {{t+|af|kind|xs=Afrikaans}}
+{{gav1}} {{t+|ga|páiste|m|xs=Irish}}
+{{sqv1}} {{t+|sq|fëmijë|n}}
+{{env1}} {{t+|en|child}}
+{{arv1}} {{t+|ar|طفلة|f|tr=tifla}}, {{t+|ar|طفل|m|tr=tifl}}
+{{hyv1}} {{t+|hy|երեխա|tr=erexa}}, {{t+|hy|մանուկ|tr=manuk}}
+{{brv1}} {{t+|br|minor|m}}, -ed {{p}}
+{{bgv1}} {{t+|bg|дете|n}}
+{{csv1}} {{t+|cs|dítě|n}}
+{{dav1}} {{t+|da|barn|n}}, {{t+|da|børn|p}}
+{{etv1}} {{t+|et|laps}}
+{{eev1}} {{t+|ee|ɖevi}}
+{{fjv1}} {{t+|fj|gone|xs=Fijian}}
+{{fyv1}} {{t+|fy|bern|n}}
+{{elv1}} {{t+|el|παιδί|n}} (paidí), {{t+|el|ανήλικος|m}}
+{{guv1}} {{t+|gu|બાળક|sc=Gujr}}
+{{hev1}} {{t+|he|ילד|m|tr=yeled}}, {{t+|he|יֶלֶד|m|tr=yeled}}, {{t+|he|ילדה|f|tr=yalda}}, {{t+|he|יַלְדָּה|f|tr=yalda}}
+{{hiv1}} {{t+|hi|बच्चा|m|xs=Hindi}}, {{t+|hi|बच्ची|f|xs=Hindi}}<!--ref Oxford Hindi-Eng Dict.-->
+{{iov1}} {{t+|io|puero|xs=Ido}}, {{t+|io|infanto}}
+{{iav1}} {{t+|ia|infante}}
+{{isv1}} {{t+|is|barn}}
+{{esv1}} {{t+|es|niño|m}}, {{t+|es|niña|f}}, {{t+|es|infante|m}}
+{{itv1}} {{t+|it|bambino|m}}, {{t+|it|bambina|f}}
+{{jav1}} {{t+|ja|子供}} ({{t+|ja|こども}}, kodomo), {{t+|ja|子}} ({{t+|ja|こ}}, ko), {{t+|ja|未成年|tr=mi-seinen}}
+* [[Jèrriais]]: [[êfant]] {{m|f}}, [[avé]] {{m}}, [[mousse]] {{m|f}}
+{{yiv1}} {{t+|yi|kind|xs=Yiddish}}
+{{cav1}} {{t+|ca|nen}}
+{{zhv1}}
+*: [[Cantonese]] {{tø|yue|細路|tr=sai lo|sc=Hant}}, {{tø|yue|細蚊仔|tr=sai mun tsai|sc=Hant}}, {{tø|yue|細路哥|tr=sai lo ko|sc=Hant}}
+{{cmnv1}} {{t+|cmn|小孩|tr=xiǎohái|sc=Hani}}, {{t+|cmn|小孩子|tr=xiǎoháizi|sc=Hani}}, {{t+|cmn|孩子|tr=háizi|sc=Hani}}, {{t+|cmn|小孩兒|sc=Hani}}, {{t+|cmn|小孩儿|tr=xiǎoháir|sc=Hani}}
+{{crhv1}} {{t+|crh|bala#Crimean Tatar}}, {{t+|crh|bala}}
+{{kuv1}} {{t|ku|بچووک|tr={{t+|ku|biçûk}}|sc=ku-Arab}}, {{t+|ku|مناڵ|tr=minall|sc=ku-Arab}}, {{t+|ku|منداڵ|tr=mindall|sc=ku-Arab}}
+{{ltgv1}} {{tø|ltg|bārns|m}}
+{{trans-mid}}
+{{lvv1}} {{t+|lv|bērns|m}}
+{{plv1}} {{t+|pl|dziecko|n}}
+{{lav1}} {{t+|la|puer|m}}, {{t+|la|infans}}
+{{livv1}} {{t+|liv|läpš}}
+{{mkv1}} {{t+|mk|дете|n|tr=déte}}
+{{mtv1}} {{t+|mt|tifla|xs=Maltese}}
+{{nayv1}} {{tø|nay|porli}}
+{{nov1}} {{t+|no|barn|n}} {{t+|no|mindreårig|m}}
+{{nlv1}} {{t+|nl|kind|n}}
+{{nanv1}} {{tø|nan|囡仔|tr={{t+|nan|gín-á}}|sc=Hans}}
+*:: [[Teochew]]: {{tø|nan|孥囝|tr=nou5gian2|sc=Hans}}
+{{ptv1}} {{t+|pt|criança|f}}, {{t+|pt|menino|m}}, {{t+|pt|menina|f}}
+{{potv1}} {{t+|pot|penoje}}
+{{frv1}} {{t+|fr|enfant|m}}
+{{rmv1}} {{t+|rm|uffant|m}}, {{t+|rm|affon|m}}, {{t+|rm|unfànt|m}}, {{t+|rm|unfant|m}}, {{t+|rm|iffaunt|m}}
+{{rov1}} {{t+|ro|copil|m}}, {{t+|ro|copilă|f}}
+{{ruv1}} {{t+|ru|ребёнок|m|tr=rebjónok}}, {{t+|ru|дитя|n|tr=ditjá}}
+{{sav1}} {{t+|sa|शिशु|tr=śíśu|xs=Sanskrit}}
+{{stqv1}} {{tø|stq|Bäiden}}
+{{angv1}} {{t+|ang|cild|alt=ċild|xs=Old English}}
+{{slv1}} {{t+|sl|otrok|m}}
+{{fiv1}} {{t+|fi|lapsi}}
+{{swv1}} {{t+|sw|mtoto|xs=Swahili}}
+{{scov1}} {{tø|sco|bairn|xs=Scots}}
+{{gdv1}} {{t+|gd|pàisde|m|xs=Scottish Gaelic}}, {{t+|gd|leanabh|m|xs=Scottish Gaelic}}
+{{svv1}} {{t+|sv|barn}}
+{{tlv1}} {{t+|tl|bata|xs=Tagalog}}
+{{trv1}} {{t+|tr|çocuk}}
+{{ukv1}} {{t+|uk|дитина|f|tr=dytyna|xs=Ukrainian}}, {{t+|uk|дитя|n|tr=dytja|xs=Ukrainian}}
+{{cyv1}} {{t+|cy|plentyn dan oed|xs=Welsh}}
+{{huv1}} {{t+|hu|gyerek}}, {{t+|hu|gyermek}}
+{{dev1}} {{t+|de|Kind|n}}
+{{bat-smgv1}} {{tø|sgs|vāks|m}}
+{{trans-bottom}}

@@ -1,0 +1,131 @@
+== {{ltv}} ==
+=== ''Būdvardis'' ===
+{{ltbdv|tipas=įvard-laips|forma=f-us|šakn=graž}}
+
+* [[teikiantis]] pasigėrėjimo, džiuginantis savo išvaizda ar skambėjimu, [[dailus]]
+* [[giedras]]. Pvz. ''Gražus dangus.''
+* [[riebus]], [[vešlus]], [[derlingas]] (apie gyvulius ar javus)
+* [[didelis]], [[gausus]], [[apstus]]. Pvz. ''Rungtynes stebėjo gražus sirgalių būrys.''
+* [[geras]], [[vertingas]]. Pvz. ''Gražus žemės gabalas.''
+* [[doras]], [[mandagus]]. Pvz. ''Graži kalba.''
+
+<br clear=all />
+==== Sinonimai ====
+
+{{sin-top|teikiantis pasigėrėjimo, džiuginantis savo išvaizda ar skambėjimu, dailus}}
+* [[dailus]]
+* [[dailingas]]
+* [[estetiškas]]
+* [[puikus]]
+* [[skaistus]]
+* [[puošnus]]
+* [[dabus]]
+* [[šaunus]]
+* [[prašmatnus]]
+{{sin-mid}}
+* [[išvaizdus]]
+* [[išvaizdingas]]
+* [[apveidus]]
+* [[patogus]]
+* [[parodingas]]
+* [[dangiškas]]
+* [[dieviškas]]
+* [[karališkas]]
+* [[margas]]
+{{sin-bottom}}
+
+==== Antonimai ====
+
+{{ant-top|Išvaizda}}
+*[[baisus]]
+*[[bjaurus]]
+{{ant-mid}}
+*[[negražus]]
+{{ant-bottom}}
+
+==== Vertimai ====
+{{trans-top|vardas=gražus|tipas=teikiantis pasigėrėjimo, džiuginantis savo išvaizda ar skambėjimu}}
+{{afv1}} {{t+|af|mooi}}
+{{gav1}} {{t+|ga|álainn|xs=Irish}}
+{{sqv1}} {{t+|sq|bukur|m}}
+{{amsv1}} {{t+|ams|キョラサリ|tr=kjorasari}}
+{{amv1}} {{tø|am|ቆንጆ|tr=qonjo|sc=Ethi}}
+{{env1}} {{t+|en|beautiful}}
+{{arv1}} {{t+|ar|جميل|tr=jamiil}}
+{{hyv1}} {{t+|hy|գեղեցիկ|tr=geġec'ik}}, {{t+|hy|սիրուն|tr=sirun}}
+{{azv1}}
+*:Kirilica: {{t+|az|гәшәнҝ|sc=Cyrl|xs=Azeri}}
+*:Lotyniškai: {{t+|az|qəşəng|xs=Azeri}}
+{{bev1}} {{t+|be|выдатны|tr=vydántny}}
+{{brv1}} {{t+|br|brav}}, {{t+|br|kaer}}
+{{bgv1}} {{t+|bg|красив|tr=krasív}}, {{t+|bg|прекрасен|tr=prekrásen}}
+{{cccv1}} {{tø|ccc|pya'c̈homa}}, {{tø|ccc|pewa puti'na}}
+{{csv1}} {{t+|cs|krásný}}
+{{dav1}} {{t+|da|smuk}}
+{{egyv1}} {{tø|egy|nfr|sc=Egyp}}
+*: <hiero>nfr-f:r-A40</hiero>
+{{eov1}} {{t+|eo|bela|xs=Esperanto}}
+{{etv1}} {{t+|et|kaunis}} {{t+|et|ilus}}
+{{fov1}} {{t+|fo|vakur|m}}
+{{fjv1}} {{t+|fj|totoka}}
+{{filv1}} {{t+|fil|maganda}}
+{{fyv1}} {{t+|fy|moai}}, {{t+|fy|kreas}}
+{{elv1}} {{t+|el|ωραίος|m}} (oraíos), {{t+|el|όμορφος|m}} (ómorfos)
+{{hev1}} {{t+|he|יפה|m|tr=yafe}}
+{{hiv1}} {{t+|hi|ख़ूबसूरत|tr=xūbsūrat}}, {{t+|hi|सुन्दर|tr=sundar}}
+{{iov1}} {{t+|io|bela}}
+{{idv1}} {{t+|id|indah}}, {{t+|id|cantik}}, {{t+|id|ayu}}, {{t+|id|molek}}, {{t+|id|cakep}}
+{{iav1}} {{t+|ia|belle}}
+{{isv1}} {{t+|is|fallegur}}, {{t+|is|fagur}}
+{{esv1}} {{t+|es|hermoso}}, {{t+|es|bello}}, {{t+|es|lindo}},  {{t+|es|guapo}},  {{t+|es|bonito}}
+{{itv1}} {{t+|it|bello}}
+{{jav1}} {{t+|ja|美しい|tr=うつくしい, utsukushii}},  {{t+|ja|綺麗}},  {{t+|ja|きれい|tr=kirei}},  {{t+|ja|素敵|tr=すてき, suteki}}
+{{cav1}} {{t+|ca|bell}}, {{t+|ca|formós}},  {{t+|ca|bonic|m}}
+{{kmv1}} {{t+|km|ស្អាត|tr=saāt|sc=Khmr}}, {{t+|km|ល្អ|tr=l'ɑɑ|sc=Khmr|xs=Khmer}}
+{{zhv1}}
+{{cmnv1}} {{t+|cmn|漂亮|tr=piàoliang|sc=Hani}},  {{t+|cmn|美|tr=měi|sc=Hani}},  {{t+|cmn|好看|tr=hǎokàn|sc=Hani}}
+{{xugv1}} {{t+|xug|ウヂラーセン|tr='uziraaseN}}, {{t+|xug|スーラーセン|tr=suuraaseN}}, {{t+|xug|スラーセン|tr=suraaseN}}, {{t+|xug|ソーラーセン|tr=sooraaseN}}
+{{kuv1}} {{t+|ku|جوان|sc=ku-Arab}}, {{t+|ku|ئێسک سووک|sc=ku-Arab}}
+{{trans-mid}}
+{{lvv1}} {{t+|lv|skaists|m}}, {{t+|lv|daiļš|m}}
+{{plv1}} {{t+|pl|piękny}}
+{{liv1}} {{t+|li|sjoen|xs=Limburgish}}
+{{jbov1}} {{t+|jbo|melbi|xs=Lojban}}
+{{lav1}} {{t+|la|pulcher}}, {{t+|la|formosus|m}}, {{t+|la|bellus|m}}
+{{livv1}} {{t+|liv|knaš}}
+{{mkv1}} {{t+|mk|убав|m|tr=úbav}}, {{t+|mk|прекрасен|m|tr=prékrasen}}
+{{miv1}} {{t+|mi|ātaahua}}, {{t+|mi|purotu}}, {{t+|mi|whakapaipai}}
+{{nvv1}} {{tø|nv|nizhóní}}
+{{novv1}} {{t+|nov|beli}}
+{{nlv1}} {{t+|nl|mooi}}
+{{ryuv1}} {{t+|ryu|うじらーさん|tr='uzirasjaN}}, {{t+|ryu|ちゅらさん|tr=churasaN}}
+{{pav1}} {{t+|pa|ਸੁਹਣਾ|m|tr=suhṇā}}
+{{fav1}} {{t+|fa|زیبا|tr=zibâ}}, {{t+|fa|قشنگ|tr=qašang}}
+{{ptv1}} {{t+|pt|belo|m}}, {{t+|pt|bonito|m}}
+{{frv1}} {{t+|fr|beau|m}}
+{{rov1}} {{t+|ro|frumos|m|n}}
+{{ruv1}} {{t+|ru|красивый|tr=krasívyj}}, {{t+|ru|прекрасный|tr=prikrásnyj}}
+{{angv1}} {{t+|ang|wlitig|xs=Old English}}
+{{cuv1}} {{tø|cu|красьнъ|tr=krasĭnŭ|sc=Cyrs}}
+{{nonv1}} {{t+|non|fagr}}
+{{skv1}} {{t+|sk|krásny}}
+{{slv1}} {{t+|sl|lep}}
+{{fiv1}} {{t+|fi|kaunis}}
+{{gdv1}} {{t+|gd|àlainn}}, {{t+|gd|bòidheach}}, {{t+|gd|brèagha}}, {{t+|gd|fèilleil}}, {{t+|gd|grinn}}, {{t+|gd|maiseach}}, {{t+|gd|rìomhach}}, {{t+|gd|sgèimheach}}
+{{svv1}} {{t+|sv|fin}}, {{t+|sv|vacker}}
+{{tgv1}} {{t+|tg|зебо|tr=zebo|sc=Cyrl|xs=Tajik}}
+{{thv1}} {{t+|th|สุนทร|tr=sŭnton}}, {{t+|th|สวย|tr=sŭay|sc=Thai}}, {{t+|th|งาม|tr=ngaam|sc=Thai}}
+{{tav1}} {{t+|ta|அழகிய|tr=azhagiya}}
+{{tev1}} {{t+|te|అందమైన}}
+{{bov1}} {{t+|bo|སྙིང་རྗེ་པོ།|tr=snying rje po|sc=Tibt}}, {{t+|bo|མཛེས་པོ།|tr=mdzes po|pst=apie žmogų|sc=Tibt}}
+{{tnv1}} {{t+|tn|-ntle|xs=Tswana}}
+{{trv1}} {{t+|tr|güzel}}
+{{ukv1}} {{t+|uk|вродливий|m|tr=vrodlývyj}},  {{t+|uk|красивий|m|tr=krasývyj}}
+{{urv1}} {{t+|ur|خوبصورت|tr=xūbsūrat|xs=Urdu}}, {{t+|ur|سندر|tr=sundar|xs=Urdu}}
+{{cyv1}} {{t+|cy|hardd|xs=Welsh}},  {{t+|cy|prydferth|xs=Welsh}}
+{{huv1}} {{t+|hu|szép}},  {{t+|hu|gyönyörű}}
+{{viv1}} {{t+|vi|đẹp đẽ}},  {{t+|vi|tốt}},  {{t+|vi|tốt đẹp}}
+{{dev1}} {{t+|de|schön}}
+{{vov1}} {{t+|vo|jönik}}
+{{rupv1}} {{t+|rup|mushat}}
+{{trans-bottom}}

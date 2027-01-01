@@ -1,0 +1,245 @@
+{{vikipedija|Metai}}
+{{vikicitatos|Metai}}
+== {{ltv}} ==
+=== ''Daiktavardis'' ===
+{{ltdkt|forma=f-vyr-1l-as|šakn=met|šakn2=met}}
+
+'''metai''' {{dgs}}
+
+# {{Kategorija|Laiko vienetai}} - [[laikas|laiko]] [[tarpas|tarpas]], per kurį [[Žemė]] [[vienas|vieną]] [[kartas|kartą]] [[apsisukti|apsisuka]] aplink [[saulė|Saulę]] ir kurį sudaro dvylika [[kalendorinis|kalendorinių]] [[mėnesis|mėnesių]], [[skaičiuoti|skaičiuojant]] nuo [[sausis|sausio]] pirmosios. Pvz., ''Praeitais (praėjusiais) ~ais buvo graži [[vasara|vasara]]. Kiti metai, kiti [[lapas|lapai]] (flk.).''
+# tokio [[ilgis|ilgio]] [[laikas|laiko]] [[tarpas|tarpas]], [[skaičiuoti|skaičiuojant]] nuo bet kurios [[diena|dienos]]''. Pvz., [[jis|Jis]] dešimtus metus eina. [[ji|Ji]] beveik metus išsirgo. Ilgus metus (daug metų) išgyvenau svetur. Metams praslinkus, grįžo. Jis metais vyresnis. Ištisus metus laukiau. Negirk [[marčia|marčios]] be metų (flk.).''
+# [[laikotarpis]], su kuriuo [[sietis|siejasi]] tam tikras [[reiškinys]]. Pvz., ''[[karas|Karo]], [[pokaris|pokario]] metai. [[jaunystė|Jaunystės]] metai.''
+# kam nors [[tinkamas]] [[laikas|laikas]]. Pvz., ''Šiemet [[obuolys|obuolių]] metai.''
+# [[žmogus|žmogaus]] [[gyvenimas|gyvenimo]] [[amžius|amžius]]. Pvz., ''Mano metų nedaug liko [[žmogus|žmonių]]. Ilgiausių metų linkime! Keliamieji metai. (turintys 366 [[diena|dienas]]). [[mokslas|Mokslo]] metai (maždaug 10 [[mėnesis|mėnesių]] laikas, per kurį [[mokykla|mokyklose]] mokoma). Naujieji metai (pirmõsios metų [[diena|dienos]] [[šventė|šventė]]).''
+
+''Į metus ateiti, įeiti ([[suaugti]]). Iš metų išeiti ([[pasenti]]). Metai iš metų ([[nuolat]], visą [[laikas|laiką]]). Metai po metų ([[ilgainiui]]).''
+
+<br clear=all />
+==== Sinonimai ====
+
+{{sin-top|kalba=lt|vardas=metai|kt=Laiko vienetai}}
+* {{t+|lt|m.|sant.}}
+{{sin-mid}}
+* {{t+|lt|metai|m|d}}
+{{sin-bottom}}
+
+{{sin-top|kalba=lt|vardas=gyvenimas|tipas=žmogaus gyvenimo amžius}}
+* {{t+|lt|amžius|m}}
+* {{t+|lt|gyvenimas|m}}
+{{sin-mid}}
+* {{t+|lt|metai|m|d}}
+{{sin-bottom}}
+
+==== Vertimai ====
+{{trans-top|kalba=lt|vardas=metai|kt=Laiko vienetai}}
+{{abkv1}} {{t+|abk|ашқәс}}
+{{nahv1}} {{t+|nah|xihuitl}}
+{{afv1}} {{t+|af|jaar}}
+{{ayv1}} {{t+|ay|mara}}
+{{versk|ain|metai}}
+{{gav1}} {{t+|ga|bliain|f}}
+{{akkv1}} {{t+|akk|𒈬|f|tr=šattu|sc=Xsux}}
+{{sqv1}} {{t+|sq|vit|m}}
+* Alemannic German: {{t+|gsw|Jahr|n}}
+{{versk|ams|metai}}
+{{amv1}} {{t+|am|አመት|f|sc=Ethi}}
+{{amuv1}} {{t+|amu|chu}}
+{{env1}} {{t+|en|year}}
+{{gcfv1}} {{t+|gcf|lanné}}
+{{arv1}} {{t+|ar|عام|tr=ʿām}}, {{t+|ar|سَنة|f|tr=sána|sc=Arab}}
+*: Egyptian Arabic: {{t+|arz|سنة|f|tr=sana|sc=Arab}}
+{{anv1}} {{t+|an|año}}
+{{arcv1}}
+*:Hebrajų: {{t+|arc|שנתא|f|tr=šantā’|sc=Hebr}}
+*:Sirų: {{t+|arc|ܫܢܬܐ|f|tr=šantā’|sc=Syrc}}
+{{hyv1}} {{t+|hy|տարի}}
+{{rupv1}} {{t+|rup|an}}
+{{astv1}} {{t+|ast|añu}}
+{{hsbv1}} {{t+|hsb|lěto|n}}
+{{avv1}} {{t+|av|сон}}, {{t+|av|лъагӏел}}
+{{azv1}} {{t+|az|il}}
+{{bev1}} {{t+|be|год|m|tr=hod}}, {{t+|be|лета|f|tr=leta}}
+{{balv1}} {{t+|bal|سال|tr=sál}}
+{{euv1}} {{t+|eu|urte}}
+{{bav1}} {{t+|ba|йыл}}
+{{versk|dz|metai}}
+{{brv1}} {{t+|br|bloaz|m}}, {{t+|br|bloavezh|m}}
+{{bgv1}} {{t+|bg|година|f}}
+{{versk|kca|metai}}
+{{versk|cia|metai}}
+{{cccv1}} {{t+|ccc|wata}}
+{{csv1}} {{t+|cs|rok|m}}
+* Dalmatian: {{t+|dlm|jan|m}}
+{{chrv1}} {{t+|chr|ᏑᏕᏘᏴᏓ|tr=sudetiyvda|sc=Cher}}
+{{romv1}} {{t+|rom|bersh}}
+{{versk|ckt|metai}}
+{{cvv1}} {{t+|cv|ҫул}}
+{{nyv1}} {{t+|ny|chaka}}
+{{cev1}} {{t+|ce|шо}}
+{{dav1}} {{t+|da|år}}
+{{dsbv1}} {{t+|dsb|lěto|n}}
+{{versk|za|metai}}
+{{extv1}} {{t+|ext|añu}}
+{{myvv1}} {{t+|myv|ие}}
+{{eov1}} {{t+|eo|jaro}}
+{{etv1}} {{t+|et|aasta}}
+{{ettv1}} {{t+|ett|𐌀𐌅𐌉𐌋|tr=avil|sc=Ital}}
+{{eev1}} {{t+|ee|eƒe}}
+{{fov1}} {{t+|fo|ár|n}}
+{{fyv1}} {{t+|fy|jier|n}}
+{{furv1}} {{t+|fur|an|m}}
+{{glv1}} {{t+|gl|ano}}
+* Gallo: {{t+|roa-gal|anné}}
+{{versk|got|metai}}
+{{elv1}} {{t+|el|χρόνος|m}}
+{{versk|kl|metai}}
+{{kav1}} {{t+|ka|წელი}}
+{{htv1}} {{t+|ht|lane}}
+* Harsusi: {{t+|hss|senet}}
+{{hawv1}} {{t+|haw|makahiki}}
+{{versk|haw|metai}}
+{{hev1}} {{t+|he|שנה|f|tr=shana}}
+{{hiv1}} {{t+|hi|साल|m|tr=sāl}}, {{t+|hi|वर्ष|m|tr=varṣ}}, {{t+|hi|सन|m|tr=san}} {{qualifier|in dates}}
+{{iov1}} {{t+|io|yaro}}
+{{idv1}} {{t+|id|tahun}}
+{{inhv1}} {{t+|inh|шу}}
+{{iav1}} {{t+|ia|anno}}
+{{iuv1}} {{t+|iu|ᐅᑭᐅᖅ|sc=Cans}}
+{{isv1}} {{t+|is|ár}}
+{{esv1}} {{t+|es|año|m}}
+{{ruov1}} {{t+|ruo|ån}}
+{{itv1}} {{t+|it|anno|m}}
+{{versk|izh|metai}}
+{{versk|rys|metai}}
+{{sahv1}} {{t+|sah|сыл}}
+{{jav1}} {{t+|ja|年|tr={{t+|ja|ねん}}, nen; {{t+|ja|とし}}, toshí}}
+{{jvv1}} {{t+|jv|taun}}
+{{yiv1}} {{t+|yi|יאָר|n|tr=yor}}
+{{versk|yoi|metai}}
+{{yov1}} {{t+|yo|ọdún}}
+{{cav1}} {{t+|ca|any|m}}
+{{kkv1}} {{t+|kk|жыл}}
+{{nmnv1}} {{t+|nmn|kúli}}
+{{ketv1}} {{t+|ket|сыы}}
+{{kmv1}} {{t+|km|ឆ្នាំ|tr=chnŭm|sc=Khmr}}
+{{zhv1}}
+{{cmnv1}} {{t+|cmn|年|tr=nián|sc=Hani}}, {{t+|cmn|年頭|sc=Hani}}, {{t+|cmn|年头|tr=niántóu|sc=Hani}}
+{{kyv1}} {{t+|ky|жыл|sc=Cyrl}}
+{{versk|kpy|metai}}
+{{kov1}} {{t+|ko|년|tr={{t+|ko|年}}, nyeon|sc=Hang}}, {{t+|ko|해|sc=Hang}}, {{t+|ko|연|tr={{t+|ko|年}}, yeon|sc=Hang}}
+{{versk|xug|metai}}
+{{cukv1}} {{t+|cuk|birga}}
+{{kuv1}}
+*: Kurmanji: {{t+|ku|sal|f}}
+*: Sorani: {{t+|ckb|ساڵ|tr=sał}}
+{{lov1}} {{t+|lo|ປີ|sc=Laoo}}
+{{ltgv1}} {{t+|ltg|gods|m}}
+{{lvv1}} {{t+|lv|gads|m}}
+{{trans-mid}}
+{{plv1}} {{t+|pl|rok|m}}
+{{liv1}} {{t+|li|jaor}}
+{{lbv1}} {{t+|lb|Joer|n}}
+{{jbov1}} {{t+|jbo|nanca}}
+* Low German: {{t+|nds|Johr}}
+{{lav1}} {{t+|la|annus|m}}
+{{livv1}} {{t+|liv|āigast}}
+{{mkv1}} {{t+|mk|година|f}}
+{{mlv1}} {{t+|ml|കൊല്ലം|sc=Mlym}}, {{t+|ml|വര്‍ഷം|sc=Mlym}}
+{{msv1}} {{t+|ms|tahun}}, {{t+|ms|sanah}}, {{t+|ms|warsa}}
+{{mtv1}} {{t+|mt|sena|f}}
+{{mncv1}} {{t+|mnc|ᠠᠨᡳᠶᠠ|tr=aniya}}
+{{versk|mns|metai}}
+{{miv1}} {{t+|mi|tau}}
+{{versk|mi|metai}}
+{{mrv1}} {{t+|mr|वर्ष|tr=varṣa|sc=Deva}}
+{{versk|mvi|metai}}
+{{cdov1}} {{t+|cdo|年|tr=nian|sc=Hani}}
+{{myv1}} {{t+|my|နှစ်|sc=Mymr}}
+* Campidanese Sardinian: {{t+|sro|annu}}
+{{ruqv1}} {{t+|ruq|an}}
+{{mnv1}} {{t+|mn|жил}}
+{{mhnv1}} {{t+|mhn|jor}}
+{{nvv1}} {{t+|nv|nááhai}}, {{t+|nv|yihah}}
+{{yrkv1}} {{t+|yrk|по}}
+{{niov1}} {{t+|nio|хӱо}}
+{{nov1}}
+*: Bokmål: {{t+|no|år|n}}
+*: Nynorsk: {{t+|nn|år|n}}
+{{versk|ryu|metai}}
+{{ocv1}} {{t+|oc|annada}}
+{{nlv1}} {{t+|nl|jaar|n}}
+{{osv1}} {{t+|os|аз}}
+{{otav1}} {{t+|ota|ییل|tr=yıl|sc=ota-Arab}}
+{{papv1}} {{t+|pap|aña}}
+{{tpiv1}} {{t+|tpi|yia}}
+{{fav1}} {{t+|fa|سال|tr=sâl}}
+{{nanv1}} {{t+|nan|年|tr=nî|sc=Hans}}
+{{stv1}} {{t+|st|selemo}}
+{{ptv1}} {{t+|pt|ano|m}}
+{{frv1}} {{t+|fr|année|f}}, {{t+|fr|an|m}}
+{{xpmv1}} {{t+|xpm|c'iku}}
+{{psv1}} {{t+|ps|کال|m|tr=kāl|sc=ps-Arab}}
+{{versk|rap|metai}}
+{{rmv1}} {{t+|rm|onn}}
+{{versk|rgn|metai}}
+{{rov1}} {{t+|ro|an|m}}
+{{ruv1}} {{t+|ru|год|m}}, {{t+|ru|лет}}
+{{rutv1}} {{t+|rut|сен}}
+{{sav1}} {{t+|sa|वर्ष|sc=Deva}}
+{{versk|sa|metai}}
+{{scv1}} {{t+|sc|annu}}
+{{cebv1}} {{t+|ceb|tuig}}
+{{ladv1}} {{t+|lad|anyada|f|sc=Latn}}
+{{angv1}} {{t+|ang|ġēar}}
+{{cuv1}} {{t+|cu|лѣто|n}}
+{{osxv1}} {{t+|osx|gēr}}, {{t+|osx|jār}}
+{{grcv1}} {{t+|grc|ἔτος|tr=etos}}
+{{versk|non|metai}}
+{{shv1}} {{t|sh|година|f|tr={{t+|sh|godina}}|sc=Cyrl}}, {{t|sh|лето|n|tr={{t+|sh|leto}}|sc=Cyrl}}
+{{scnv1}} {{t+|scn|annu|m}}
+{{siv1}} {{t+|si|අවුරුද්‍ද|sc=Sinh}}
+{{smsv1}} {{t+|sms|eeˊǩǩ}}
+{{skv1}} {{t+|sk|rok|m}}
+{{slv1}} {{t+|sl|leto|n}}
+{{sov1}} {{t+|so|sanad}}
+{{suv1}} {{t+|su|taun}}, {{t+|su|warsih}}
+{{fiv1}} {{t+|fi|vuosi}}
+{{swv1}} {{t+|sw|mwaka}}
+{{shnv1}} {{t+|shn|ပီ|tr=pi1}}
+{{frrv1}} {{qualifier|Mooring}} {{t+|frr|iir|n}}; {{qualifier|Föhr-Amrum}} {{t+|frr|juar|n}}
+{{sev1}} {{t+|se|jahki}}
+{{gdv1}} {{t+|gd|bliadhna}}
+{{svv1}} {{t+|sv|år}}
+{{zaiv1}} {{t+|zai|iza}}
+{{tgv1}} {{t+|tg|сол}}
+* Talysh:
+*: Asalemi: {{t+|tly|سال|tr=sâl|sc=fa-Arab}}
+{{tlv1}} {{t+|tl|taon}}
+{{thv1}} {{t+|th|ปี|tr=bpee}}
+{{tav1}} {{t+|ta|வருடம்}}, {{t+|ta|வஷம்}}, {{t+|ta|ஆண்டு}}
+{{tttv1}} {{t+|ttt|сал}}
+{{tev1}} {{t+|te|సంవత్సరము}}
+{{bov1}} {{t+|bo|ལོ།}}
+{{tiv1}} {{t+|ti|ዓመት|sc=Ethi}}
+{{ttv1}} {{t+|tt|ел}}
+{{tkv1}} {{t+|tk|ýyl}}
+{{trv1}} {{t+|tr|yıl}}, {{t+|tr|sene}}
+{{tyvv1}} {{t+|tyv|чыл}}, {{t+|tyv|хар}}
+{{versk|udm|metai}}
+{{ugav1}} {{t+|uga|𐎌𐎐𐎚|tr=šnt|sc=Ugar}}
+{{ukv1}} {{t+|uk|рік|m|tr=rik}}
+{{urv1}} {{t+|ur|سال|m|tr=sāl}}, {{t+|ur|ورش|tr=varṣ}}
+{{uzv1}} {{t+|uz|yil}}
+{{wbpv1}} {{t+|wbp|wanta}}
+{{cyv1}} {{t+|cy|blwyddyn}}
+{{vecv1}} {{t+|vec|an}}
+{{huv1}} {{t+|hu|év}}
+{{vepv1}} {{t+|vep|voz'}}
+{{vrov1}} {{t+|vro|aastak}}
+{{viv1}} {{t+|vi|năm}}
+{{votv1}} {{t+|vot|voosi}}
+{{dev1}} {{t+|de|Jahr|n}}
+{{vov1}} {{t+|vo|yel}}
+{{zuv1}} {{t+|zu|unyaka|c3|c4}}
+{{sgsv1}} {{t+|sgs|metā}}
+{{trans-bottom}}

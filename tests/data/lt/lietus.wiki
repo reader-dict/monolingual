@@ -1,0 +1,191 @@
+[[Image:22 Regen ubt.jpeg|thumb|200px|Lietus]]
+{{vikipedija|Lietus}}
+== {{ltv}} ==
+=== ''Daiktavardis'' ===
+{{ltdkt|forma=f-vyr-4l-3k-us|šakn=liet|šakn2=liet|šakn3=liet|šakn4=liet|žodis=|skiem=lie-tus}}
+
+'''lietus'''
+
+* {{Kategorija|Meteorologija}} - [[vanduo|vandens]] [[lašelis|lašeliai]], krentantis į žemę iš [[debesis|debesies]]
+** Pvz. ''Smarkus, staigus, trumpas, šiltas, sodrus, gausus, smulkus '''lietus'''.''
+* {{p}} - [[didelė]] [[daugybė]] ko, gausiai krintančio
+** Pvz. ''Ašarų, kibirkščių, pelenų '''lietus'''. Kulkų '''lietus'''.''
+
+<br clear=all />
+==== Vertimai ====
+{{trans-top|vardas=lietus|kt=Meteorologija}}
+{{afv1}} {{t+|af|reën|xs=Afrikaans}}
+{{ainv1}} {{tø|ain|アㇱ|tr=as}}, {{tø|ain|アㇷ゚ト|tr=apto}}, {{tø|ain|ルヤンペ|tr=ruyanpe}}
+{{gav1}} {{t+|ga|báisteach|f|xs=Irish}}, {{t+|ga|fearthainn|f|xs=Irish}}
+{{sqv1}} {{t+|sq|shi}}
+{{alrv1}} {{tø|alr|арн'ин|tr=ar'nin}}
+{{amv1}} {{tø|am|ዝናብ|tr=zənab|sc=Ethi}}
+{{env1}} {{t+|en|rain}}
+{{arv1}} {{t+|ar|مطر|m|tr=máTar|sc=Arab}}
+{{arcv1}}
+*:Hebrajų: [[מטרא]] (miṬrā’) {{m}}
+*:Sirų: [[ܡܛܪܐ]] (miṬrā’) {{m}}
+{{hyv1}} {{t+|hy|անձրև|tr=anjrev}}
+{{azv1}} {{t+|az|yağış|xs=Azeri}}
+{{bev1}} {{t+|be|дождж|m|tr=doždž|xs=Belarusian}}
+{{bav1}} {{tø|ba|ямғыр|tr=yamğır|sc=Cyrl|xs=Bashkir}}
+{{bnv1}} {{t+|bn|বৃষ্টি|sc=Beng|xs=Bengali}}
+{{bsv1}} {{t+|bs|kiša|f}}
+{{dzv1}} {{t+|dz|ཆརཔ།|tr=charpa|sc=Tibt}}
+{{brv1}} {{t+|br|glav|m}}
+{{bgv1}} {{t+|bg|дъжд|m|tr=dǎžd}}
+{{versk|cia|lietus}}
+{{cccv1}} {{tø|ccc|keeni}}
+{{csv1}} {{t+|cs|déšť|m}}
+{{romv1}} {{tø|rom|brishind|m}}
+{{cktv1}} {{tø|ckt|илиил|tr=iliil}}
+{{cvv1}} {{tø|cv|ҫумӑр|tr=śumăr|sc=Cyrl}}
+{{cev1}} {{tø|ce|догӀа|tr=doġa|sc=Cyrl}}
+{{dav1}} {{t+|da|regn}}
+* [[Darkinjung]]: {{tø|aus-dar|murku}}
+* [[Dogrib]]: {{tø|dgr|chǫ}}
+{{dlgv1}} {{tø|dlg|һамыыр|tr=hamıır|sc=Cyrl}}
+{{eov1}} {{t+|eo|pluvo|xs=Esperanto}}
+{{etv1}} {{t+|et|vihm}}
+{{eev1}} {{t+|ee|tsidzadza}}
+{{fyv1}} {{t+|fy|rein}}
+{{gagv1}} {{tø|gag|yaamur}}
+{{glv1}} {{t+|gl|chuvia|f}}, {{t+|gl|choiva|f}}
+{{elv1}} {{t+|el|βροχή|f|tr=vrochí}}
+{{kav1}} {{t+|ka|წვიმა|tr=cvima|sc=Geor|xs=Georgian}}
+{{htv1}} {{tø|ht|lapli}}
+{{kjhv1}} {{tø|kjh|наңмыр|tr=nañmır|sc=Cyrl}}
+{{hev1}} {{t+|he|גשם|m|tr=gešem}}
+{{hiv1}} {{t+|hi|बारिश|f|tr=bāriś|sc=Deva}}, {{t+|hi|मेंह|f|tr=meṅh|sc=Deva}}, {{t+|hi|वर्षा|f|tr=varṣā|sc=Deva}}
+{{iov1}} {{t+|io|pluvo}}
+{{idv1}} {{t+|id|hujan|xs=Indonesian}}
+{{isv1}} {{t+|is|rigning}}, {{t+|is|regn|n}}
+{{esv1}} {{t+|es|lluvia|f}}
+{{itv1}} {{t+|it|pioggia|f}}
+{{sahv1}} {{tø|sah|самыыр|tr=samıır|sc=Cyrl}}, {{tø|sah|ардах|tr=ardax|sc=Cyrl}}
+{{jav1}} {{t|ja|雨|tr={{t+|ja|あめ}}, ame|sc=Jpan}}
+{{yiv1}} {{t+|yi|רעגן|m|tr=regn|xs=Yiddish}}
+{{xalv1}} {{tø|xal|хур|tr=hur|sc=Cyrl}}
+{{kamv1}} {{tø|kam|mbua}}
+{{kaav1}} {{tø|kaa|jamg'ır}}, {{tø|kaa|jawın}}
+{{krcv1}} {{tø|krc|жауун|tr=cawun|sc=Cyrl}} ''(balkar)'', {{tø|krc|джауум|tr=cawum|sc=Cyrl}} ''(karachay)'', {{tø|krc|джанъур|tr=cañur|sc=Cyrl}} ''(karachay)''
+{{cav1}} {{t+|ca|pluja|f}}
+{{kkv1}} {{t+|kk|жаңбыр|tr=jañbır|sc=Cyrl}}, {{t+|kk|жауын|tr=jawın|sc=Cyrl}}
+{{nmnv1}} {{t+|nmn|!qhàa}}
+{{kiv1}} {{tø|ki|mbura}}
+{{zhv1}}
+{{cmnv1}} {{t+|zh|雨|tr=yǔ|sc=Hani}}
+{{kyv1}} {{t+|ky|жамгыр|tr=camğır|sc=Cyrl}}, {{t+|ky|жаан|tr=caan|sc=Cyrl}}
+{{kwv1}} {{t+|kw|glaw|m}}
+{{kov1}} {{t+|ko|비|tr=bi|sc=Kore}}
+{{hrv1}} {{t+|hr|kiša|f|alt=kȉša}}, {{t+|hr|dažd|m|alt=dȁžd}}
+{{crhv1}} {{tø|crh|yağmur}}
+{{kumv1}} {{tø|kum|янгур|tr=yañur|sc=Cyrl}}, {{tø|kum|явун|tr=yawun|sc=Cyrl}}
+{{xugv1}} {{tø|xug|あミー |tr=ʔamii}}
+{{kuv1}} {{t+|ku|baran}}, {{t+|ku|باران|sc=ku-Arab}}
+{{trans-mid}}
+{{ltgv1}} {{tø|ltg|leits|m}}
+{{lvv1}} {{t+|lv|lietus|m}}
+{{plv1}} {{t+|pl|deszcz|m}}
+{{jbov1}} {{t+|jbo|carvi}}
+{{lav1}} {{t+|la|pluvia|f}}, {{t+|la|imber}}
+{{luyv1}} {{tø|luy|efula}}
+{{livv1}} {{tø|liv|vīm}}
+{{mkv1}} {{t+|mk|дожд|m|tr=dožd}}
+{{mlv1}} {{t+|ml|മഴ|tr=mazha}}
+{{msv1}} {{t+|ms|hujan|xs=Malay}}
+{{versk|mt|lietus}}
+{{mncv1}} {{tø|mnc|ᠠᡤᠠ|tr=aga}}
+{{miv1}} {{t+|mi|ua}}
+{{versk|mr|lietus}}
+{{mviv1}} {{tø|mvi|アミ|tr=ami}}
+{{mnv1}} {{t+|mn|бороо|tr=boroo|sc=Cyrl}}
+{{nayv1}} {{tø|nay|parni}}
+{{nogv1}} {{tø|nog|ямгыр|tr=yamğır|sc=Cyrl}}
+{{nov1}} {{t+|no|regn|n}}, {{t+|no|regnvær|n}}
+{{ryuv1}} {{tø|ryu|ちゅあみ|tr=cuʔami}}
+{{ocv1}} {{t+|oc|pluèja|f}}
+{{nlv1}} {{t+|nl|regen|m}}
+{{osv1}} {{tø|os|уарын|sc=Cyrl}}
+{{fav1}} {{t+|fa|باران|tr=bârân}}
+{{altv1}} {{tø|alt|јаҥмыр|tr=cañmır|sc=Cyrl}}, {{tø|alt|јааш|tr=caaş|sc=Cyrl}}
+{{amsv1}} {{tø|ams|アムぃ|tr=ʔamï}}
+{{stv1}} {{t+|st|pula}}
+{{ptv1}} {{t+|pt|chuva|f}}
+{{frv1}} {{t+|fr|pluie|f}}
+{{prgv1}} {{t+|prg|sūji}}
+{{rov1}} {{t+|ro|ploaie|f}}
+{{buav1}} {{tø|bua|бороо|tr=boroo|sc=Cyrl}}
+{{ruv1}} {{t+|ru|дождь|m|tr=dožd’}}
+{{sav1}} {{t+|sa|वृष्टि|f|tr=vṛṣṭí}}, {{t+|sa|वर्षा|f|tr=varṣā́}}, {{t+|sa|पर्जन्य|m|tr=parjánya}}
+{{satv1}} {{tø|sat|ᱫᱟᱜ|tr=daak'|sc=Olck}}
+{{cuv1}} {{tø|cu|дъждь|m|tr=dŭždĭ|sc=Cyrs}}
+{{frov1}} {{tø|fro|pluie|f}}
+{{tpwv1}} {{tø|tpw|amana}}
+{{nonv1}} {{tø|non|regn|n}}
+{{zlw-oplv1}} {{tø|zlw-opl|deżdż|m}}
+{{srv1}} {{t+|sr|kiša|f}}, {{t+|sr|dažd|m}}
+{{scnv1}} {{t+|scn|acqua|f}}
+{{siv1}} {{t+|si|වැස්ස|tr=vaessa}}
+{{skv1}} {{t+|sk|dážď|m}}
+{{slv1}} {{t+|sl|dež|m}}
+{{fiv1}} {{t+|fi|sade}}
+{{swv1}} {{t+|sw|mvua|xs=Swahili}}, {{t+|sw|manyunyu|xs=Swahili}}
+{{gdv1}} {{t+|gd|uisge|m|xs=Scottish Gaelic}}
+{{cjsv1}} {{tø|cjs|нағбыр|tr=nağbır|sc=Cyrl}}, {{tø|cjs|нағбур|tr=nağbur|sc=Cyrl}}
+{{svv1}} {{t+|sv|regn|n}}
+{{mznv1}} {{tø|mzn|وارش}}
+{{tgv1}} {{t+|tg|борон|tr=boron|sc=Cyrl|xs=Tajik}}
+{{thv1}} {{t+|th|ฝน|tr=fŏn|sc=Thai}}
+{{twfv1}} {{t+|twf|łùléne}}
+{{tev1}} {{t+|te|వాన}} (vaana) {{t+|te|వర్షం}} (varsham)
+{{bov1}} {{t+|bo|ཆར་པ།|tr=char pa|sc=Tibt}}
+{{ttv1}} {{t+|tt|yañğır|xs=Tatar}}, {{t+|tt|яңгыр|sc=Cyrl|xs=Tatar}}
+{{tnv1}} {{t+|tn|pula|xs=Tswana}}
+{{tkv1}} {{t+|tk|ýagyş|xs=Turkmen}}
+{{trv1}} {{t+|tr|yağmur}}, {{t+|tr|baran}}
+{{tyvv1}} {{tø|tyv|чаъс|tr=çàs|sc=Cyrl}}
+{{ugv1}} {{t+|ug|يامغۇر|tr=yamƣur|sc=ug-Arab|xs=Uyghur}}
+{{ukv1}} {{t+|uk|дощ|m|tr=došč}}
+{{urv1}} {{t+|ur|بارش|f|tr=bāriś|sc=ur-Arab}}, {{t+|ur|مینہ|f|tr=meṅh|sc=ur-Arab}}
+{{uzv1}} {{t+|uz|yomgʻir|xs=Uzbek}}
+{{huv1}} {{t+|hu|eső}}
+{{viv1}} {{t+|vi|mưa}}
+{{dev1}} {{t+|de|Regen|m}}
+{{zuv1}} {{t+|zu|imvula|xs=Zulu}}
+{{bat-smgv1}} {{tø|sgs|lītos|m}}
+{{trans-bottom}}
+
+=== ''Dalyvis'' ===
+{{ltdlv|tipas=įvard|forma=f-as|šakn=liet}}
+
+* pagamintas liejimo būdu.
+* žr. [[lietas]]
+
+==== Etimologija ====
+
+Padarytas iš veiksmažodžio ''[[lieti]], [[lieja]], [[liejo]]'' bendraties kamieno.
+
+<br clear=all />
+=== ''Dalyvis'' ===
+{{ltdlv|tipas=įvard|forma=f-ęs|šakn=liet}}
+
+* tas kuris [[lietė]]
+* žr. [[liesti]]
+
+==== Etimologija ====
+
+Padarytas iš veiksmažodžio ''[[liesti]], [[liečia]], [[lietė]]'' būtojo kartinio laiko kamieno.
+
+<br clear=all />
+----
+
+== {{lvv}} ==
+[[Image:22 Regen ubt.jpeg|thumb|200px|Lietus]]
+=== ''Daiktavardis'' ===
+{{lvdkt}}
+
+# {{t+|lt|lietus|m|kt=Meteorologija|from=lv}}
+
+<br clear=all />
+----
