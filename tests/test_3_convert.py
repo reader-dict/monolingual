@@ -148,7 +148,7 @@ def check_dicthtml(file: Path) -> None:
     ]
 
     with ZipFile(file) as fh:
-        assert fh.comment.decode(encoding="utf-8") == "© reader.dict 2020–2026"
+        assert fh.comment.decode(encoding="utf-8") == "© reader.dict 2020–2027"
 
         assert sorted(fh.namelist()) == expected_files
 
