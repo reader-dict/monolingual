@@ -695,6 +695,9 @@ def all_namespaces(locale: str) -> str:
 
 @lru_cache(maxsize=256)
 def _get_file_namespace_re(locale: str) -> re.Pattern[str]:
+    # Text between simple brackets: [1], [1-3], [sic]. When exactly two ] follow the text, they close the file instead.
+    brackets = r"\[[^][]*+\](?!\](?!\]))"
+
     return re.compile(
         # Courtesy of Casimir et Hippolyte & Wiktor Stribiżew from https://stackoverflow.com/q/79006887/1117028
         rf"""(?x)
@@ -705,13 +708,13 @@ def _get_file_namespace_re(locale: str) -> re.Pattern[str]:
         (?:{all_namespaces(locale)}):
 
         # Match any chars other than [ and ], or any ] that is not immediately followed with another ], or a [
-        # that is not immediately followed with [ or one or more digits + ]
-        [^][]*(?:](?!])[^][]*|\[(?!\[|\d+\])[^][]*)*
+        # that is not immediately followed with [ or a text + ]
+        [^][]*(?:](?!])[^][]*|\[(?!\[|{brackets[2:]})[^][]*)*
 
-        # Match zero or more occurrences of either [+digit(s)+], or strings between [[ and ]] and then any chars
+        # Match zero or more occurrences of either [+text+], or strings between [[ and ]] and then any chars
         # other than [ and ], or any ] that is not immediately followed with another ], or a [ that is not immediately
-        # followed with [ or one or more digits + ]
-        (?:(?:\[\d+\]|\[\[[^][]*(?:](?!])[^][]*|\[(?!\[)[^][]*)*\]\])[^][]*(?:](?!])[^][]*|\[(?!\[|\d+\])[^][]*)*)*
+        # followed with [ or a text + ]
+        (?:(?:{brackets}|\[\[[^][]*(?:](?!])[^][]*|\[(?!\[)[^][]*)*\]\])[^][]*(?:](?!])[^][]*|\[(?!\[|{brackets[2:]})[^][]*)*)*
 
         # Match ]]
         ]]
@@ -742,6 +745,12 @@ def clean_html_input(code: str, locale: str) -> str:
     >>> clean_html_input("[[Archivo:Striped_Woodpecker.jpg|thumb|[1] macho.]][[something|else]]", "es")
     '[[something|else]]'
     >>> clean_html_input("[[Archivo:Mezquita de Córdoba - Celosía 006.JPG|thumb|[1]]][[something|else]]", "es")
+    '[[something|else]]'
+    >>> clean_html_input("[[Archivo:Casa Colonial en Bahareque, Manzana 074, El Cerrito, Valle, Colombia 04.jpg|thumb|[1-3]]][[something|else]]", "es")
+    '[[something|else]]'
+    >>> clean_html_input("[[Archivo:a.jpg|thumb|[1, 2] b [sic] [[c]] [3a]]][[something|else]]", "es")
+    '[[something|else]]'
+    >>> clean_html_input("[[Archivo:a.jpg|thumb|b [1-3]][[something|else]]", "es")
     '[[something|else]]'
     >>> clean_html_input("[[Archivo:Diagrama bicicleta.svg|400px|miniaturadeimagen|'''Partes de una bicicleta:'''<br>\n[[asiento]] o [[sillín]], [[cuadro]]{{-sub|8}}, [[potencia]], [[puño]]{{-sub|4}}, [[cuerno]], [[manubrio]], [[telescopio]], [[horquilla]], [[amortiguador]], [[frenos]], [[tijera]], [[rueda]], [[rayos]], [[buje]], [[llanta]], [[cubierta]], [[válvula]], [[pedal]], [[viela]], [[cambio]], [[plato]]{{-sub|5}} o [[estrella]], [[piñón]], [[cadena]], [[tija]], [[tubo de asiento]], [[vaina]].]]\n\n[[something|else]]", "es")
     '\n\n[[something|else]]'
