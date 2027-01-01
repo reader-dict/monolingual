@@ -140,7 +140,7 @@ def renders_other_form_line(prefix: str, tipas: str, forma: str) -> bool:
 
 def is_other_form_table(tpl_code: str, word: str) -> bool:
     """Return True when the forms table `tpl_code` is known to give "SKIP WORD" for `word`, without expanding it:
-    its base form (`pform`) is another page. Anything unusual returns False, and the table is expanded as usual.
+    its base form (`pform`) is another existing page. Anything unusual returns False, and the table is expanded as usual.
 
     >>> tpl = "{{ltdlv|tipas=įvard|forma=f-as|šakn=abejotin|pform=[[abejotinas]]|pformm=[[abejotina]]}}"
 
@@ -176,7 +176,8 @@ def is_other_form_table(tpl_code: str, word: str) -> bool:
         args[key] = value.strip()
     if not (forma := args.get("forma")) or not (pform := RE_OTHER_FORM_PFORM.fullmatch(args.get("pform", ""))):
         return False
-    if pform[1].strip() == word:
+    original = variant_handlers_mod.remove_stress_marks(pform[1].strip())
+    if original == variant_handlers_mod.remove_stress_marks(word) or not variant_handlers_mod.has_page(original):
         return False
     # As in MediaWiki, the default value is used only when the argument is missing
     return renders_other_form_line(prefix, args.get("tipas", default_tipas), forma)
@@ -238,7 +239,7 @@ def adjust_wikicode(
     lines.clear()
     in_section = False
     for line in code.splitlines():
-        if line.startswith("==== "):
+        if line.startswith("===="):
             in_section = "Išraiškos" in line or "Antonimai" in line
         elif line.startswith("<br clear"):
             in_section = False
@@ -264,6 +265,8 @@ def adjust_wikicode(
         in_tpl = False
         tpl_code = ""
         table_count = 0
+        own_lines: set[str] = set()
+        orphan_lines: set[str] = set()
 
         for line in code.splitlines():
             if line.startswith(interesting_reverse_variant_titles) and not line.startswith(
@@ -297,13 +300,19 @@ def adjust_wikicode(
                         )
 
                     if forms:
+                        parts = sorted(forms.split("|"))
+                        is_orphan = variant_handlers_mod.ORPHAN in parts
                         # The gender can be derived from the reverse variants table
-                        cleaned.extend(
+                        new_lines = [
                             form
                             if "g.</i>" in form or form.startswith("{{") or form == "SKIP WORD"
                             else f"# {{{{rev-flexion|{form}}}}}"
-                            for form in sorted(forms.split("|"))
-                        )
+                            for form in parts
+                            if form != variant_handlers_mod.ORPHAN
+                        ]
+                        cleaned.extend(new_lines)
+                        if forms != "SKIP WORD":
+                            (orphan_lines if is_orphan else own_lines).update(new_lines)
                     tpl_code = ""
                     table_count += 1
             else:
@@ -312,6 +321,10 @@ def adjust_wikicode(
         # We do not want to keep variants since they all are copy-paste of the base form
         if table_count > 0 and cleaned.count("SKIP WORD") == table_count:
             return ""
+
+        # `lietas` is not a form of `lietus`, even if the page of the latter has a table for the former
+        if own_lines and (to_drop := orphan_lines - own_lines):
+            cleaned = [line for line in cleaned if line not in to_drop]
 
         code = "\n".join(cleaned)
 

@@ -1,0 +1,49 @@
+== {{ltv}} ==
+=== ''Būdvardis'' ===
+{{ltbdv|tipas=įvard-laips|forma=f-us|šakn=graž}}
+
+* [[teikianti]] pasigėrėjimo, džiuginanti savo išvaizda ar skambėjimu, [[daili]]
+* [[riebi]], [[vešli]], [[derlinga]] (apie gyvulius ar javus)
+* [[didelė]], [[gausi]], [[apsti]]. Pvz. ''Rungtynes stebėjo graži sirgalių minia.''
+* [[gera]], [[vertinga]]. Pvz. ''Graži sodyba.''
+* [[dora]], [[mandagi]]. Pvz. ''Graži kalba.''
+
+<br clear=all />
+==== Sinonimai ====
+
+{{sin-top|teikiantis pasigėrėjimo, džiuginantis savo išvaizda ar skambėjimu, dailus}}
+* [[daili]]
+* [[dailinga]]
+* [[estetiška]]
+* [[puiki]]
+* [[skaisti]]
+* [[puošni]]
+* [[dabi]]
+* [[šauni]]
+* [[prašmatni]]
+{{sin-mid}}
+* [[išvaizdi]]
+* [[išvaizdinga]]
+* [[apveidi]]
+* [[patogi]]
+* [[parodinga]]
+* [[dangiška]]
+* [[dieviška]]
+* [[karališka]]
+* [[marga]]
+{{sin-bottom}}
+
+==== Antonimai ====
+
+{{ant-top|Išvaizda}}
+*[[baisi]]
+{{ant-mid}}
+*[[negraži]]
+{{ant-bottom}}
+
+==== Vertimai ====
+
+{{trans-top|teikiantis pasigėrėjimo, džiuginantis savo išvaizda ar skambėjimu}}
+{{env1}} [[beautiful]]
+{{trans-mid}}
+{{trans-bottom}}
