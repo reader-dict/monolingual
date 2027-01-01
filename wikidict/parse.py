@@ -274,11 +274,14 @@ def xml_parse_element(
 
 
 RE_BG_TITLE_WITH_SPACES = re.compile(r"^\s*+\|?\s*+([A-ZА-Я0-9_]++(?:[ ]++[A-ZА-Я0-9_]++)*+)\s*+=\s*+(.*)$")
+# `{{дп`, its parameters being on next lines
+RE_BG_OPENED_TEMPLATE = re.compile(r"^(?!\}\}).*\{\{[^{}|]++\|?+\s*+$")
 
 
 def preprocess_bg(body: str) -> str:
     lines: list[str] = []
     in_template = False
+    in_nested_template = False
     main_title = ""
     current_section_title = None
     current_section_content: list[str] = []
@@ -324,6 +327,18 @@ def preprocess_bg(body: str) -> str:
                 lines.append(raw_line)
             continue
 
+        # Templates written on several lines: their own `}}` does not close the main one
+        if in_nested_template or RE_BG_OPENED_TEMPLATE.match(stripped_line):
+            if not RE_BG_TITLE_WITH_SPACES.match(raw_line):
+                # A single line, as definitions, and etymologies, are read line by line
+                if in_nested_template:
+                    (current_section_content if current_section_title else lines)[-1] += stripped_line
+                else:
+                    (current_section_content if current_section_title else lines).append(stripped_line)
+                in_nested_template = not stripped_line.startswith("}}")
+                continue
+            in_nested_template = False
+
         # Handle template closing (even if followed immediately by another template on the same line, e.g. `}}{Форма|`)
         if stripped_line.startswith("}}"):
             flush_section()
@@ -342,6 +357,7 @@ def preprocess_bg(body: str) -> str:
             current_section_title = section_match.group(1)
             if initial_value := section_match.group(2).strip():
                 current_section_content.append(initial_value)
+                in_nested_template = bool(RE_BG_OPENED_TEMPLATE.match(initial_value))
         else:
             if current_section_title is not None:
                 current_section_content.append(raw_line)
