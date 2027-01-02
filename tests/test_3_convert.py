@@ -148,7 +148,7 @@ def check_dicthtml(file: Path) -> None:
     ]
 
     with ZipFile(file) as fh:
-        assert fh.comment.decode(encoding="utf-8") == "© reader.dict 2020–2027"
+        assert fh.comment.decode(encoding="utf-8") == f"© reader.dict 2020–{datetime.now(tz=UTC).year}"
 
         assert sorted(fh.namelist()) == expected_files
 
@@ -296,7 +296,7 @@ def check_stardict(file: Path, tmp_dir: Path) -> None:
     xml_file = tmp_dir / "output.xml"
     subprocess.check_call(["/usr/lib/stardict-tools/stardict-bin2text", output_dir / "reader.dict-fr.ifo", xml_file])
     reference_xml = Path(os.environ["CWD"]) / "data" / "fr" / "stardict-xml.ref"
-    assert xml_file.read_text() == reference_xml.read_text()
+    assert xml_file.read_text() == reference_xml.read_text().replace("{year}", str(datetime.now(tz=UTC).year))
 
 
 def read_stardict(file: Path) -> tuple[list[tuple[str, str]], dict[str, list[int]]]:
