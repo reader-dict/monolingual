@@ -25,4 +25,4 @@ jobs:
         run: python -m pip install uv
 
       - name: Quality checks, and linters
-        run: ./check.sh
+        run: ./checks.sh

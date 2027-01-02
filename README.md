@@ -64,7 +64,7 @@ python -m pytest tests -m "not webtest"
 Run linters, and quality checkers, before submitting a pull-request ([uv](https://docs.astral.sh/uv/) is required):
 
 ```bash
-./check.sh
+./checks.sh
 ```
 
 ## Contributors 💖
