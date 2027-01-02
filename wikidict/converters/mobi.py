@@ -215,6 +215,7 @@ class MobiFormat(BaseFormat):
                 "-gen_ff_mobi7",
                 "-dont_append_source",
                 # "-c2",
+                "--multi-entry",
                 "-o",
                 mobi_file.name,
             ],
