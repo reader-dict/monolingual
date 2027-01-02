@@ -230,6 +230,27 @@ def get_ignored_terms(lang_src: str, lang_dst: str) -> set[str]:
     return {term.lower() for term in ignored_terms}
 
 
+def merge_definitions(target: list[Any], definitions: list[Any]) -> None:
+    """Add the *definitions* missing from *target*, the sub-definitions staying under their own definition.
+
+    >>> target = ["heating", ["syn.: a"], "other"]
+    >>> merge_definitions(target, ["heating", ["syn.: a", "syn.: b"], "new", ["syn.: a"], "other", ["syn.: c"]])
+    >>> target
+    ['heating', ['syn.: a', 'syn.: b'], 'other', ['syn.: c'], 'new', ['syn.: a']]
+    """
+    # Where the sub-definitions of the current definition go
+    sub_idx = 0
+    for definition in definitions:
+        if not isinstance(definition, list):
+            if definition not in target:
+                target.append(definition)
+            sub_idx = target.index(definition) + 1
+            continue
+        if sub_idx == len(target) or not isinstance(target[sub_idx], list):
+            target.insert(sub_idx, [])
+        merge_definitions(target[sub_idx], definition)
+
+
 def find_definitions(
     word: str,
     parsed_sections: Sections,
@@ -246,14 +267,7 @@ def find_definitions(
             if pos_defs := find_section_definitions(
                 word, section, lang_src, lang_dst, templates_status=templates_status
             ):
-                target_pos = definitions[pos]
-                is_new = True
-                for pos_def in pos_defs:
-                    # Sub-definitions follow their definition: different ones can share the same synonyms
-                    if not isinstance(pos_def, list):
-                        is_new = pos_def not in target_pos
-                    if is_new or pos_def not in target_pos:
-                        target_pos.append(pos_def)
+                merge_definitions(definitions[pos], pos_defs)
 
     # Remove unwanted POS
     for unwanted in POS_UNWANTED.get(lang_src, []):
@@ -300,7 +314,7 @@ def find_section_definitions(
                 if not definition:
                     continue
 
-                # Keep the definition (duplicates are removed in `find_definitions()`) ...
+                # Keep the definition (duplicates are removed in `merge_definitions()`) ...
                 definitions.append(definition)
 
                 # ... And its eventual sub-definitions
