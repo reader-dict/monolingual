@@ -11,6 +11,7 @@ import warnings
 from collections import OrderedDict, defaultdict
 from datetime import timedelta
 from functools import partial
+from html import unescape
 from pathlib import Path
 from time import monotonic
 from typing import TYPE_CHECKING, Any
@@ -220,6 +221,26 @@ POS_UNWANTED = {
 }
 
 
+# A placeholder, also after the label of the synonyms: `(?)`, `<i>син.:</i>`, `<i>син.:</i> — ?`
+RE_EMPTY_DEFINITION = re.compile(r"(?:<i>[^<>:]++:</i>)?+[\s.?()—–-]*+")
+
+
+def is_empty(definition: str) -> bool:
+    """
+    >>> is_empty("")
+    True
+    >>> is_empty("(?)")
+    True
+    >>> is_empty("<i>син.:</i> — ?")
+    True
+    >>> is_empty("<i>син.:</i> &nbsp;")
+    True
+    >>> is_empty("<i>син.:</i> ;")
+    False
+    """
+    return bool(RE_EMPTY_DEFINITION.fullmatch(unescape(definition)))
+
+
 def fmt_genders(genders: list[str]) -> str:
     return "/".join(f"{g}." for g in genders)
 
@@ -311,7 +332,7 @@ def find_section_definitions(
                 definition = utils.process_templates(word, code, lang_dst, templates_status=templates_status)
 
                 # Skip empty definitions
-                if not definition:
+                if is_empty(definition):
                     continue
 
                 # Keep the definition (duplicates are removed in `merge_definitions()`) ...
@@ -355,7 +376,7 @@ def find_section_definitions(
                         subdefinition = utils.process_templates(
                             word, subcode, lang_dst, templates_status=templates_status
                         )
-                        if not subdefinition:
+                        if is_empty(subdefinition):
                             continue
 
                         if subdefinition not in subdefinitions:
