@@ -1,8 +1,13 @@
-#!/bin/sh
+#!/bin/bash
 #
 # Small script to ensure quality checks pass before submitting a commit/PR.
+# `uv` is the only requirement.
 #
-[ -f ./venv/bin/python ] && python_exec='./venv/bin/python' || python_exec='python'
-$python_exec -m ruff format wikidict tests scripts
-$python_exec -m ruff check --fix --unsafe-fixes wikidict tests scripts
-$python_exec -m mypy wikidict scripts tests
+set -eu
+cd "$(dirname "$0")"
+uv run -q --isolated --no-project --python 3.13 --with-requirements requirements-tests.txt bash -euc '
+files="wikidict tests scripts"
+ruff format ${files}
+ruff check --fix --unsafe-fixes ${files}
+mypy ${files}
+'
