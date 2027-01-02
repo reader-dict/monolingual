@@ -56,7 +56,7 @@ reverse_variant_titles = (
 )
 
 templates_ignored = (
-    "{{?",
+    "{{??",
     "{{anim",
     "{{DEFAULTSORT",
     "{{improve",
