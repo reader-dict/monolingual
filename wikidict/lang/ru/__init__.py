@@ -353,6 +353,10 @@ def adjust_wikicode(
     >>> adjust_wikicode("= {{-ru-}} =\n{{числ ru дванадесять|основа=дв|соотв=двунадесятый|слоги={{по-слогам|два|на́|де|сять}}}}", LANG, word="дванадесять")
     '= {{-ru-}} =\n{{числ ru дванадесять|}}\n# {{rev-flexion|дванадесят}}\n# {{rev-flexion|двенадесят}}\n# {{rev-flexion|двумнадесят}}\n# {{rev-flexion|двумянадесят}}\n# {{rev-flexion|двухнадесят}}'
 
+    >>> context.new_word("сабра")
+    >>> adjust_wikicode("= {{-ru-}} =\n{{сущ ru m a 3a\n|основа=са́бр\n}}}\n\n==== Значение ====\n# [[житель]]", LANG, word="сабра").split("\n\n")[1]
+    '==== Значение ====\n# [[житель]]'
+
     >>> context.new_word("торос")
     >>> adjust_wikicode("{{сущ ru m ina 1a^\n|основа=то́рос\n|основа1=торо́с\n|слоги={{по слогам|то|ро́с}}\n|зачин=Также существует вариант склонения по схеме 1a^.\n}}", LANG, word="торос")
     '{{сущ ru m ina 1a^|}}\n# {{rev-flexion|тороса}}\n# {{rev-flexion|торосе}}\n# {{rev-flexion|торосом}}\n# {{rev-flexion|торосу}}\n# {{rev-flexion|торосьев}}\n# {{rev-flexion|торосья}}\n# {{rev-flexion|торосьям}}\n# {{rev-flexion|торосьями}}\n# {{rev-flexion|торосьях}}'
@@ -426,7 +430,8 @@ def adjust_wikicode(
                     continue
 
                 tpl_code += line
-                if tpl_code.count("{") == tpl_code.count("}"):
+                # There may be a brace too many: `{{сущ-ru|са́бра|мо-жо 1a|слоги={{по-слогам|са́б|ра}}}}}`
+                if tpl_code.count("{") <= tpl_code.count("}"):
                     in_tpl = False
                     # Remove unrelated templates after a reverse variant one
                     # `{{сущ ru m a 4a|...}} {{собств.|ru|тип=отчество}}` → `{{сущ ru m a 4a|...}}`
